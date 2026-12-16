@@ -49,9 +49,6 @@ O fôlego vai de 0 a 100 e soma quatro pilares: gastar menos do que entrou, ter 
 NÃO PERCA UM VENCIMENTO
 Cadastre boletos, aluguel e contas fixas. O Baiu avisa um dia antes e no dia, e renova os recorrentes sozinho.
 
-ACOMPANHE SEUS INVESTIMENTOS
-Registre suas aplicações, atualize os valores e veja quanto renderam no mês e quantos meses seguidos você investiu.
-
 GANHE SELOS
 Cada hábito saudável vira um carimbo: primeiro mês no azul, reserva de três meses, um ano investindo.
 
@@ -131,7 +128,6 @@ As capturas já estão prontas em `store/imagens/app-store/`, no tamanho de iPho
 | 4 | `04-folego.jpg` | Entenda sua nota |
 | 5 | `05-extrato.jpg` | Veja para onde foi |
 | 6 | `06-vencimentos.jpg` | Nenhum vencimento esquecido |
-| 7 | `07-investir.jpg` | Investimentos em dia |
 
 Elas usam os dados de exemplo do próprio app; a de bancos usa o banco de teste. Para refazer todas, por exemplo depois de mudar uma tela: `npm run store:images`.
 

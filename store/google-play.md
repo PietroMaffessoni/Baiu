@@ -51,9 +51,6 @@ O fôlego vai de 0 a 100 e soma quatro pilares: gastar menos do que entrou, ter 
 NÃO PERCA UM VENCIMENTO
 Cadastre boletos, aluguel e contas fixas. O Baiu avisa um dia antes e no dia, e renova os recorrentes sozinho.
 
-ACOMPANHE SEUS INVESTIMENTOS
-Registre suas aplicações, atualize os valores e veja quanto renderam no mês e quantos meses seguidos você investiu.
-
 GANHE SELOS
 Cada hábito saudável vira um carimbo: primeiro mês no azul, reserva de três meses, um ano investindo.
 
@@ -74,9 +71,9 @@ O Baiu é uma ferramenta de organização. Ele não movimenta dinheiro e não in
 | --- | --- | --- |
 | Ícone | `icone-512.png` | 512 × 512, PNG |
 | Gráfico de destaque | `banner-1024x500.jpg` | 1024 × 500, JPEG ou PNG sem transparência |
-| Capturas de celular | `01-inicio.jpg` a `07-investir.jpg` | de 2 a 8, proporção 9:16 |
+| Capturas de celular | `01-inicio.jpg` a `06-vencimentos.jpg` | de 2 a 8, proporção 9:16 |
 
-Ordem e legendas: início ("Seu dinheiro com fôlego"), bancos conectados, o Baiu assistente, fôlego, extrato, vencimentos e investimentos. As capturas usam os dados de exemplo do próprio app; a de bancos usa o banco de teste. Para refazer: `npm run store:images`.
+Ordem e legendas: início ("Seu dinheiro com fôlego"), bancos conectados, o Baiu assistente, fôlego, extrato e vencimentos. As capturas usam os dados de exemplo do próprio app; a de bancos usa o banco de teste. Para refazer: `npm run store:images`.
 
 ## Conteúdo do app
 

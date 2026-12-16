@@ -28,7 +28,6 @@ const SHOTS = [
   ['folego', 'Entenda sua nota', 'Quatro pilares e o próximo passo, em reais.'],
   ['extrato', 'Veja para onde foi', 'O extrato do mês, dia a dia.'],
   ['vencimentos', 'Nenhum vencimento esquecido', 'Lembrete um dia antes e no dia.'],
-  ['investir', 'Investimentos em dia', 'Rendimento do mês e constância de aportes.'],
 ];
 
 function build() {
@@ -96,8 +95,6 @@ async function captureRaw(browser) {
     await back();
     await t.tap('Extrato', { nth: -1, wait: 900 });
     await shot('extrato');
-    await t.tap('Investir', { nth: -1, wait: 900 });
-    await shot('investir');
     await t.tap('Início', { nth: -1, wait: 900 });
     await t.btn('Ajustes', { wait: 900 });
     await t.tap('Vencimentos', { nth: -1, wait: 900 });
