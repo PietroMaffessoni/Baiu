@@ -27,6 +27,9 @@ export const JUROS_FAMILIAS = {
   value: 515.4e9,
   months: 6,
   days: 181,
+  /** Como a tela escreve o total e o período. Troque junto com `value`. */
+  total: 'R$ 515,4 bilhões',
+  periodo: 'primeiro semestre de 2026',
   /** Parte da renda das famílias que foi para juros no semestre. */
   renda: '14,64%',
   source: 'FecomercioSP, com dados do Banco Central e do IBGE, 1º semestre de 2026',
@@ -43,26 +46,16 @@ export const CENSO = {
 /** Comprimento da nota de R$ 100, que não muda com o tempo (Banco Central, segunda família do Real). */
 const NOTA_100_METROS = 0.156;
 
+/** Altura da estátua do Cristo Redentor, sem o pedestal de 8 m. */
+const CRISTO_METROS = 30;
+
 /**
- * Coisas em que o dinheiro que escapa na vida inteira se transforma. O iPhone
- * e o carro mudam de preço uma vez por ano: confira e atualize a fonte junto.
- * As notas de R$ 100 enfileiradas não envelhecem.
+ * Coisas em que o dinheiro que escapa na vida inteira se transforma. Nenhuma
+ * depende de preço, para não envelhecer: só o tamanho da nota de R$ 100, a
+ * altura do Cristo e o relógio. A ordem é a da tela; a fila de notas vem
+ * primeiro porque o Cristo é medido nela.
  */
 export const COISAS: { key: string; price: number; one: string; many: string; source: string }[] = [
-  {
-    key: 'iphone',
-    price: 11999,
-    one: 'iPhone 18 Pro',
-    many: 'iPhones 18 Pro',
-    source: 'Apple, preço de lançamento no Brasil do iPhone 18 Pro de 256 GB, setembro de 2026',
-  },
-  {
-    key: 'carro',
-    price: 72490,
-    one: 'carro zero',
-    many: 'carros zero',
-    source: 'Fiat Mobi Like, o zero mais barato do Brasil, oferta de novembro de 2026',
-  },
   {
     key: 'notas',
     // quanto dinheiro cabe em um metro de notas de R$ 100, uma atrás da outra
@@ -70,6 +63,22 @@ export const COISAS: { key: string; price: number; one: string; many: string; so
     one: 'metro de notas de R$ 100, uma atrás da outra',
     many: 'metros de notas de R$ 100, uma atrás da outra',
     source: 'Banco Central, cédula de R$ 100 da segunda família do Real: 15,6 cm por 7 cm',
+  },
+  {
+    key: 'cristo',
+    // quanto dinheiro cabe numa fila de notas da altura do Cristo
+    price: (100 / NOTA_100_METROS) * CRISTO_METROS,
+    one: 'vez a altura do Cristo Redentor, essa fila de notas',
+    many: 'vezes a altura do Cristo Redentor, essa fila de notas',
+    source: 'Santuário Cristo Redentor: a estátua tem 30 m de altura, sobre um pedestal de 8 m',
+  },
+  {
+    key: 'contando',
+    // uma nota de R$ 100 por segundo: R$ 6.000 por minuto
+    price: 100 * 60,
+    one: 'minuto para contar tudo, uma nota de R$ 100 por segundo, sem parar',
+    many: 'minutos para contar tudo, uma nota de R$ 100 por segundo, sem parar',
+    source: 'Conta simples: o total dividido por R$ 100 dá o número de notas, uma por segundo',
   },
 ];
 

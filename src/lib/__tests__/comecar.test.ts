@@ -15,9 +15,9 @@ describe('contas do Começar', () => {
     expect(p.untilAge).toBe(77);
     expect(p.total).toBe(150 * 12 * 47);
     expect(p.coisas.map((c) => [c.key, c.n])).toEqual([
-      ['iphone', 7],
-      ['carro', 1],
       ['notas', 131],
+      ['cristo', 4],
+      ['contando', 14],
     ]);
   });
 

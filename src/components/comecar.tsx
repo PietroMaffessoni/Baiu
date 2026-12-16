@@ -238,7 +238,7 @@ export function Comecar({
               <CountUp value={escape} format={reais} spoken={reais(escape)} />
               <T variant="title2">só em juros.</T>
               <T variant="callout" tone="ink2">
-                {`Foi para os juros ${JUROS_FAMILIAS.renda} de tudo o que as famílias brasileiras ganharam no primeiro semestre de 2026. E isso sem contar assinatura esquecida, delivery por impulso, tarifa do banco e aquele Pix que ninguém lembra.`}
+                {`Foi para os juros ${JUROS_FAMILIAS.renda} de tudo o que as famílias brasileiras ganharam no ${JUROS_FAMILIAS.periodo}. E isso sem contar assinatura esquecida, delivery por impulso, tarifa do banco e aquele Pix que ninguém lembra.`}
               </T>
             </>
           ) : null}
@@ -346,7 +346,7 @@ export function Comecar({
               <JurosAoVivo />
               <T variant="title2">em juros.</T>
               <T variant="callout" tone="ink2">
-                {`Foram R$ 515,4 bilhões só no primeiro semestre de 2026, ou ${brl(escape / 30)} por dia ${quem}.`}
+                {`Foram ${JUROS_FAMILIAS.total} só no ${JUROS_FAMILIAS.periodo}, ou ${brl(escape / 30)} por dia ${quem}.`}
               </T>
             </>
           ) : null}

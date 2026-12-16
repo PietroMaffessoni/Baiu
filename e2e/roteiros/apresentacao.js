@@ -32,8 +32,10 @@ module.exports = async ({ page, step, go, btn, radio, W, signup }) => {
     'Se for assim com você, até os 77 anos vão escapar da sua casa', 'R$ 668.904', 'São R$ 14.232 por ano, durante 47 anos',
   ], ['IBGE']);
   await step('10 em coisas', () => btn('Continuar', { wait: 1800 }), [
-    'R$ 668.904 é o mesmo que', '55', 'iPhones 18 Pro', '9', 'carros zero', '1.043', 'metros de notas de R$ 100, uma atrás da outra',
-  ], ['salários mínimos', 'cesta básica', 'Petrobras']);
+    'R$ 668.904 é o mesmo que', '1.043', 'metros de notas de R$ 100, uma atrás da outra',
+    '34', 'vezes a altura do Cristo Redentor, essa fila de notas',
+    '111', 'minutos para contar tudo, uma nota de R$ 100 por segundo, sem parar',
+  ], ['salários mínimos', 'cesta básica', 'Petrobras', 'iPhone', 'carros zero']);
   await step('11 na poupança', () => btn('Continuar', { wait: 1800 }), ['guardado na poupança', 'Só de rendimento'], ['Lei 12.703/2012']);
   await step('12 voltar refaz a conta com outra idade', async () => {
     await btn('Voltar', { wait: 800 });
