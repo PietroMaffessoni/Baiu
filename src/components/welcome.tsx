@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -9,7 +9,8 @@ import { createDemo } from '@/data/demo';
 import { computeFolego } from '@/lib/folego';
 import { T } from '@/theme/text';
 import { color, gutter } from '@/theme/tokens';
-import { Baiu, baiuHeight } from './baiu/baiu';
+import { Baiu } from './baiu/baiu';
+import { VB } from './baiu/geometry';
 import { Button, IconButton } from './button';
 import { Icon } from './icon';
 import { Wordmark } from './wordmark';
@@ -25,6 +26,9 @@ const BREATH = [8, 34, 64, 34];
  *
  * Revendo pelos Ajustes (`onClose`), só "Começar" anda; os outros dois botões
  * aparecem como são, sem fazer nada.
+ *
+ * A tela é fixa, sem rolagem: o Baiu ocupa o espaço que sobra entre o logo e o
+ * texto e encolhe em telas baixas para tudo caber.
  */
 export function Welcome({
   onStart,
@@ -41,6 +45,8 @@ export function Welcome({
   const { width, height } = useWindowDimensions();
   const [score, setScore] = useState(8);
   const [filling, setFilling] = useState(false);
+  /** Altura livre para o Baiu, medida depois que o resto da tela se acomoda. */
+  const [room, setRoom] = useState(0);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   const reduce = useReducedMotion();
@@ -77,13 +83,12 @@ export function Welcome({
     timers.current.push(setTimeout(onExplore, 260 + steps.length * 380 + 650));
   };
 
-  // em telas baixas o Baiu encolhe para os três botões caberem
+  // em telas baixas some o texto de apoio e o Baiu encolhe para os botões caberem
   const avail = height - insets.top - insets.bottom;
-  const fishW = Math.min(280, Math.round(width * 0.7), Math.round(avail * 0.32));
-  const fishH = baiuHeight(fishW);
+  const fishW = Math.max(0, Math.min(280, Math.round(width * 0.7), Math.floor(((room - 16) * VB.w) / VB.h)));
 
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={{ flexGrow: 1 }} bounces={false}>
+    <View style={styles.screen}>
       <StatusBar style="light" />
       <View style={[styles.top, { paddingTop: insets.top + 12 }]}>
         <Animated.View entering={FadeIn.duration(500)}>
@@ -91,8 +96,12 @@ export function Welcome({
         </Animated.View>
         {onClose ? <IconButton icon="close" label="Fechar" onPress={onClose} tint={color.onDeep} /> : null}
       </View>
-      <View style={{ height: fishH + 8, marginTop: 8, alignItems: 'center' }}>
-        <Baiu score={score} width={fishW} onDeep />
+      <View style={styles.fish} onLayout={(e) => setRoom(Math.floor(e.nativeEvent.layout.height))}>
+        {fishW >= 60 ? (
+          <Animated.View entering={FadeIn.duration(400)}>
+            <Baiu score={score} width={fishW} onDeep />
+          </Animated.View>
+        ) : null}
       </View>
 
       <View style={[styles.body, { paddingBottom: insets.bottom + 18 }]}>
@@ -122,8 +131,7 @@ export function Welcome({
             ))}
           </Animated.View>
         ) : null}
-        <View style={{ flex: 1, minHeight: 20 }} />
-        <Animated.View entering={FadeInDown.delay(260).duration(500)} style={{ gap: 8 }}>
+        <Animated.View entering={FadeInDown.delay(260).duration(500)} style={{ gap: 8, marginTop: 24 }}>
           <Button label="Começar" kind="accent" onPress={onStart} disabled={filling} />
           <Pressable
             onPress={onSignIn}
@@ -148,7 +156,7 @@ export function Welcome({
           </T>
         </Animated.View>
       </View>
-    </ScrollView>
+    </View>
   );
 }
 
@@ -161,7 +169,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: gutter,
     minHeight: 44,
   },
-  body: { flex: 1, paddingHorizontal: gutter, paddingTop: 8 },
+  fish: { flex: 1, minHeight: 0, alignItems: 'center', justifyContent: 'center' },
+  body: { paddingHorizontal: gutter, paddingTop: 8 },
   points: { marginTop: 20, gap: 10 },
   point: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   signIn: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },

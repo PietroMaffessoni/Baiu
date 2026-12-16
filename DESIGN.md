@@ -81,7 +81,7 @@ Variantes do componente `T`: `display` (saldo), `hero` (título de destaque), `t
 - **Campos**: brancos, borda de linha de 1 px, raio 14, Red Hat Text 16. Ao focar, a borda fica petróleo.
 - **Escolhas** (`Chips`, segmentos): brancas com borda de linha; a escolhida fica petróleo com texto branco.
 - **Abas**: barra branca. No Android, a aba ativa ganha a pílula amarela do guia; no iPhone, a barra é a do sistema, com ícone e rótulo em petróleo. São as quatro abas do app: Início, Contas, Extrato e Investir. O guia desenhou três abas diferentes, mas a navegação não mudou.
-- **Avatar de banco** (`BankMark`): círculo de 40 com as iniciais, em petróleo, amarelo, raso ou linha. Nunca a marca do banco.
+- **Avatar de banco** (`BankMark`): círculo de 40 com as iniciais, na cor de cada banco (`src/data/banks.ts`), para reconhecer a conta de relance. É a única exceção à paleta. Nunca o logo do banco.
 - **Barras**: 8 de altura, raio 4, trilha em linha. No detalhe do fôlego, cada pilar tem uma barra de dez segmentos.
 
 ## O Baiu
