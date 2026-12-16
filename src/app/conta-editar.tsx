@@ -1,6 +1,6 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import { Platform, Pressable, ScrollView, Switch, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BankMark } from '@/components/bank-mark';
@@ -11,7 +11,7 @@ import { bankById, KIND_LABEL } from '@/data/banks';
 import { close } from '@/lib/nav';
 import { useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter } from '@/theme/tokens';
+import { color, gutter, themed } from '@/theme/tokens';
 
 const DAYS = Array.from({ length: 28 }, (_, i) => i + 1);
 
@@ -164,7 +164,7 @@ export default function EditarConta() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   pad: { paddingHorizontal: gutter },
   padLeft: { paddingLeft: gutter },
@@ -177,4 +177,4 @@ const styles = StyleSheet.create({
     borderBottomColor: color.line,
   },
   switchRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 18 },
-});
+}));

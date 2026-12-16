@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { TextInput, View } from 'react-native';
 
 import { AuthScreen, FormError, FormNote } from '@/components/auth-form';
 import { Button } from '@/components/button';
@@ -8,7 +8,7 @@ import { AuthFailure, authMessage } from '@/lib/auth';
 import { cleanCode, OTP_LENGTH } from '@/lib/auth/validation';
 import { useAuth } from '@/store/auth';
 import { T } from '@/theme/text';
-import { color, font } from '@/theme/tokens';
+import { color, currentScheme, font, themed } from '@/theme/tokens';
 
 const RESEND_AFTER = 60;
 
@@ -79,7 +79,7 @@ export default function VerificarEmail() {
         maxLength={OTP_LENGTH}
         autoFocus
         selectionColor={color.action}
-        keyboardAppearance="light"
+        keyboardAppearance={currentScheme()}
         style={[styles.code, error && { borderColor: color.alert }]}
         accessibilityLabel="Código de confirmação"
       />
@@ -121,7 +121,7 @@ export default function VerificarEmail() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   code: {
     minHeight: 64,
     borderRadius: 16,
@@ -136,4 +136,4 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   help: { marginTop: 22, gap: 8 },
-});
+}));

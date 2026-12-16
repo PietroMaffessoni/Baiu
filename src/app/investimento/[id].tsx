@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Alert, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Platform, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
@@ -12,7 +12,7 @@ import { monthPeriod } from '@/lib/summary';
 import { close } from '@/lib/nav';
 import { useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter, radius } from '@/theme/tokens';
+import { color, gutter, radius, themed } from '@/theme/tokens';
 
 export default function InvestimentoDetalhe() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -115,7 +115,7 @@ export default function InvestimentoDetalhe() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   pad: { paddingHorizontal: gutter },
   kind: {
@@ -128,4 +128,4 @@ const styles = StyleSheet.create({
     borderColor: color.lineStrong,
     alignItems: 'center',
   },
-});
+}));

@@ -1,16 +1,6 @@
 import { router, Stack } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Linking,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Switch,
-  View,
-} from 'react-native';
+import { ActivityIndicator, Alert, Linking, Platform, Pressable, ScrollView, Switch, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Baiu } from '@/components/baiu/baiu';
@@ -28,7 +18,7 @@ import type { Entitlement, Plan, SubStore } from '@/lib/subscription/types';
 import { isLocked, useSubscription } from '@/lib/subscription/use-subscription';
 import { useFolego, useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, font, gutter, radius } from '@/theme/tokens';
+import { color, font, gutter, radius, themed } from '@/theme/tokens';
 
 const SUPPORT = 'suporte.baiu@gmail.com';
 const today = () => new Date().toISOString().slice(0, 10);
@@ -396,7 +386,7 @@ function Manage({ ent }: { ent: Entitlement }) {
                 if (on && Platform.OS !== 'web') await withoutCurtain(() => remindersAllowed(true)).catch(() => false);
                 dispatch({ type: 'setSetting', key: 'trialReminder', value: on });
               }}
-              trackColor={{ true: color.action, false: color.surfaceHi }}
+              trackColor={{ true: color.primary, false: color.surfaceHi }}
               thumbColor={Platform.OS === 'android' ? color.ink : undefined}
               ios_backgroundColor={color.surfaceHi}
               accessibilityLabel="Avisar antes da cobrança"
@@ -535,7 +525,7 @@ function Link({ label, onPress, busy }: { label: string; onPress: () => void; bu
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   center: { alignItems: 'center', gap: 10, paddingTop: 4 },
   plate: { padding: 14, gap: 14 },
@@ -560,7 +550,7 @@ const styles = StyleSheet.create({
     borderColor: color.line,
     backgroundColor: color.surface,
   },
-  optionOn: { borderColor: color.action, backgroundColor: color.surfaceHi },
+  optionOn: { borderColor: color.primary, backgroundColor: color.surfaceHi },
   radio: {
     width: 22,
     height: 22,
@@ -570,7 +560,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  radioOn: { borderColor: color.action },
-  radioDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: color.action },
+  radioOn: { borderColor: color.primary },
+  radioDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: color.primary },
   badge: { backgroundColor: color.action, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 3 },
-});
+}));

@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState, type ReactNode } from 'react';
-import { Alert, KeyboardAvoidingView, Linking, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Linking, Platform, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Field, FormError, FormNote, PasswordChecklist, PasswordField } from '@/components/auth-form';
@@ -16,7 +16,7 @@ import { STORE_NAMES } from '@/lib/subscription/status';
 import { useSubscription } from '@/lib/subscription/use-subscription';
 import { useAuth } from '@/store/auth';
 import { T } from '@/theme/text';
-import { color, gutter } from '@/theme/tokens';
+import { color, gutter, themed } from '@/theme/tokens';
 
 const SUPPORT = 'suporte.baiu@gmail.com';
 
@@ -371,8 +371,8 @@ function DeleteAccount({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   group: { marginTop: 24, paddingHorizontal: gutter },
   groupTitle: { marginBottom: 8, marginLeft: 4 },
-});
+}));

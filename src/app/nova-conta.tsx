@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -20,7 +20,7 @@ import { brlParts } from '@/lib/money';
 import { close } from '@/lib/nav';
 import { useFolego, useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, font, gutter, radius } from '@/theme/tokens';
+import { color, currentScheme, font, gutter, radius, themed } from '@/theme/tokens';
 
 type Step = 'banco' | 'tipo' | 'valor' | 'pronto';
 const ORDER: Step[] = ['banco', 'tipo', 'valor'];
@@ -158,7 +158,7 @@ export default function NovaConta() {
                   placeholder="Buscar instituição"
                   placeholderTextColor={color.ink3}
                   selectionColor={color.action}
-                  keyboardAppearance="light"
+                  keyboardAppearance={currentScheme()}
                   autoCorrect={false}
                   style={styles.searchInput}
                   accessibilityLabel="Buscar instituição"
@@ -275,7 +275,7 @@ export default function NovaConta() {
                 placeholder="Apelido, se quiser. Ex.: Reserva da viagem"
                 placeholderTextColor={color.ink3}
                 selectionColor={color.action}
-                keyboardAppearance="light"
+                keyboardAppearance={currentScheme()}
                 maxLength={32}
                 style={styles.nick}
                 accessibilityLabel="Apelido da conta, opcional"
@@ -425,7 +425,7 @@ function Keypad({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   connect: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -528,4 +528,4 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: color.lineStrong,
   },
-});
+}));

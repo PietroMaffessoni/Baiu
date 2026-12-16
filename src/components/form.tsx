@@ -1,17 +1,7 @@
 import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
-import {
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  TextInput,
-  View,
-  type StyleProp,
-  type TextInputProps,
-  type ViewStyle,
-} from 'react-native';
+import { Platform, Pressable, ScrollView, TextInput, View, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { bankById } from '@/data/banks';
@@ -19,7 +9,7 @@ import { CATEGORY } from '@/data/categories';
 import type { Account, Category } from '@/data/types';
 import { addDays, daysBetween, MESES_CURTOS, startOfDay } from '@/lib/dates';
 import { T } from '@/theme/text';
-import { color, font, gutter, radius } from '@/theme/tokens';
+import { color, currentScheme, font, gutter, radius, themed } from '@/theme/tokens';
 import { BankMark } from './bank-mark';
 import { Icon, type IconName } from './icon';
 import { tick } from './keypad';
@@ -91,7 +81,7 @@ export function TextField(props: TextInputProps) {
     <TextInput
       placeholderTextColor={color.ink3}
       selectionColor={color.action}
-      keyboardAppearance="light"
+      keyboardAppearance={currentScheme()}
       maxLength={60}
       {...props}
       style={[styles.input, props.style]}
@@ -346,7 +336,7 @@ export function DateField({ value, onChange, future }: { value: Date; onChange: 
           value={value}
           mode="date"
           display="inline"
-          themeVariant="dark"
+          themeVariant={currentScheme()}
           accentColor={color.action}
           locale="pt-BR"
           maximumDate={future ? undefined : new Date()}
@@ -419,7 +409,7 @@ export function EmptyPlate({ text, children }: { text: string; children?: ReactN
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -506,4 +496,4 @@ const styles = StyleSheet.create({
     borderStyle: 'dashed',
     borderColor: color.lineStrong,
   },
-});
+}));

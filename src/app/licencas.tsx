@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon } from '@/components/icon';
 import { Plate, Rule } from '@/components/layout';
 import licencas from '@/content/licencas.json';
 import { T } from '@/theme/text';
-import { color, gutter } from '@/theme/tokens';
+import { color, gutter, themed } from '@/theme/tokens';
 
 type Item = { name: string; version?: string; license: string; text: string };
 
@@ -66,8 +66,8 @@ function Entry({ item }: { item: Item }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
   text: { paddingBottom: 14 },
-});
+}));

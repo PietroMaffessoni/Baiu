@@ -1,10 +1,10 @@
 import { TabList, TabSlot, Tabs, TabTrigger, type TabTriggerSlotProps } from 'expo-router/ui';
 import type { Ref } from 'react';
-import { Pressable, StyleSheet, View, type ViewInstance } from 'react-native';
+import { Pressable, View, type ViewInstance } from 'react-native';
 
 import { INVEST_TAB_ENABLED } from '@/lib/features';
 import { T } from '@/theme/text';
-import { color } from '@/theme/tokens';
+import { color, themed } from '@/theme/tokens';
 import { Icon, type IconName } from './icon';
 
 /** Na web (só para visualização), uma barra simples no mesmo vocabulário. */
@@ -40,7 +40,7 @@ function TabButton({ children, isFocused, icon, ...props }: TabButtonProps) {
   return (
     <Pressable {...props} style={styles.btn}>
       <View style={[styles.pill, isFocused && { backgroundColor: color.puffer }]}>
-        <Icon name={icon} size={22} tint={tint} />
+        <Icon name={icon} size={22} tint={isFocused ? color.onPuffer : tint} />
       </View>
       <T variant={isFocused ? 'captionStrong' : 'caption'} style={{ color: tint }}>
         {children}
@@ -49,7 +49,7 @@ function TabButton({ children, isFocused, icon, ...props }: TabButtonProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   bar: {
     position: 'absolute',
     left: 0,
@@ -64,4 +64,4 @@ const styles = StyleSheet.create({
   },
   btn: { flex: 1, alignItems: 'center', gap: 3 },
   pill: { width: 50, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-});
+}));

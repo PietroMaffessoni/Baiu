@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ContextPreview } from '@/components/chat';
 import { buildContext, describeContext } from '@/lib/assistant/context';
 import { useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter } from '@/theme/tokens';
+import { color, gutter, themed } from '@/theme/tokens';
 
 /** Transparência (LGPD, art. 9º): exatamente o que acompanha cada pergunta à IA. */
 export default function AssistenteDados() {
@@ -39,6 +39,6 @@ export default function AssistenteDados() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
-});
+}));

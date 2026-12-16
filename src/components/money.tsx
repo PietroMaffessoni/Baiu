@@ -1,9 +1,9 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
 import { useStore } from '@/store/store';
 import { brl, HIDDEN } from '@/lib/money';
 import { T, type Tone, type Variant } from '@/theme/text';
-import { color, font } from '@/theme/tokens';
+import { color, font, themed } from '@/theme/tokens';
 
 type Props = {
   value: number;
@@ -66,7 +66,7 @@ export function BigMoney({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   row: { flexDirection: 'row', alignItems: 'baseline' },
   big: { fontFamily: font.displayBold, color: color.ink, fontVariant: ['tabular-nums'] },
-});
+}));

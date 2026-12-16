@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, ScrollView, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -16,7 +16,7 @@ import type { HoldingOrigin } from '@/store/reducer';
 import { close } from '@/lib/nav';
 import { useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter } from '@/theme/tokens';
+import { color, gutter, themed } from '@/theme/tokens';
 
 type OriginType = HoldingOrigin['type'];
 
@@ -232,8 +232,8 @@ export default function NovoInvestimento() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   pad: { paddingHorizontal: gutter },
   padLeft: { paddingLeft: gutter },
-});
+}));

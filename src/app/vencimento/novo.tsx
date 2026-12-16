@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import { Platform, Pressable, ScrollView, Switch, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -17,7 +17,7 @@ import { remindersAllowed } from '@/lib/reminders';
 import { close } from '@/lib/nav';
 import { useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter } from '@/theme/tokens';
+import { color, gutter, themed } from '@/theme/tokens';
 
 export default function NovoVencimento() {
   // o Baiu pode abrir já preenchido, a partir de uma conta que se repete
@@ -147,7 +147,7 @@ export default function NovoVencimento() {
             <Switch
               value={repeat}
               onValueChange={setRepeat}
-              trackColor={{ true: color.action, false: color.surfaceHi }}
+              trackColor={{ true: color.primary, false: color.surfaceHi }}
               thumbColor={Platform.OS === 'android' ? color.ink : undefined}
               ios_backgroundColor={color.surfaceHi}
               accessibilityLabel="Repete todo mês"
@@ -183,7 +183,7 @@ export default function NovoVencimento() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   pad: { paddingHorizontal: gutter },
   padLeft: { paddingLeft: gutter },
@@ -195,7 +195,7 @@ const styles = StyleSheet.create({
     borderBottomColor: color.line,
   },
   switchRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 22 },
-});
+}));
 
 function suggestion(p: { title?: string; amount?: string; category?: string; day?: string }) {
   const cents = Math.max(0, Math.min(9_999_999_999, Math.round(Number(p.amount) || 0)));

@@ -1,16 +1,6 @@
 import { router } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  Alert,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  type ScrollViewInstance,
-  StyleSheet,
-  TextInput,
-  View,
-} from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, type ScrollViewInstance, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Baiu } from '@/components/baiu/baiu';
@@ -25,7 +15,7 @@ import { useAlerts, useAssistant, type AiMode } from '@/lib/assistant/use-assist
 import { newId } from '@/lib/ledger';
 import { useFolego, useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, font, gutter, radius } from '@/theme/tokens';
+import { color, font, gutter, radius, themed } from '@/theme/tokens';
 
 /**
  * Conversa com o Baiu. Com a IA desligada no app (AI_ENABLED), só respostas
@@ -324,7 +314,7 @@ function ConsentCard({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   header: {
     flexDirection: 'row',
@@ -393,8 +383,8 @@ const styles = StyleSheet.create({
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: color.action,
+    backgroundColor: color.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+}));

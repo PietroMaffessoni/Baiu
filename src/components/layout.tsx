@@ -1,18 +1,10 @@
 import { Link, type Href } from 'expo-router';
 import type { ReactNode } from 'react';
-import {
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  View,
-  type ScrollViewProps,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native';
+import { Pressable, ScrollView, View, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { T } from '@/theme/text';
-import { color, gutter, radius } from '@/theme/tokens';
+import { color, gutter, radius, themed } from '@/theme/tokens';
 import { Icon } from './icon';
 
 type ScreenProps = ScrollViewProps & {
@@ -115,7 +107,7 @@ export function DemoNote() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   titleRow: {
     flexDirection: 'row',
@@ -135,4 +127,4 @@ const styles = StyleSheet.create({
   rule: { height: 1, backgroundColor: color.line },
   demo: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 40 },
   demoDot: { width: 6, height: 6, borderRadius: 3, borderWidth: 1, borderColor: color.ink3 },
-});
+}));

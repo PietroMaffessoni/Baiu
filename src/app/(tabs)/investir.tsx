@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { BankMark } from '@/components/bank-mark';
 import { Button, IconButton } from '@/components/button';
@@ -15,7 +15,7 @@ import { pct } from '@/lib/money';
 import { monthlyAportes, monthYield } from '@/lib/summary';
 import { useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter, radius } from '@/theme/tokens';
+import { color, gutter, radius, themed } from '@/theme/tokens';
 
 export default function Investir() {
   const { state } = useStore();
@@ -194,7 +194,7 @@ export default function Investir() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   pad: { paddingHorizontal: gutter },
   gain: { flexDirection: 'row', alignItems: 'baseline', gap: 6, marginTop: 2 },
   months: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 16 },
@@ -211,4 +211,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   addRow: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 48 },
-});
+}));

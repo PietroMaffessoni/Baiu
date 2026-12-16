@@ -1,9 +1,9 @@
 import { useFonts } from 'expo-font';
-import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { Alert, StyleSheet, View } from 'react-native';
+import { Alert, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Baiu } from '@/components/baiu/baiu';
@@ -17,44 +17,48 @@ import { useSubscriptionUpkeep } from '@/lib/subscription/use-subscription';
 import { AuthProvider, useAuth } from '@/store/auth';
 import { StoreProvider, useStore, type Owner } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, font, gutter } from '@/theme/tokens';
+import { useAppScheme } from '@/theme/scheme';
+import { color, font, gutter, themed, type Scheme } from '@/theme/tokens';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 SplashScreen.setOptions({ fade: true, duration: 350 });
 
-const theme = {
-  ...DefaultTheme,
-  dark: false,
-  colors: {
-    ...DefaultTheme.colors,
-    primary: color.action,
-    background: color.bg,
-    card: color.bg,
-    text: color.ink,
-    border: color.line,
-    notification: color.alert,
-  },
-};
-
-const pushedHeader = {
-  headerShown: true,
-  headerTransparent: false,
-  headerStyle: { backgroundColor: color.bg },
-  headerTintColor: color.ink,
-  headerTitleStyle: { fontFamily: font.display, color: color.ink, fontSize: 17 },
-  headerShadowVisible: false,
-  headerBackButtonDisplayMode: 'minimal' as const,
-};
-
-const modal = { presentation: 'modal' as const, contentStyle: { backgroundColor: color.bg } };
-
-const sheet = {
-  presentation: 'formSheet' as const,
-  sheetAllowedDetents: [0.94],
-  sheetGrabberVisible: true,
-  sheetCornerRadius: 28,
-  contentStyle: { backgroundColor: color.bg },
-};
+/** Tema da navegação e opções das telas, montados com as cores do modo em uso. */
+function screenStyles(scheme: Scheme) {
+  const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
+  return {
+    theme: {
+      ...base,
+      dark: scheme === 'dark',
+      colors: {
+        ...base.colors,
+        primary: color.action,
+        background: color.bg,
+        card: color.bg,
+        text: color.ink,
+        border: color.line,
+        notification: color.alert,
+      },
+    },
+    pushedHeader: {
+      headerShown: true,
+      headerTransparent: false,
+      headerStyle: { backgroundColor: color.bg },
+      headerTintColor: color.ink,
+      headerTitleStyle: { fontFamily: font.display, color: color.ink, fontSize: 17 },
+      headerShadowVisible: false,
+      headerBackButtonDisplayMode: 'minimal' as const,
+    },
+    modal: { presentation: 'modal' as const, contentStyle: { backgroundColor: color.bg } },
+    sheet: {
+      presentation: 'formSheet' as const,
+      sheetAllowedDetents: [0.94],
+      sheetGrabberVisible: true,
+      sheetCornerRadius: 28,
+      contentStyle: { backgroundColor: color.bg },
+    },
+  };
+}
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
@@ -95,6 +99,7 @@ function Navigation({ fontsLoaded, authReady }: { fontsLoaded: boolean; authRead
   const sub = useSubscriptionUpkeep(signedIn ? owner : null, state.settings.trialReminder);
   const locked = signedIn && sub.locked;
   const ready = fontsLoaded && authReady && hydrated && sub.ready;
+  const scheme = useAppScheme();
   useReminderRouting(ready && signedIn);
   useAssistantUpkeep(ready && signedIn && !unreadable && !locked);
   useBankUpkeep(ready && signedIn && !unreadable && !locked);
@@ -105,9 +110,39 @@ function Navigation({ fontsLoaded, authReady }: { fontsLoaded: boolean; authRead
 
   if (!ready) return null;
 
+  // trocar o modo do aparelho remonta as telas com as cores novas; a navegação fica onde estava
+  return (
+    <Screens
+      key={scheme}
+      scheme={scheme}
+      unreadable={unreadable}
+      inApp={inApp}
+      signedIn={signedIn}
+      locked={locked}
+      outdated={outdated}
+    />
+  );
+}
+
+function Screens({
+  scheme,
+  unreadable,
+  inApp,
+  signedIn,
+  locked,
+  outdated,
+}: {
+  scheme: Scheme;
+  unreadable: boolean;
+  inApp: boolean;
+  signedIn: boolean;
+  locked: boolean;
+  outdated: boolean;
+}) {
+  const { theme, pushedHeader, modal, sheet } = screenStyles(scheme);
   return (
     <ThemeProvider value={theme}>
-      <StatusBar style="dark" />
+      <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
       {unreadable ? (
         <Unreadable />
       ) : (
@@ -194,6 +229,6 @@ function Unreadable() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   unreadable: { flex: 1, backgroundColor: color.bg, paddingHorizontal: gutter, justifyContent: 'space-between' },
-});
+}));

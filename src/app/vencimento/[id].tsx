@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Platform, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
@@ -17,7 +17,7 @@ import { isOverdue } from '@/lib/folego';
 import { close } from '@/lib/nav';
 import { useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter } from '@/theme/tokens';
+import { color, gutter, themed } from '@/theme/tokens';
 
 export default function VencimentoDetalhe() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -142,9 +142,9 @@ export default function VencimentoDetalhe() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   pad: { paddingHorizontal: gutter },
   padLeft: { paddingLeft: gutter },
   status: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-});
+}));

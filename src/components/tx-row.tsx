@@ -1,11 +1,11 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { bankById } from '@/data/banks';
 import { CATEGORY, METHOD_LABEL } from '@/data/categories';
 import type { Account, Tx } from '@/data/types';
 import { signedAmount } from '@/lib/ledger';
 import { T } from '@/theme/text';
-import { color } from '@/theme/tokens';
+import { color, themed } from '@/theme/tokens';
 import { Icon } from './icon';
 import { Money } from './money';
 
@@ -79,7 +79,7 @@ export function TxRow({ tx, accounts, perspective, showAccount = true, onPress }
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, minHeight: 60 },
   glyph: {
     width: 38,
@@ -91,4 +91,4 @@ const styles = StyleSheet.create({
   },
   glyphIn: { backgroundColor: 'rgba(31, 107, 82, 0.12)' },
   text: { flex: 1, gap: 1 },
-});
+}));

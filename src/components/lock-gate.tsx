@@ -5,12 +5,18 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { authenticate, lockInfo } from '@/lib/lock';
 import { useFolego, useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter } from '@/theme/tokens';
+import { color, gutter, themed } from '@/theme/tokens';
 import { Baiu } from './baiu/baiu';
 import { Button } from './button';
 import { Wordmark } from './wordmark';
 
 const RELOCK_AFTER_MS = 30_000;
+
+/**
+ * Se o app está bloqueado agora. Fica fora do componente porque trocar o modo claro ou
+ * escuro remonta as telas, e isso não pode bloquear de novo quem já desbloqueou.
+ */
+let lockedNow = true;
 
 /** Enquanto verdadeiro, a cortina não cobre a tela (prompts do sistema deixam o app inativo). */
 let holdCurtain = 0;
@@ -32,7 +38,11 @@ export async function withoutCurtain<T>(fn: () => Promise<T>): Promise<T> {
 export function LockGate({ children }: { children: ReactNode }) {
   const { state } = useStore();
   const enabled = state.settings.lock;
-  const [locked, setLocked] = useState(enabled);
+  const [locked, setLockedState] = useState(() => enabled && lockedNow);
+  const setLocked = useCallback((v: boolean) => {
+    lockedNow = v;
+    setLockedState(v);
+  }, []);
   const [curtain, setCurtain] = useState(false);
   const leftAt = useRef<number | null>(null);
   const prompting = useRef(false);
@@ -43,7 +53,7 @@ export function LockGate({ children }: { children: ReactNode }) {
     const ok = await withoutCurtain(() => authenticate('Desbloquear o Baiu'));
     prompting.current = false;
     if (ok) setLocked(false);
-  }, []);
+  }, [setLocked]);
 
   // desligar o bloqueio em Ajustes destrava na hora
   const showLock = enabled && locked;
@@ -62,7 +72,7 @@ export function LockGate({ children }: { children: ReactNode }) {
       }
     });
     return () => sub.remove();
-  }, [enabled]);
+  }, [enabled, setLocked]);
 
   // pede a biometria assim que a tela de bloqueio aparece
   useEffect(() => {
@@ -76,7 +86,7 @@ export function LockGate({ children }: { children: ReactNode }) {
     return () => {
       alive = false;
     };
-  }, [showLock]);
+  }, [showLock, setLocked]);
 
   return (
     <View style={styles.fill}>
@@ -124,8 +134,8 @@ function LockScreen({ onUnlock }: { onUnlock: () => void }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   fill: { flex: 1 },
   curtain: { backgroundColor: color.bg, alignItems: 'center', justifyContent: 'center' },
   lock: { backgroundColor: color.bg, paddingHorizontal: gutter, justifyContent: 'space-between' },
-});
+}));

@@ -9,7 +9,7 @@ export default function AppTabs() {
     <NativeTabs
       backgroundColor={color.surface}
       tintColor={color.ink}
-      iconColor={{ default: color.ink2, selected: color.ink }}
+      iconColor={{ default: color.ink2, selected: color.onPuffer }}
       labelStyle={{
         default: { color: color.ink2, fontFamily: font.textMedium, fontSize: 13 },
         selected: { color: color.ink, fontFamily: font.textSemi, fontSize: 13 },

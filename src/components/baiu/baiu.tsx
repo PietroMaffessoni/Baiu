@@ -16,7 +16,7 @@ import Animated, {
 import Svg, { Circle, ClipPath, Defs, Ellipse, G, Path, Text as SvgText } from 'react-native-svg';
 
 import { moodOf, type Mood } from '@/lib/folego';
-import { color, font } from '@/theme/tokens';
+import { color, font, mascot } from '@/theme/tokens';
 import { baiuHeight, drawScore, FIN_PATH, geo, VB, viewBox } from './geometry';
 
 export { baiuHeight } from './geometry';
@@ -50,7 +50,8 @@ export function Baiu({ score, width = 180, still, mood: forced, interactive = fa
   const g = useMemo(() => geo(drawScore(score)), [score]);
   const clip = `baiu-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
 
-  const spineOn = onDeep ? color.onDeep : color.ink;
+  // o corpo não muda de cor no escuro, só os espinhos
+  const spineOn = onDeep ? mascot.spineDeep : color.spine;
   const spineOff = onDeep ? color.spineOffDeep : color.spineOff;
 
   const grow = useSharedValue(animate ? 0.86 : 1);
@@ -167,7 +168,7 @@ export function Baiu({ score, width = 180, still, mood: forced, interactive = fa
             <Path
               d={FIN_PATH}
               transform={`translate(${g.fin.x} ${g.fin.y}) rotate(${g.fin.rotate}) scale(${g.fin.scale})`}
-              fill={color.puffer}
+              fill={mascot.body}
             />,
           )}
         </Animated.View>
@@ -176,7 +177,7 @@ export function Baiu({ score, width = 180, still, mood: forced, interactive = fa
             <Path
               d={FIN_PATH}
               transform={`translate(${-g.fin.x} ${g.fin.y}) scale(-1 1) rotate(${g.fin.rotate}) scale(${g.fin.scale})`}
-              fill={color.puffer}
+              fill={mascot.body}
             />,
           )}
         </Animated.View>
@@ -187,18 +188,18 @@ export function Baiu({ score, width = 180, still, mood: forced, interactive = fa
                 <Path d={g.body} />
               </ClipPath>
             </Defs>
-            <Path d={g.body} fill={color.puffer} />
-            <Path d={g.belly} fill={color.surface} clipPath={`url(#${clip})`} />
+            <Path d={g.body} fill={mascot.body} />
+            <Path d={g.belly} fill={mascot.belly} clipPath={`url(#${clip})`} />
             {g.sad ? (
-              <Path d={g.fold} fill="none" stroke={color.spineOff} strokeWidth={3} strokeLinecap="round" />
+              <Path d={g.fold} fill="none" stroke={mascot.fold} strokeWidth={3} strokeLinecap="round" />
             ) : null}
             {g.puff ? (
               <G>
-                <Ellipse cx={0} cy={g.mouthY} rx={4.6} ry={5.2} fill={color.ink} />
-                <Path d={g.cheek} fill="none" stroke={color.pufferShade} strokeWidth={3.4} strokeLinecap="round" />
+                <Ellipse cx={0} cy={g.mouthY} rx={4.6} ry={5.2} fill={mascot.feature} />
+                <Path d={g.cheek} fill="none" stroke={mascot.shade} strokeWidth={3.4} strokeLinecap="round" />
               </G>
             ) : (
-              <Path d={g.mouth} fill="none" stroke={color.ink} strokeWidth={4} strokeLinecap="round" />
+              <Path d={g.mouth} fill="none" stroke={mascot.feature} strokeWidth={4} strokeLinecap="round" />
             )}
             {showScore ? (
               <SvgText
@@ -207,7 +208,7 @@ export function Baiu({ score, width = 180, still, mood: forced, interactive = fa
                 textAnchor="middle"
                 fontFamily={font.displayBold}
                 fontSize={g.numberSize}
-                fill={color.ink}>
+                fill={mascot.feature}>
                 {String(Math.round(score))}
               </SvgText>
             ) : null}
@@ -220,12 +221,12 @@ export function Baiu({ score, width = 180, still, mood: forced, interactive = fa
                 <G
                   key={side}
                   transform={`translate(${side * g.eye.x} ${g.eye.y}) scale(${g.eye.scale})`}>
-                  <Circle r={10} fill={color.ink} />
-                  <Circle cx={3.2} cy={-3.6} r={2.8} fill={color.surface} />
+                  <Circle r={10} fill={mascot.feature} />
+                  <Circle cx={3.2} cy={-3.6} r={2.8} fill={mascot.belly} />
                   {g.sad ? (
                     <Path
                       d={side === 1 ? 'M-9 -20 L9 -15' : 'M-9 -15 L9 -20'}
-                      stroke={color.ink}
+                      stroke={mascot.feature}
                       strokeWidth={4}
                       strokeLinecap="round"
                     />

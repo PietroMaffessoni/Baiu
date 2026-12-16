@@ -1,21 +1,11 @@
 import { router } from 'expo-router';
 import { forwardRef, useState, type ReactNode } from 'react';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  TextInput,
-  View,
-  type TextInputInstance,
-  type TextInputProps,
-} from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { passwordRules, passwordStrength, STRENGTH_LABEL } from '@/lib/auth/validation';
 import { T } from '@/theme/text';
-import { color, font, gutter, radius } from '@/theme/tokens';
+import { color, currentScheme, font, gutter, radius, themed } from '@/theme/tokens';
 import { Icon } from './icon';
 import { tick } from './keypad';
 
@@ -88,7 +78,7 @@ export const Field = forwardRef<TextInputInstance, FieldProps>(function Field(
           ref={ref}
           placeholderTextColor={color.ink3}
           selectionColor={color.action}
-          keyboardAppearance="light"
+          keyboardAppearance={currentScheme()}
           accessibilityLabel={label}
           accessibilityHint={error ?? undefined}
           {...props}
@@ -251,7 +241,7 @@ export function FormNote({ children, tone = 'ink2' }: { children: ReactNode; ton
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   back: { width: 44, height: 44, marginLeft: -10, alignItems: 'center', justifyContent: 'center' },
   field: { marginBottom: 16 },
@@ -285,7 +275,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: 1,
   },
-  boxOn: { backgroundColor: color.action, borderColor: color.action },
+  boxOn: { backgroundColor: color.primary, borderColor: color.primary },
   boxError: { borderColor: color.alert },
   formError: {
     flexDirection: 'row',
@@ -308,4 +298,4 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   noteOk: { backgroundColor: 'rgba(31, 107, 82, 0.10)' },
-});
+}));

@@ -1,6 +1,6 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useMemo } from 'react';
-import { Alert, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BankMark } from '@/components/bank-mark';
@@ -20,7 +20,7 @@ import { dailySpending, last30, sortedTxs } from '@/lib/summary';
 import { close } from '@/lib/nav';
 import { useAccountsById, useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter } from '@/theme/tokens';
+import { color, gutter, themed } from '@/theme/tokens';
 
 export default function ContaDetalhe() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -218,15 +218,15 @@ export default function ContaDetalhe() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   linked: { gap: 2, marginBottom: 4 },
   screen: { flex: 1, backgroundColor: color.bg },
   missing: { alignItems: 'center', justifyContent: 'center' },
   head: { paddingHorizontal: gutter, paddingTop: 12, alignItems: 'flex-start' },
   limitTrack: { height: 6, borderRadius: 3, backgroundColor: color.surfaceHi, overflow: 'hidden' },
-  limitFill: { height: 6, backgroundColor: color.action },
+  limitFill: { height: 6, backgroundColor: color.bar },
   limitRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 6, gap: 12 },
   actions: { paddingHorizontal: gutter, marginTop: 24, gap: 10 },
   pad: { paddingHorizontal: gutter, marginTop: 34 },
   danger: { paddingHorizontal: gutter, marginTop: 72 },
-});
+}));

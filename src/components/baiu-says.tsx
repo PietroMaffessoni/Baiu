@@ -1,9 +1,9 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import type { Alert } from '@/lib/assistant/insights';
 import { maskValues } from '@/lib/assistant/text';
 import { T } from '@/theme/text';
-import { color, gutter, radius } from '@/theme/tokens';
+import { color, gutter, radius, themed } from '@/theme/tokens';
 import { Icon } from './icon';
 
 /**
@@ -95,7 +95,7 @@ export function BaiuSays({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   wrap: { marginHorizontal: gutter, marginTop: 18, alignItems: 'center' },
   tail: {
     width: 14,
@@ -131,4 +131,4 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: color.lineStrong,
   },
-});
+}));

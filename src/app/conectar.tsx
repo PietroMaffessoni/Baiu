@@ -1,15 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import {
-  ActivityIndicator,
-  AppState,
-  Linking,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  View,
-} from 'react-native';
+import { ActivityIndicator, AppState, Linking, Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Baiu } from '@/components/baiu/baiu';
@@ -40,7 +31,7 @@ import { useBank } from '@/lib/bank/use-bank';
 import { close } from '@/lib/nav';
 import { useFolego, useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter, radius } from '@/theme/tokens';
+import { color, gutter, radius, themed } from '@/theme/tokens';
 
 type Step = 'intro' | 'banco' | 'confirmar' | 'aguardando' | 'buscando' | 'pronto' | 'erro';
 
@@ -660,7 +651,7 @@ function Line({ label, value }: { label: string; value: number }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   center: { alignItems: 'center', gap: 14, paddingTop: 12 },
   plate: { padding: 14, gap: 12 },
@@ -690,4 +681,4 @@ const styles = StyleSheet.create({
   term: { flexDirection: 'row', gap: 8, alignItems: 'center' },
   more: { padding: 14, gap: 10 },
   moreHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-});
+}));

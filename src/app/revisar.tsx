@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Baiu } from '@/components/baiu/baiu';
@@ -14,7 +14,7 @@ import type { Tx } from '@/data/types';
 import { shortDate } from '@/lib/dates';
 import { useAccountsById, useFolego, useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter, radius } from '@/theme/tokens';
+import { color, gutter, radius, themed } from '@/theme/tokens';
 
 /**
  * "Confira": movimentos do banco em que o Baiu não teve certeza da
@@ -118,7 +118,7 @@ function Row({ tx, open, onToggle }: { tx: Tx; open: boolean; onToggle: () => vo
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   done: { alignItems: 'center', justifyContent: 'center', gap: 12, padding: gutter },
   row: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
@@ -133,4 +133,4 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     backgroundColor: color.actionWash,
   },
-});
+}));

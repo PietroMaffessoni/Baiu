@@ -1,6 +1,6 @@
 import { Link, router } from 'expo-router';
 import { useMemo } from 'react';
-import { Pressable, RefreshControl, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BaiuSays } from '@/components/baiu-says';
@@ -30,7 +30,7 @@ import { dailySpending, last30, sortedTxs } from '@/lib/summary';
 import { useAuth } from '@/store/auth';
 import { useAccountsById, useFolego, useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, font, gutter, radius } from '@/theme/tokens';
+import { color, font, gutter, radius, themed } from '@/theme/tokens';
 
 export default function Home() {
   const { state, dispatch } = useStore();
@@ -411,7 +411,7 @@ function Flow({ label, value, tone }: { label: string; value: number; tone: 'pos
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   topbar: {
     paddingHorizontal: gutter - 2,
@@ -486,4 +486,4 @@ const styles = StyleSheet.create({
   flowDot: { width: 7, height: 7, borderRadius: 4 },
   sealRow: { flexDirection: 'row', justifyContent: 'space-around', paddingVertical: 18 },
   sealCell: { alignItems: 'center' },
-});
+}));

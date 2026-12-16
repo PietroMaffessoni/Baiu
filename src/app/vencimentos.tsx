@@ -1,6 +1,6 @@
 import { router, Stack } from 'expo-router';
 import { useMemo } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
@@ -13,7 +13,7 @@ import { dueItems, dueLabel, paidLabel, type DueItem } from '@/lib/bills';
 import { addDays } from '@/lib/dates';
 import { useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter } from '@/theme/tokens';
+import { color, gutter, themed } from '@/theme/tokens';
 
 export default function Vencimentos() {
   const { state } = useStore();
@@ -152,10 +152,10 @@ function Group({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   pad: { paddingHorizontal: gutter },
   group: { marginTop: 28, paddingHorizontal: gutter },
   groupTitle: { marginBottom: 10 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 60, paddingVertical: 10 },
-});
+}));

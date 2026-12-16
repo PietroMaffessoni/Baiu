@@ -1,8 +1,8 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import type { DayBar } from '@/lib/summary';
 import { T } from '@/theme/text';
-import { color } from '@/theme/tokens';
+import { color, themed } from '@/theme/tokens';
 
 /**
  * O período como textura: uma barra fina por dia, altura = gasto do dia.
@@ -62,7 +62,7 @@ export function DayBars({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   row: { flexDirection: 'row', alignItems: 'flex-end', gap: 3 },
   col: { flex: 1, alignItems: 'center' },
   bar: { width: '100%', maxWidth: 6, borderTopLeftRadius: 2, borderTopRightRadius: 2 },
@@ -70,4 +70,4 @@ const styles = StyleSheet.create({
   dots: { flexDirection: 'row', gap: 3, height: 9, alignItems: 'center' },
   dot: { width: 4, height: 4, borderRadius: 2, backgroundColor: color.positive },
   labels: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 2 },
-});
+}));

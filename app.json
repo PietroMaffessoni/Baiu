@@ -6,7 +6,7 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "baiu",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.pitroibas.baiu",
@@ -146,7 +146,11 @@
         {
           "backgroundColor": "#0F3238",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 200
+          "imageWidth": 200,
+          "dark": {
+            "backgroundColor": "#0B2328",
+            "image": "./assets/images/splash-icon.png"
+          }
         }
       ],
       "expo-font",

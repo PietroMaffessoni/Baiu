@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
@@ -14,7 +14,7 @@ import type { ChatMsg } from '@/data/types';
 import { AI_ENABLED } from '@/lib/assistant/remote';
 import { maskValues } from '@/lib/assistant/text';
 import { T } from '@/theme/text';
-import { color, radius } from '@/theme/tokens';
+import { color, radius, themed } from '@/theme/tokens';
 import { Baiu } from './baiu/baiu';
 import { Icon, type IconName } from './icon';
 
@@ -169,7 +169,7 @@ export function ContextPreview({ sections, hide }: { sections: { title: string; 
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   userRow: { flexDirection: 'row', justifyContent: 'flex-end', paddingLeft: 48 },
   baiuRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, paddingRight: 24 },
   avatarSlot: { width: 34, paddingTop: 2 },
@@ -208,4 +208,4 @@ const styles = StyleSheet.create({
   typing: { flexDirection: 'row', gap: 6, paddingVertical: 16 },
   dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: color.ink2 },
   preview: { gap: 10, padding: 12, borderRadius: 12, backgroundColor: color.bg },
-});
+}));

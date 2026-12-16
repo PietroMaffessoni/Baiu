@@ -1,14 +1,14 @@
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Platform, Pressable, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { createDemo } from '@/data/demo';
 import { computeFolego } from '@/lib/folego';
 import { T } from '@/theme/text';
-import { color, gutter } from '@/theme/tokens';
+import { color, gutter, themed } from '@/theme/tokens';
 import { Baiu } from './baiu/baiu';
 import { VB } from './baiu/geometry';
 import { Button, IconButton } from './button';
@@ -160,7 +160,7 @@ export function Welcome({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.deep },
   top: {
     flexDirection: 'row',
@@ -174,4 +174,4 @@ const styles = StyleSheet.create({
   points: { marginTop: 20, gap: 10 },
   point: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   signIn: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-});
+}));

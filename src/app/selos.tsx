@@ -1,12 +1,12 @@
 import { useMemo } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { ScrollView, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { sealsFor } from '@/lib/seals';
 import { Seal } from '@/components/seal';
 import { useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter } from '@/theme/tokens';
+import { color, gutter, themed } from '@/theme/tokens';
 
 export default function Selos() {
   const { state } = useStore();
@@ -49,9 +49,9 @@ export default function Selos() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   pad: { paddingHorizontal: gutter },
   grid: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 24, rowGap: 26 },
   cell: { alignItems: 'center', paddingHorizontal: 6 },
-});
+}));

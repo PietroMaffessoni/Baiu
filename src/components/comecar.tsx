@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Platform, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -22,7 +22,7 @@ import {
 import { ESCAPE_MEDIO, JUROS_POR_SEGUNDO, projection, saveOrigin, savingsValue } from '@/lib/comecar';
 import { brl } from '@/lib/money';
 import { T } from '@/theme/text';
-import { color, gutter, radius } from '@/theme/tokens';
+import { color, gutter, radius, themed } from '@/theme/tokens';
 import { Baiu, baiuHeight } from './baiu/baiu';
 import { BankMark } from './bank-mark';
 import { Button, IconButton } from './button';
@@ -684,11 +684,11 @@ function MockGastos() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   bar: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: gutter, paddingBottom: 8 },
   progress: { flex: 1, height: 6, borderRadius: 3, backgroundColor: color.line, overflow: 'hidden' },
-  progressFill: { height: 6, borderRadius: 3, backgroundColor: color.action },
+  progressFill: { height: 6, borderRadius: 3, backgroundColor: color.bar },
   skip: { minWidth: 44, alignItems: 'flex-end' },
   content: { flexGrow: 1, paddingHorizontal: gutter, paddingTop: 12 },
   body: { gap: 12, marginTop: 8 },
@@ -756,4 +756,4 @@ const styles = StyleSheet.create({
     borderCurve: 'continuous',
     backgroundColor: color.surface,
   },
-});
+}));

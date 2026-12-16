@@ -1,9 +1,9 @@
 import * as Haptics from 'expo-haptics';
 import type { ReactNode } from 'react';
-import { ActivityIndicator, Platform, Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Platform, Pressable, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { T } from '@/theme/text';
-import { color, radius } from '@/theme/tokens';
+import { color, currentScheme, radius, themed } from '@/theme/tokens';
 import { Icon, type IconName } from './icon';
 
 type Props = {
@@ -19,7 +19,7 @@ type Props = {
 };
 
 export function Button({ label, onPress, kind = 'primary', icon, disabled, loading, style, accessibilityHint }: Props) {
-  const fg = FG[kind];
+  const fg = color[FG[kind]];
   return (
     <Pressable
       accessibilityRole="button"
@@ -31,7 +31,7 @@ export function Button({ label, onPress, kind = 'primary', icon, disabled, loadi
         if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
         onPress?.();
       }}
-      android_ripple={{ color: kind === 'primary' || kind === 'onDeep' ? 'rgba(255,255,255,0.14)' : 'rgba(15,50,56,0.10)', borderless: false }}
+      android_ripple={{ color: ripple(kind), borderless: false }}
       style={({ pressed }) => [
         styles.base,
         styles[kind],
@@ -80,16 +80,28 @@ export function IconButton({
   );
 }
 
+/** Cor do texto de cada tipo; o valor sai de `color` na hora, então acompanha o modo. */
 const FG = {
-  primary: color.onAction,
-  accent: color.ink,
-  secondary: color.ink,
-  quiet: color.action,
-  onDeep: color.onDeep,
-  danger: color.alert,
-} as const;
+  primary: 'onAction',
+  accent: 'onPuffer',
+  secondary: 'ink',
+  quiet: 'action',
+  onDeep: 'onDeep',
+  danger: 'alert',
+} as const satisfies Record<NonNullable<Props['kind']>, keyof typeof color>;
 
-const styles = StyleSheet.create({
+const LIGHT_RIPPLE = 'rgba(255,255,255,0.14)';
+const DARK_RIPPLE = 'rgba(15,50,56,0.14)';
+
+function ripple(kind: NonNullable<Props['kind']>) {
+  if (kind === 'onDeep') return LIGHT_RIPPLE;
+  // no escuro o botão principal é amarelo: a onda é petróleo, como no botão amarelo do claro
+  if (kind === 'primary') return currentScheme() === 'dark' ? DARK_RIPPLE : LIGHT_RIPPLE;
+  if (kind === 'accent') return DARK_RIPPLE;
+  return color.actionWash;
+}
+
+const styles = themed(() => ({
   base: {
     minHeight: 56,
     borderRadius: radius.pill,
@@ -100,7 +112,7 @@ const styles = StyleSheet.create({
   },
   inner: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   label: { fontSize: 17, lineHeight: 24 },
-  primary: { backgroundColor: color.action },
+  primary: { backgroundColor: color.primary },
   accent: { backgroundColor: color.puffer },
   secondary: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.line },
   quiet: { backgroundColor: 'transparent', minHeight: 44, paddingHorizontal: 12 },
@@ -116,4 +128,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: 'transparent',
   },
-});
+}));

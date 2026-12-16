@@ -1,6 +1,6 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, RefreshControl, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BankMark } from '@/components/bank-mark';
@@ -16,7 +16,7 @@ import { agoLabel, shortDate } from '@/lib/dates';
 import { useBank, useBankStatus } from '@/lib/bank/use-bank';
 import { useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter } from '@/theme/tokens';
+import { color, gutter, themed } from '@/theme/tokens';
 
 const STATUS_LINE: Record<BankItem['status'], string> = {
   ok: 'Conectado',
@@ -215,10 +215,10 @@ function ItemCard({ item, onUnlinked }: { item: BankItem; onUnlinked: () => void
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   card: { padding: 14, gap: 12 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   actions: { gap: 4 },
   consent: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 10 },
-});
+}));

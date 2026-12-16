@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Baiu } from '@/components/baiu/baiu';
@@ -7,7 +7,7 @@ import { Rule } from '@/components/layout';
 import { MOODS } from '@/lib/folego';
 import { useFolego, useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter } from '@/theme/tokens';
+import { color, gutter, themed } from '@/theme/tokens';
 
 /** Barra em dez segmentos, como no guia: cada segmento vale um décimo do pilar. */
 function Segments({ points, max }: { points: number; max: number }) {
@@ -123,7 +123,7 @@ export default function FolegoSheet() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   top: { alignItems: 'center', paddingHorizontal: gutter, paddingTop: 28, paddingBottom: 24 },
   scale: { flexDirection: 'row', gap: 4, marginTop: 22, alignSelf: 'stretch' },
@@ -153,4 +153,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+}));

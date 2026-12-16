@@ -24,19 +24,21 @@ type Props = TextProps & {
   align?: TextStyle['textAlign'];
 };
 
-export const tones = {
-  ink: color.ink,
-  ink2: color.ink2,
-  ink3: color.ink3,
-  action: color.action,
-  positive: color.positive,
-  alert: color.alert,
-  onAction: color.onAction,
-  onDeep: color.onDeep,
-  onDeep2: color.onDeep2,
+/** Tons de texto. O valor sai de `color` na hora de desenhar, então acompanha o modo. */
+const tones = {
+  ink: 'ink',
+  ink2: 'ink2',
+  ink3: 'ink3',
+  action: 'action',
+  positive: 'positive',
+  alert: 'alert',
+  onAction: 'onAction',
+  onDeep: 'onDeep',
+  onDeep2: 'onDeep2',
   /** Amarelo: só sobre petróleo, nunca sobre fundo claro. */
-  puffer: color.puffer,
-} as const;
+  puffer: 'puffer',
+  onPuffer: 'onPuffer',
+} as const satisfies Record<string, keyof typeof color>;
 
 export type Tone = keyof typeof tones;
 
@@ -54,7 +56,7 @@ export function T({ variant = 'body', tone = 'ink', tabular, align, style, ...re
       maxFontSizeMultiplier={maxScale[variant] ?? 1.6}
       style={[
         styles[variant],
-        { color: tones[tone] },
+        { color: color[tones[tone]] },
         tabular && styles.tabular,
         align ? { textAlign: align } : null,
         style,

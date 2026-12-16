@@ -1,8 +1,8 @@
 import * as Haptics from 'expo-haptics';
 import { useRef, useState } from 'react';
-import { Platform, StyleSheet, View, type GestureResponderEvent, type ViewInstance } from 'react-native';
+import { Platform, View, type GestureResponderEvent, type ViewInstance } from 'react-native';
 
-import { color } from '@/theme/tokens';
+import { color, themed } from '@/theme/tokens';
 
 const THUMB = 30;
 
@@ -92,7 +92,7 @@ export function Slider({ value, min, max, step, onChange, label, spoken }: Props
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   track: { height: 44, justifyContent: 'center' },
   rail: {
     height: 8,
@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
     marginHorizontal: THUMB / 2,
     overflow: 'hidden',
   },
-  fill: { height: 8, backgroundColor: color.action },
+  fill: { height: 8, backgroundColor: color.bar },
   thumb: {
     position: 'absolute',
     width: THUMB,
@@ -109,6 +109,6 @@ const styles = StyleSheet.create({
     borderRadius: THUMB / 2,
     backgroundColor: color.surface,
     borderWidth: 3,
-    borderColor: color.action,
+    borderColor: color.bar,
   },
-});
+}));

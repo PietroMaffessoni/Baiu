@@ -1,9 +1,9 @@
 import * as Haptics from 'expo-haptics';
 import { useState } from 'react';
-import { Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Platform, Pressable, Text, View } from 'react-native';
 
 import { brlParts } from '@/lib/money';
-import { color, font, gutter } from '@/theme/tokens';
+import { color, font, gutter, themed } from '@/theme/tokens';
 import { Icon } from './icon';
 
 export const MAX_CENTS = 9_999_999_999; // R$ 99.999.999,99
@@ -86,11 +86,11 @@ export function Keypad({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   amount: { flexDirection: 'row', alignItems: 'baseline', marginTop: 22 },
   amountSmall: { fontFamily: font.display, marginRight: 4 },
   amountInt: { fontFamily: font.displayBold, color: color.ink, letterSpacing: -1, flexShrink: 1 },
   keypad: { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: gutter - 6, marginTop: 16 },
   key: { width: '33.333%', height: 58, alignItems: 'center', justifyContent: 'center', borderRadius: 16 },
   keyText: { fontFamily: font.display, fontSize: 26, color: color.ink },
-});
+}));

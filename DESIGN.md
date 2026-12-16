@@ -1,7 +1,7 @@
 ---
 name: Baiu
 description: Finanças pessoais com um baiacu que enche conforme o fôlego do dinheiro.
-source: "Guia visual do designer contratado, entregue em dezembro de 2026 (baiu-entrega.zip)."
+source: "Guia visual do designer contratado, entregue em dezembro de 2026 (baiu-entrega.zip; modo escuro em baiu-entrega-v2.zip, 7-modo-escuro/temas.json)."
 colors:
   nevoa: "#E8EEED"
   barriga: "#FFFFFF"
@@ -40,6 +40,18 @@ measures:
 
 O visual vem do guia do designer contratado (dezembro de 2026). O material original fica fora do repositório. Os valores acima estão em `src/theme/tokens.ts` e `src/theme/text.tsx`, e as telas os usam por nome: `color.bg`, `color.ink`, `font.display` etc. Nenhuma tela deve ter cor ou fonte soltas.
 
+## Modo claro e escuro
+
+O app segue o modo do aparelho: abre escuro se o celular está no escuro, claro se está no claro, e troca sozinho se o modo mudar com o app aberto. Não há escolha nos Ajustes.
+
+- Cada nome de `color` tem um valor claro e um escuro (`src/theme/tokens.ts`). As telas usam os nomes, nunca o valor, e as folhas de estilo com cor são feitas com `themed(() => ({ ... }))`, e não com `StyleSheet.create`, para acompanhar o modo.
+- Ao trocar o modo, a raiz (`src/app/_layout.tsx`, `useAppScheme`) remonta as telas com as cores novas. A navegação continua onde estava, mas o que estava digitado num formulário aberto se perde.
+- Valores do escuro (designer): fundo #0B2328, superfície #143A41, controle #1F4B53, linha #2C5960, texto #EEF4F3, apoio #A3BCBD, alerta em coral #FF8F7A, barras #CFE0DF.
+- O botão principal (`primary`) e o que está marcado (caixa, opção, interruptor) viram amarelo com texto petróleo. Links, ícones e a escolha num grupo (`action`) ficam no tom do texto. Texto sobre amarelo é sempre petróleo (`onPuffer`).
+- Não vieram do designer, escolhidos para o escuro: `positive` #6CC5A0, `lineStrong` #3F6266 e `ink3` igual ao apoio. Confirmar com ele.
+- O mascote não muda de cor (`mascot` em `tokens.ts`); só os espinhos: abertos brancos e fechados #3F6266.
+- Teclado, calendário, barra de status, abertura (splash #0B2328) e fundo da janela acompanham o modo.
+
 ## Ideia
 
 Claro, calmo e com uma cor só de marca. O fundo é névoa, as áreas de leitura são brancas (barriga), e texto, botões e marca são petróleo (fundo do mar). O amarelo do baiacu é raro e por isso chama atenção. A saúde financeira aparece no próprio mascote, não em gráfico de rosca nem em cartão com degradê.
@@ -58,6 +70,8 @@ Algumas telas de abertura usam petróleo de ponta a ponta: as boas-vindas e a pr
 | `puffer` | baiacu #E2AE3A | mascote, aba ativa, botão principal sobre petróleo, pingo do i |
 | `alert` | #AD3728 | passou do limite ou falta dinheiro, sempre com texto explicando |
 | `positive` | #1F6B52 | dinheiro que entrou. Não está no guia, que não definiu cor de entrada; é escura para dar 5,4:1 sobre a névoa |
+| `primary` | petróleo (amarelo no escuro) | fundo do botão principal e do que está marcado |
+| `bar` | petróleo (#CFE0DF no escuro) | preenchimento das barras |
 | `deep`, `onDeep`, `onDeep2` | petróleo, branco, #B9CBCA | telas e áreas em petróleo |
 
 Regras do guia:
@@ -80,7 +94,7 @@ Variantes do componente `T`: `display` (saldo), `hero` (título de destaque), `t
 - **Placa** (`Plate`): branca, raio 16, sem borda nem sombra.
 - **Campos**: brancos, borda de linha de 1 px, raio 14, Red Hat Text 16. Ao focar, a borda fica petróleo.
 - **Escolhas** (`Chips`, segmentos): brancas com borda de linha; a escolhida fica petróleo com texto branco.
-- **Abas**: barra branca. No Android, a aba ativa ganha a pílula amarela do guia; no iPhone, a barra é a do sistema, com ícone e rótulo em petróleo. São as quatro abas do app: Início, Contas, Extrato e Investir. O guia desenhou três abas diferentes, mas a navegação não mudou.
+- **Abas**: barra branca. No Android, a aba ativa ganha a pílula amarela do guia; no iPhone, a barra é a do sistema, com ícone e rótulo em petróleo. No lançamento são três abas: Início, Contas e Extrato (Investir está desligada, ver `src/lib/features.ts`). O guia desenhou três abas diferentes, mas a navegação não mudou.
 - **Avatar de banco** (`BankMark`): círculo de 40 com as iniciais, na cor de cada banco (`src/data/banks.ts`), para reconhecer a conta de relance. É a única exceção à paleta. Nunca o logo do banco.
 - **Barras**: 8 de altura, raio 4, trilha em linha. No detalhe do fôlego, cada pilar tem uma barra de dez segmentos.
 
@@ -88,7 +102,7 @@ Variantes do componente `T`: `display` (saldo), `hero` (título de destaque), `t
 
 O desenho é o do guia (`src/components/baiu/geometry.ts`, portado de `baiacu.js`). A nota de 0 a 100 controla corpo, cara e espinhos:
 - O anel de espinhos tem sempre o mesmo tamanho; só o corpo cresce.
-- Os espinhos abertos ficam petróleo (ou brancos sobre petróleo, com `onDeep`). Os fechados ficam em espinho-apagado.
+- Os espinhos abertos ficam petróleo (brancos sobre petróleo, com `onDeep`, e no modo escuro). Os fechados ficam em espinho-apagado. O resto do corpo não muda de cor em nenhum modo.
 - Murcho fica triste e sem espinho aberto. Daí em diante o corpo enche, a boca vira "o" e depois sorriso, até todos os espinhos abertos em 100.
 - O app chama de murcho tudo abaixo de 25, e o guia desenha triste abaixo de 20. Por isso `drawScore` encolhe as notas abaixo de 25, para a cara acompanhar o humor do app.
 - `showScore` escreve a nota na barriga (Display 700, petróleo). A fala para leitores de tela sempre diz humor e nota.
@@ -103,4 +117,4 @@ O desenho é o do guia (`src/components/baiu/geometry.ts`, portado de `baiacu.js
 
 ## O que o guia não desenhou
 
-Modo escuro, tablet, carregamento, erro de conexão, falta de internet, investimentos, transações, perfil e configurações. Essas telas seguem as regras acima.
+Tablet, carregamento, erro de conexão, falta de internet, investimentos, transações, perfil e configurações. Essas telas seguem as regras acima.

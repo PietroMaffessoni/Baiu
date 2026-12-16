@@ -1,7 +1,7 @@
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Alert, Linking, Platform, ScrollView, StyleSheet, Switch, View } from 'react-native';
+import { Alert, Linking, Platform, ScrollView, Switch, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
@@ -19,7 +19,7 @@ import { useSubscription } from '@/lib/subscription/use-subscription';
 import { useAuth } from '@/store/auth';
 import { useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter } from '@/theme/tokens';
+import { color, gutter, themed } from '@/theme/tokens';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -332,7 +332,7 @@ function Toggle({
       value={value}
       onValueChange={onChange}
       disabled={disabled}
-      trackColor={{ true: color.action, false: color.surfaceHi }}
+      trackColor={{ true: color.primary, false: color.surfaceHi }}
       thumbColor={Platform.OS === 'android' ? color.ink : undefined}
       ios_backgroundColor={color.surfaceHi}
       accessibilityLabel={label}
@@ -351,9 +351,9 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   group: { marginTop: 24, paddingHorizontal: gutter },
   groupTitle: { marginBottom: 8, marginLeft: 4 },
   about: { alignItems: 'center', marginTop: 40 },
-});
+}));

@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Platform, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
@@ -16,7 +16,7 @@ import { signedAmount } from '@/lib/ledger';
 import { close } from '@/lib/nav';
 import { useAccountsById, useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter } from '@/theme/tokens';
+import { color, gutter, themed } from '@/theme/tokens';
 
 const nameOf = (a?: Account) => (a ? (a.nickname ?? bankById(a.bankId).name) : 'Conta removida');
 const TIPO = { saida: 'Saída', entrada: 'Entrada', transferencia: 'Transferência' } as const;
@@ -169,7 +169,7 @@ export default function MovimentoDetalhe() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
   pad: { paddingHorizontal: gutter },
   glyph: {
@@ -184,4 +184,4 @@ const styles = StyleSheet.create({
   },
   glyphIn: { backgroundColor: 'rgba(31, 107, 82, 0.12)', borderColor: 'rgba(31, 107, 82, 0.28)' },
   danger: { marginTop: 56 },
-});
+}));

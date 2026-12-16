@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { IconButton } from '@/components/button';
 import { DayBars } from '@/components/day-bars';
@@ -14,7 +14,7 @@ import { signedAmount } from '@/lib/ledger';
 import { dailySpending, flowsIn, periodsFor, sortedTxs } from '@/lib/summary';
 import { useAccountsById, useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter, radius } from '@/theme/tokens';
+import { color, gutter, radius, themed } from '@/theme/tokens';
 
 type Filter = 'tudo' | 'entradas' | 'saidas';
 
@@ -171,7 +171,7 @@ export default function Extrato() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   pad: { paddingHorizontal: gutter },
   totals: { flexDirection: 'row', gap: 12 },
   segment: {
@@ -187,4 +187,4 @@ const styles = StyleSheet.create({
   segOn: { backgroundColor: color.action },
   day: { marginTop: 24, paddingHorizontal: gutter },
   dayHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 8 },
-});
+}));

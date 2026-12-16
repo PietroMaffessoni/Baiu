@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, LinearTransition } from 'react-native-reanimated';
 
 import { BankMark } from '@/components/bank-mark';
@@ -17,7 +17,7 @@ import { brl } from '@/lib/money';
 import { sortedTxs, summarize } from '@/lib/summary';
 import { useAccountsById, useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter } from '@/theme/tokens';
+import { color, gutter, themed } from '@/theme/tokens';
 
 const GROUPS: { kind: AccountKind; title: string }[] = [
   { kind: 'corrente', title: 'Contas correntes' },
@@ -229,7 +229,7 @@ function AccountRow({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = themed(() => ({
   pad: { paddingHorizontal: gutter },
   summary: { padding: 18, gap: 4 },
   stack: { flexDirection: 'row', gap: 3, marginTop: 14, borderRadius: 4, overflow: 'hidden' },
@@ -251,4 +251,4 @@ const styles = StyleSheet.create({
   expand: { paddingLeft: 54, paddingBottom: 8 },
   open: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44 },
   soon: { flexDirection: 'row', gap: 8, alignItems: 'flex-start' },
-});
+}));
