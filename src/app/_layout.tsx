@@ -1,5 +1,5 @@
 import { useFonts } from 'expo-font';
-import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
+import { DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
@@ -23,42 +23,47 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 SplashScreen.setOptions({ fade: true, duration: 350 });
 
 const theme = {
-  ...DarkTheme,
+  ...DefaultTheme,
+  dark: false,
   colors: {
-    ...DarkTheme.colors,
-    primary: color.lantern,
-    background: color.night,
-    card: color.night,
-    text: color.paper,
+    ...DefaultTheme.colors,
+    primary: color.action,
+    background: color.bg,
+    card: color.bg,
+    text: color.ink,
     border: color.line,
-    notification: color.vermilion,
+    notification: color.alert,
   },
 };
 
 const pushedHeader = {
   headerShown: true,
   headerTransparent: false,
-  headerStyle: { backgroundColor: color.night },
-  headerTintColor: color.lantern,
-  headerTitleStyle: { fontFamily: font.bold, color: color.paper, fontSize: 17 },
+  headerStyle: { backgroundColor: color.bg },
+  headerTintColor: color.ink,
+  headerTitleStyle: { fontFamily: font.display, color: color.ink, fontSize: 17 },
   headerShadowVisible: false,
   headerBackButtonDisplayMode: 'minimal' as const,
 };
 
-const modal = { presentation: 'modal' as const, contentStyle: { backgroundColor: color.night } };
+const modal = { presentation: 'modal' as const, contentStyle: { backgroundColor: color.bg } };
 
 const sheet = {
   presentation: 'formSheet' as const,
   sheetAllowedDetents: [0.94],
   sheetGrabberVisible: true,
   sheetCornerRadius: 28,
-  contentStyle: { backgroundColor: color.nightDeep },
+  contentStyle: { backgroundColor: color.bg },
 };
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
-    [font.black]: require('../../assets/fonts/ZenMaruGothic-900Black.ttf'),
-    [font.bold]: require('../../assets/fonts/ZenMaruGothic-700Bold.ttf'),
+    [font.displayBold]: require('../../assets/fonts/RedHatDisplay-Bold.ttf'),
+    [font.display]: require('../../assets/fonts/RedHatDisplay-SemiBold.ttf'),
+    [font.displayMedium]: require('../../assets/fonts/RedHatDisplay-Medium.ttf'),
+    [font.text]: require('../../assets/fonts/RedHatText-Regular.ttf'),
+    [font.textMedium]: require('../../assets/fonts/RedHatText-Medium.ttf'),
+    [font.textSemi]: require('../../assets/fonts/RedHatText-SemiBold.ttf'),
   });
 
   return (
@@ -102,14 +107,14 @@ function Navigation({ fontsLoaded, authReady }: { fontsLoaded: boolean; authRead
 
   return (
     <ThemeProvider value={theme}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       {unreadable ? (
         <Unreadable />
       ) : (
         <LockGate>
           {/* cada grupo diz para onde vai quem não pode entrar nele (redirectTo, SDK 58): sem isso o
               Expo Router escolhe "a primeira tela disponível", e a ordem não é garantida */}
-          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.night } }}>
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: color.bg } }}>
             <Stack.Protected guard={!inApp} redirectTo="/">
               <Stack.Screen name="boas-vindas" options={{ animation: 'fade' }} />
               <Stack.Screen name="comecar" />
@@ -190,5 +195,5 @@ function Unreadable() {
 }
 
 const styles = StyleSheet.create({
-  unreadable: { flex: 1, backgroundColor: color.night, paddingHorizontal: gutter, justifyContent: 'space-between' },
+  unreadable: { flex: 1, backgroundColor: color.bg, paddingHorizontal: gutter, justifyContent: 'space-between' },
 });

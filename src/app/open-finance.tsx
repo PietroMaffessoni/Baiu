@@ -14,5 +14,5 @@ export default function OpenFinanceVolta() {
     if (router.canGoBack()) router.back();
     else router.replace('/');
   }, []);
-  return <View style={{ flex: 1, backgroundColor: color.night }} />;
+  return <View style={{ flex: 1, backgroundColor: color.bg }} />;
 }

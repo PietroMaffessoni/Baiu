@@ -68,7 +68,7 @@ export default function Autorizacao() {
   if (record === undefined && !error) {
     return (
       <View style={[styles.screen, { alignItems: 'center', justifyContent: 'center' }]}>
-        <ActivityIndicator color={color.lantern} />
+        <ActivityIndicator color={color.action} />
       </View>
     );
   }
@@ -76,7 +76,7 @@ export default function Autorizacao() {
   if (!record) {
     return (
       <View style={[styles.screen, { padding: gutter }]}>
-        <T variant="callout" tone={error ? 'vermilion' : 'ink2'}>
+        <T variant="callout" tone={error ? 'alert' : 'ink2'}>
           {error ?? 'Essa autorização não foi encontrada.'}
         </T>
       </View>
@@ -131,7 +131,7 @@ export default function Autorizacao() {
       </View>
 
       {error ? (
-        <T variant="callout" tone="vermilion">
+        <T variant="callout" tone="alert">
           {error}
         </T>
       ) : null}
@@ -176,8 +176,8 @@ function Row({ label, value }: { label: string; value: string }) {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   plate: { padding: 14, gap: 12 },
   bullet: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
-  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: color.lantern, marginTop: 7 },
+  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: color.action, marginTop: 7 },
 });

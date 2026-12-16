@@ -101,10 +101,10 @@ export const IOS_HIDDEN_APP =
   'Antes de ir para o banco, certifique-se de que o aplicativo está instalado e não está no modo "Ocultar e exigir Face ID".';
 
 /** Situação de cada autorização, como aparece no histórico. */
-export const CONSENT_STATUS: Record<string, { label: string; tone: 'jade' | 'lantern' | 'vermilion' | 'ink3' }> = {
-  autorizada: { label: 'Ativa', tone: 'jade' },
-  pendente: { label: 'Aguardando autorização no banco', tone: 'lantern' },
-  recusada: { label: 'Recusada no banco', tone: 'vermilion' },
-  vencida: { label: 'Vencida: precisa reconectar', tone: 'vermilion' },
+export const CONSENT_STATUS: Record<string, { label: string; tone: 'positive' | 'action' | 'alert' | 'ink3' }> = {
+  autorizada: { label: 'Ativa', tone: 'positive' },
+  pendente: { label: 'Aguardando autorização no banco', tone: 'action' },
+  recusada: { label: 'Recusada no banco', tone: 'alert' },
+  vencida: { label: 'Vencida: precisa reconectar', tone: 'alert' },
   cancelada: { label: 'Cancelada', tone: 'ink3' },
 };

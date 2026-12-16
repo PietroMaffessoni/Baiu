@@ -176,7 +176,7 @@ export function Comecar({
             accessibilityRole="button"
             hitSlop={10}
             style={styles.skip}>
-            <T variant="calloutStrong" tone="lantern">
+            <T variant="calloutStrong" tone="action">
               Pular
             </T>
           </Pressable>
@@ -292,7 +292,7 @@ export function Comecar({
               <View style={styles.things}>
                 {p.coisas.map((c, i) => (
                   <Animated.View key={c.key} entering={FadeIn.delay(200 + i * 220).duration(400)} style={styles.thing}>
-                    <T variant="hero" tone="lantern" tabular>
+                    <T variant="hero" tone="action" tabular>
                       {count(c.n)}
                     </T>
                     <T variant="title3" style={{ flex: 1 }}>
@@ -394,7 +394,7 @@ export function Comecar({
                   Crie sua conta e use o Baiu por uma semana, de graça. Depois, a assinatura é cobrada pela loja do seu
                   celular, e você cancela quando quiser.
                 </T>
-                <T variant="callout" tone="lantern">
+                <T variant="callout" tone="action">
                   {`Em média, escapam ${reais(escape)} por mês ${quem}. Com o Baiu, você vê para onde vai ${casa ? 'o da sua' : 'o seu'}.`}
                 </T>
               </>
@@ -464,8 +464,8 @@ function Options<V extends string>({
               on && styles.optionOn,
               pressed && { opacity: 0.85 },
             ]}>
-            <View style={[styles.optionIcon, on && { backgroundColor: color.lantern }]}>
-              <Icon name={o.icon} size={18} tint={on ? color.night : color.lantern} />
+            <View style={[styles.optionIcon, on && { backgroundColor: color.action }]}>
+              <Icon name={o.icon} size={18} tint={on ? color.onAction : color.action} />
             </View>
             <View style={{ flex: grid ? undefined : 1, gap: 2 }}>
               <T variant={grid ? 'calloutStrong' : 'bodyStrong'}>{o.label}</T>
@@ -475,7 +475,7 @@ function Options<V extends string>({
                 </T>
               ) : null}
             </View>
-            {on && !grid ? <Icon name="check" size={18} tint={color.lantern} weight="semibold" /> : null}
+            {on && !grid ? <Icon name="check" size={18} tint={color.action} weight="semibold" /> : null}
           </Pressable>
         );
       })}
@@ -487,7 +487,7 @@ function Options<V extends string>({
 function StatBlock({ stat }: { stat: Stat }) {
   return (
     <View style={{ gap: 6 }}>
-      <T variant="hero" tone="lantern" accessibilityLabel={stat.spoken}>
+      <T variant="hero" tone="action" accessibilityLabel={stat.spoken}>
         {stat.value}
       </T>
       <T variant="title3">{stat.title}</T>
@@ -507,7 +507,7 @@ function Plano({ monthly, objetivo }: { monthly: number; objetivo: Objetivo }) {
       <T variant="callout" tone="ink2">
         {`Guardando esses ${reais(monthly)} por mês na poupança, em 1 ano você junta`}
       </T>
-      <T variant="hero" tone="lantern" tabular>
+      <T variant="hero" tone="action" tabular>
         {reais(ano)}
       </T>
       <T variant="callout">{`para ${o.para}. Em 5 anos, ${reais(savingsValue(monthly, 60))}.`}</T>
@@ -526,7 +526,7 @@ function JurosAoVivo() {
   return (
     <T
       variant="display"
-      tone="vermilion"
+      tone="alert"
       tabular
       numberOfLines={1}
       adjustsFontSizeToFit
@@ -558,7 +558,7 @@ function CountUp({ value, format, spoken }: { value: number; format: (n: number)
   return (
     <T
       variant="display"
-      tone="lantern"
+      tone="action"
       tabular
       numberOfLines={1}
       adjustsFontSizeToFit
@@ -610,11 +610,11 @@ function MockContas() {
       <View style={styles.mockLine} />
       {moves.map((m) => (
         <View key={m.title} style={styles.mockRow}>
-          <Icon name={m.value > 0 ? 'income' : 'basket'} size={16} tint={m.value > 0 ? color.jade : color.ink2} />
+          <Icon name={m.value > 0 ? 'income' : 'basket'} size={16} tint={m.value > 0 ? color.positive : color.ink2} />
           <T variant="callout" style={{ flex: 1 }}>
             {m.title}
           </T>
-          <T variant="callout" tabular tone={m.value > 0 ? 'jade' : 'paper'}>
+          <T variant="callout" tabular tone={m.value > 0 ? 'positive' : 'ink'}>
             {brl(m.value, { sign: 'always' })}
           </T>
         </View>
@@ -649,11 +649,11 @@ function MockGastos() {
           {rows.map((r, i) => (
             <View key={r.title} style={{ gap: 6 }}>
               <View style={styles.mockRow}>
-                <Icon name={r.icon} size={16} tint={r.off ? color.vermilion : color.ink2} />
+                <Icon name={r.icon} size={16} tint={r.off ? color.alert : color.ink2} />
                 <T variant="callout" style={{ flex: 1 }}>
                   {r.title}
                 </T>
-                <T variant="calloutStrong" tabular tone={r.off ? 'vermilion' : 'paper'}>
+                <T variant="calloutStrong" tabular tone={r.off ? 'alert' : 'ink'}>
                   {brl(r.value, { cents: false })}
                 </T>
               </View>
@@ -663,7 +663,7 @@ function MockGastos() {
                   style={[
                     styles.trackFill,
                     { width: `${(r.value / top) * 100}%` },
-                    r.off && { backgroundColor: color.vermilion },
+                    r.off && { backgroundColor: color.alert },
                   ]}
                 />
               </View>
@@ -685,10 +685,10 @@ function MockGastos() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   bar: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: gutter, paddingBottom: 8 },
-  progress: { flex: 1, height: 4, borderRadius: 2, backgroundColor: color.plateHi, overflow: 'hidden' },
-  progressFill: { height: 4, borderRadius: 2, backgroundColor: color.lantern },
+  progress: { flex: 1, height: 6, borderRadius: 3, backgroundColor: color.line, overflow: 'hidden' },
+  progressFill: { height: 6, borderRadius: 3, backgroundColor: color.action },
   skip: { minWidth: 44, alignItems: 'flex-end' },
   content: { flexGrow: 1, paddingHorizontal: gutter, paddingTop: 12 },
   body: { gap: 12, marginTop: 8 },
@@ -704,7 +704,7 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: radius.plate,
     borderCurve: 'continuous',
-    backgroundColor: color.plate,
+    backgroundColor: color.surface,
     borderWidth: 1.5,
     borderColor: color.line,
   },
@@ -718,44 +718,42 @@ const styles = StyleSheet.create({
     padding: 12,
     minHeight: 96,
   },
-  optionOn: { borderColor: color.lantern, backgroundColor: color.lanternWash },
+  optionOn: { borderColor: color.action, backgroundColor: color.actionWash },
   optionIcon: {
     width: 36,
     height: 36,
     borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: color.lanternWash,
+    backgroundColor: color.actionWash,
   },
-  quote: { gap: 6, padding: 16, borderRadius: radius.plate, backgroundColor: color.plate },
+  quote: { gap: 6, padding: 16, borderRadius: radius.plate, backgroundColor: color.surface },
   plan: {
     gap: 4,
     padding: 16,
     marginTop: 4,
     borderRadius: radius.plate,
     borderCurve: 'continuous',
-    backgroundColor: color.plate,
+    backgroundColor: color.surface,
   },
   mock: {
     padding: 16,
     borderRadius: radius.plate,
     borderCurve: 'continuous',
-    backgroundColor: color.nightDeep,
-    borderWidth: 1,
-    borderColor: color.lineStrong,
+    backgroundColor: color.surface,
     gap: 2,
   },
   mockRows: { gap: 10, marginTop: 12 },
   mockRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4 },
   mockLine: { height: 1, backgroundColor: color.line, marginVertical: 8 },
-  track: { height: 4, borderRadius: 2, backgroundColor: color.plateHi, overflow: 'hidden' },
-  trackFill: { height: 4, borderRadius: 2, backgroundColor: color.ink3 },
+  track: { height: 8, borderRadius: 4, backgroundColor: color.line, overflow: 'hidden' },
+  trackFill: { height: 8, borderRadius: 4, backgroundColor: color.ink },
   notice: {
     flexDirection: 'row',
     gap: 12,
     padding: 14,
     borderRadius: radius.plate,
     borderCurve: 'continuous',
-    backgroundColor: color.plate,
+    backgroundColor: color.surface,
   },
 });

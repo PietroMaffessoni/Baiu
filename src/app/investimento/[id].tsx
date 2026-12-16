@@ -116,7 +116,7 @@ export default function InvestimentoDetalhe() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.nightDeep },
+  screen: { flex: 1, backgroundColor: color.bg },
   pad: { paddingHorizontal: gutter },
   kind: {
     alignSelf: 'flex-start',
@@ -124,7 +124,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: radius.tile,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
     borderColor: color.lineStrong,
     alignItems: 'center',
   },

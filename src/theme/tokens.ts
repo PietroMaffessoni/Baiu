@@ -1,31 +1,55 @@
 /**
- * Baiu: chão índigo, luz âmbar, papel.
- * Vermelhão e jade só aparecem como estado (selo, alerta, entrada).
+ * Baiu: névoa, barriga e fundo do mar. O amarelo do baiacu é só do mascote, da aba
+ * ativa, do botão principal sobre petróleo e da barra do mês. O vermelho só aparece
+ * quando algo passou do limite ou falta dinheiro, sempre com texto explicando.
+ * Fonte: guia visual do designer (dezembro de 2026).
  */
 export const color = {
-  night: '#0F1A3D',
-  nightDeep: '#0A1230',
-  plate: '#16234D',
-  plateHi: '#1E2D5E',
-  line: 'rgba(168, 184, 238, 0.14)',
-  lineStrong: 'rgba(168, 184, 238, 0.30)',
-  paper: '#F4F0E6',
-  ink2: '#A9B3D6',
-  ink3: '#8B96C0',
-  lantern: '#FFB648',
-  lanternCore: '#FFE3A1',
-  lanternDeep: '#E58A2B',
-  lanternWash: 'rgba(255, 182, 72, 0.12)',
-  vermilion: '#F76B50',
-  vermilionWash: 'rgba(242, 87, 60, 0.14)',
-  jade: '#5ED6A7',
-  lacquer: '#151A2E',
-  sumi: '#2A1A10',
+  /** Névoa: fundo das telas. */
+  bg: '#E8EEED',
+  /** Barriga: listas e áreas de leitura. */
+  surface: '#FFFFFF',
+  /** Toque e trilhas sobre névoa ou barriga. */
+  surfaceHi: '#DCE5E4',
+  /** Divisórias e trilhas das barras. */
+  line: '#C9D5D4',
+  lineStrong: '#A9BBBA',
+  /** Fundo do mar: texto, botões e marca. */
+  ink: '#0F3238',
+  /** Raso: texto secundário. */
+  ink2: '#44696C',
+  ink3: '#4D7073',
+  /** Botões, links e marcas de estado: o mesmo petróleo do texto. */
+  action: '#0F3238',
+  onAction: '#FFFFFF',
+  actionWash: 'rgba(15, 50, 56, 0.08)',
+  /** Baiacu: o amarelo do mascote e do destaque. */
+  puffer: '#E2AE3A',
+  pufferShade: '#C18A22',
+  /** Alerta: passou do limite ou falta dinheiro. */
+  alert: '#AD3728',
+  alertWash: 'rgba(173, 55, 40, 0.10)',
+  /** Entradas e ganhos. Escuro o bastante para texto sobre névoa (5,4:1). */
+  positive: '#1F6B52',
+  /** Áreas em petróleo (boas-vindas, Começar, cabeçalhos). */
+  deep: '#0F3238',
+  onDeep: '#FFFFFF',
+  onDeep2: '#B9CBCA',
+  deepTrack: '#2F5358',
+  deepLine: 'rgba(255, 255, 255, 0.16)',
+  /** Espinhos ainda fechados do mascote. */
+  spineOff: '#A9BBBA',
+  spineOffDeep: '#3F6266',
 } as const;
 
+/** Red Hat Display para valores e títulos; Red Hat Text para todo o resto. */
 export const font = {
-  black: 'ZenMaru-Black',
-  bold: 'ZenMaru-Bold',
+  displayBold: 'RedHatDisplay-Bold',
+  display: 'RedHatDisplay-SemiBold',
+  displayMedium: 'RedHatDisplay-Medium',
+  text: 'RedHatText-Regular',
+  textMedium: 'RedHatText-Medium',
+  textSemi: 'RedHatText-SemiBold',
 } as const;
 
 export const space = {
@@ -41,10 +65,10 @@ export const space = {
 } as const;
 
 /** Margem lateral de toda tela. */
-export const gutter = 20;
+export const gutter = 24;
 
 export const radius = {
   tile: 10,
-  plate: 18,
+  plate: 16,
   pill: 999,
 } as const;

@@ -15,7 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { passwordRules, passwordStrength, STRENGTH_LABEL } from '@/lib/auth/validation';
 import { T } from '@/theme/text';
-import { color, gutter, radius } from '@/theme/tokens';
+import { color, font, gutter, radius } from '@/theme/tokens';
 import { Icon } from './icon';
 import { tick } from './keypad';
 
@@ -46,15 +46,12 @@ export function AuthScreen({
             style={styles.back}
             accessibilityRole="button"
             accessibilityLabel="Voltar">
-            <Icon name="back" size={18} tint={color.lantern} weight="semibold" />
-            <T variant="body" tone="lantern">
-              Voltar
-            </T>
+            <Icon name="back" size={22} tint={color.ink} />
           </Pressable>
         ) : (
-          <View style={{ height: 36 }} />
+          <View style={{ height: 44 }} />
         )}
-        <T variant="title1" accessibilityRole="header" style={{ marginTop: 12 }}>
+        <T variant="title1" accessibilityRole="header" style={{ marginTop: 16 }}>
           {title}
         </T>
         {subtitle ? (
@@ -90,8 +87,8 @@ export const Field = forwardRef<TextInputInstance, FieldProps>(function Field(
         <TextInput
           ref={ref}
           placeholderTextColor={color.ink3}
-          selectionColor={color.lantern}
-          keyboardAppearance="dark"
+          selectionColor={color.action}
+          keyboardAppearance="light"
           accessibilityLabel={label}
           accessibilityHint={error ?? undefined}
           {...props}
@@ -109,8 +106,8 @@ export const Field = forwardRef<TextInputInstance, FieldProps>(function Field(
       </View>
       {error ? (
         <View style={styles.msg} accessibilityLiveRegion="polite">
-          <Icon name="warning" size={14} tint={color.vermilion} />
-          <T variant="caption" tone="vermilion" style={{ flex: 1 }}>
+          <Icon name="warning" size={14} tint={color.alert} />
+          <T variant="caption" tone="alert" style={{ flex: 1 }}>
             {error}
           </T>
         </View>
@@ -165,12 +162,12 @@ export function PasswordChecklist({
 }) {
   const rules = passwordRules(password);
   const strength = passwordStrength(password, personal);
-  const barColor = strength >= 4 ? color.jade : strength === 3 ? color.lantern : color.vermilion;
+  const barColor = strength >= 4 ? color.positive : strength === 3 ? color.ink2 : color.alert;
   return (
     <View style={styles.checklist} accessible accessibilityLabel={`Força da senha: ${STRENGTH_LABEL[strength] || 'vazia'}`}>
       <View style={styles.bars}>
         {[1, 2, 3, 4].map((i) => (
-          <View key={i} style={[styles.bar, { backgroundColor: password && i <= strength ? barColor : color.plateHi }]} />
+          <View key={i} style={[styles.bar, { backgroundColor: password && i <= strength ? barColor : color.surfaceHi }]} />
         ))}
         <T variant="captionStrong" style={{ color: password ? barColor : color.ink3, minWidth: 44, textAlign: 'right' }}>
           {password ? STRENGTH_LABEL[strength] : ''}
@@ -178,7 +175,7 @@ export function PasswordChecklist({
       </View>
       {rules.map((r) => (
         <View key={r.key} style={styles.rule}>
-          <Icon name={r.ok ? 'check' : 'close'} size={13} tint={r.ok ? color.jade : color.ink3} weight="semibold" />
+          <Icon name={r.ok ? 'check' : 'close'} size={13} tint={r.ok ? color.positive : color.ink3} weight="semibold" />
           <T variant="caption" tone={r.ok ? 'ink2' : 'ink3'}>
             {r.label}
           </T>
@@ -186,8 +183,8 @@ export function PasswordChecklist({
       ))}
       {problem ? (
         <View style={styles.rule} accessibilityLiveRegion="polite">
-          <Icon name="warning" size={13} tint={color.vermilion} />
-          <T variant="caption" tone="vermilion" style={{ flex: 1 }}>
+          <Icon name="warning" size={13} tint={color.alert} />
+          <T variant="caption" tone="alert" style={{ flex: 1 }}>
             {problem}
           </T>
         </View>
@@ -222,7 +219,7 @@ export function Check({
       accessibilityLabel={label}
       hitSlop={6}>
       <View style={[styles.box, checked && styles.boxOn, error && !checked && styles.boxError]}>
-        {checked ? <Icon name="check" size={14} tint={color.night} weight="semibold" /> : null}
+        {checked ? <Icon name="check" size={14} tint={color.onAction} weight="semibold" /> : null}
       </View>
       <View style={{ flex: 1 }}>{children}</View>
     </Pressable>
@@ -234,8 +231,8 @@ export function FormError({ message }: { message?: string | null }) {
   if (!message) return null;
   return (
     <View style={styles.formError} accessibilityLiveRegion="assertive" accessibilityRole="alert">
-      <Icon name="warning" size={16} tint={color.vermilion} />
-      <T variant="callout" tone="vermilion" style={{ flex: 1 }}>
+      <Icon name="warning" size={16} tint={color.alert} />
+      <T variant="callout" tone="alert" style={{ flex: 1 }}>
         {message}
       </T>
     </View>
@@ -243,10 +240,10 @@ export function FormError({ message }: { message?: string | null }) {
 }
 
 /** Aviso neutro (informação ou sucesso). */
-export function FormNote({ children, tone = 'ink2' }: { children: ReactNode; tone?: 'ink2' | 'jade' }) {
+export function FormNote({ children, tone = 'ink2' }: { children: ReactNode; tone?: 'ink2' | 'positive' }) {
   return (
-    <View style={[styles.note, tone === 'jade' && styles.noteOk]}>
-      <Icon name={tone === 'jade' ? 'check' : 'info'} size={16} tint={tone === 'jade' ? color.jade : color.ink2} />
+    <View style={[styles.note, tone === 'positive' && styles.noteOk]}>
+      <Icon name={tone === 'positive' ? 'check' : 'info'} size={16} tint={tone === 'positive' ? color.positive : color.ink2} />
       <T variant="callout" tone={tone} style={{ flex: 1 }}>
         {children}
       </T>
@@ -255,8 +252,8 @@ export function FormNote({ children, tone = 'ink2' }: { children: ReactNode; ton
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
-  back: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', minHeight: 36 },
+  screen: { flex: 1, backgroundColor: color.bg },
+  back: { width: 44, height: 44, marginLeft: -10, alignItems: 'center', justifyContent: 'center' },
   field: { marginBottom: 16 },
   label: { marginBottom: 8, marginLeft: 2 },
   inputWrap: {
@@ -264,13 +261,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     minHeight: 52,
     borderRadius: 14,
-    backgroundColor: color.plate,
+    backgroundColor: color.surface,
     borderWidth: 1,
     borderColor: color.line,
   },
-  inputFocused: { borderColor: color.lantern },
-  inputError: { borderColor: color.vermilion },
-  input: { flex: 1, minHeight: 50, paddingHorizontal: 14, color: color.paper, fontSize: 16 },
+  inputFocused: { borderColor: color.action },
+  inputError: { borderColor: color.alert },
+  input: { flex: 1, minHeight: 50, paddingHorizontal: 14, color: color.ink, fontFamily: font.text, fontSize: 16 },
   eye: { paddingHorizontal: 14, minHeight: 50, justifyContent: 'center' },
   msg: { flexDirection: 'row', alignItems: 'flex-start', gap: 6, marginTop: 6, marginLeft: 2 },
   checklist: { marginTop: -6, marginBottom: 18, gap: 5 },
@@ -288,17 +285,17 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: 1,
   },
-  boxOn: { backgroundColor: color.lantern, borderColor: color.lantern },
-  boxError: { borderColor: color.vermilion },
+  boxOn: { backgroundColor: color.action, borderColor: color.action },
+  boxError: { borderColor: color.alert },
   formError: {
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: 10,
     padding: 14,
     borderRadius: 14,
-    backgroundColor: color.vermilionWash,
+    backgroundColor: color.alertWash,
     borderWidth: 1,
-    borderColor: 'rgba(242, 87, 60, 0.4)',
+    borderColor: 'rgba(173, 55, 40, 0.35)',
     marginBottom: 16,
   },
   note: {
@@ -307,10 +304,8 @@ const styles = StyleSheet.create({
     gap: 10,
     padding: 14,
     borderRadius: 14,
-    backgroundColor: color.plate,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: color.line,
+    backgroundColor: color.surface,
     marginBottom: 16,
   },
-  noteOk: { backgroundColor: 'rgba(94, 214, 167, 0.1)', borderColor: 'rgba(94, 214, 167, 0.3)' },
+  noteOk: { backgroundColor: 'rgba(31, 107, 82, 0.10)' },
 });

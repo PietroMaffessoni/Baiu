@@ -46,7 +46,7 @@ export default function Vencimentos() {
               accessibilityRole="button"
               accessibilityLabel="Adicionar vencimento"
               onPress={() => router.push('/vencimento/novo')}>
-              <Icon name="plus" size={20} tint={color.lantern} weight="semibold" />
+              <Icon name="plus" size={20} tint={color.action} weight="semibold" />
             </Pressable>
           ),
         }}
@@ -120,7 +120,7 @@ function Group({
     <View style={styles.group}>
       <T
         variant="title3"
-        tone={state === 'riscada' ? 'vermilion' : 'ink2'}
+        tone={state === 'riscada' ? 'alert' : 'ink2'}
         style={styles.groupTitle}
         accessibilityRole="header">
         {title}
@@ -138,7 +138,7 @@ function Group({
                 <T variant="calloutStrong" numberOfLines={1}>
                   {d.title}
                 </T>
-                <T variant="caption" tone={d.overdue ? 'vermilion' : 'ink3'}>
+                <T variant="caption" tone={d.overdue ? 'alert' : 'ink3'}>
                   {dueLabel(d.due)}
                   {d.kind === 'card' ? ' · fatura do cartão' : ''}
                 </T>
@@ -153,7 +153,7 @@ function Group({
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   pad: { paddingHorizontal: gutter },
   group: { marginTop: 28, paddingHorizontal: gutter },
   groupTitle: { marginBottom: 10 },

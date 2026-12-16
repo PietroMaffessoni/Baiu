@@ -9,7 +9,8 @@ import { Icon, type IconName } from './icon';
 type Props = {
   label: string;
   onPress?: () => void;
-  kind?: 'primary' | 'secondary' | 'quiet' | 'danger';
+  /** accent: amarelo, só sobre fundo petróleo. onDeep: texto branco sobre petróleo. */
+  kind?: 'primary' | 'accent' | 'secondary' | 'quiet' | 'onDeep' | 'danger';
   icon?: IconName;
   disabled?: boolean;
   loading?: boolean;
@@ -18,14 +19,7 @@ type Props = {
 };
 
 export function Button({ label, onPress, kind = 'primary', icon, disabled, loading, style, accessibilityHint }: Props) {
-  const fg =
-    kind === 'primary'
-      ? color.night
-      : kind === 'danger'
-        ? color.vermilion
-        : kind === 'secondary'
-          ? color.paper
-          : color.lantern;
+  const fg = FG[kind];
   return (
     <Pressable
       accessibilityRole="button"
@@ -37,7 +31,7 @@ export function Button({ label, onPress, kind = 'primary', icon, disabled, loadi
         if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
         onPress?.();
       }}
-      android_ripple={{ color: 'rgba(255,255,255,0.12)', borderless: false }}
+      android_ripple={{ color: kind === 'primary' || kind === 'onDeep' ? 'rgba(255,255,255,0.14)' : 'rgba(15,50,56,0.10)', borderless: false }}
       style={({ pressed }) => [
         styles.base,
         styles[kind],
@@ -51,7 +45,7 @@ export function Button({ label, onPress, kind = 'primary', icon, disabled, loadi
         ) : icon ? (
           <Icon name={icon} size={18} tint={fg} weight="semibold" />
         ) : null}
-        <T variant="bodyStrong" style={{ color: fg }}>
+        <T variant="bodyStrong" style={[styles.label, { color: fg }]}>
           {label}
         </T>
       </View>
@@ -64,7 +58,7 @@ export function IconButton({
   icon,
   label,
   onPress,
-  tint = color.paper,
+  tint = color.ink,
   children,
 }: {
   icon: IconName;
@@ -79,27 +73,39 @@ export function IconButton({
       accessibilityLabel={label}
       hitSlop={6}
       onPress={onPress}
-      style={({ pressed }) => [styles.iconBtn, pressed && { backgroundColor: color.plateHi }]}>
+      style={({ pressed }) => [styles.iconBtn, pressed && { backgroundColor: color.surfaceHi }]}>
       <Icon name={icon} size={19} tint={tint} />
       {children}
     </Pressable>
   );
 }
 
+const FG = {
+  primary: color.onAction,
+  accent: color.ink,
+  secondary: color.ink,
+  quiet: color.action,
+  onDeep: color.onDeep,
+  danger: color.alert,
+} as const;
+
 const styles = StyleSheet.create({
   base: {
-    minHeight: 52,
+    minHeight: 56,
     borderRadius: radius.pill,
-    paddingHorizontal: 22,
+    paddingHorizontal: 24,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
   },
   inner: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  primary: { backgroundColor: color.lantern },
-  secondary: { backgroundColor: color.plate, borderWidth: StyleSheet.hairlineWidth, borderColor: color.lineStrong },
+  label: { fontSize: 17, lineHeight: 24 },
+  primary: { backgroundColor: color.action },
+  accent: { backgroundColor: color.puffer },
+  secondary: { backgroundColor: color.surface, borderWidth: 1, borderColor: color.line },
   quiet: { backgroundColor: 'transparent', minHeight: 44, paddingHorizontal: 12 },
-  danger: { backgroundColor: 'transparent', borderWidth: 1, borderColor: 'rgba(242, 87, 60, 0.45)' },
+  onDeep: { backgroundColor: 'transparent', minHeight: 44, paddingHorizontal: 12 },
+  danger: { backgroundColor: 'transparent', borderWidth: 1, borderColor: color.alert },
   pressed: { opacity: 0.86, transform: [{ scale: 0.985 }] },
   disabled: { opacity: 0.4 },
   iconBtn: {
@@ -108,8 +114,6 @@ const styles = StyleSheet.create({
     borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: color.plate,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: color.line,
+    backgroundColor: 'transparent',
   },
 });

@@ -6,7 +6,7 @@ import { color } from '@/theme/tokens';
 
 /**
  * O período como textura: uma barra fina por dia, altura = gasto do dia.
- * Hoje acende em âmbar; um ponto jade marca os dias em que entrou dinheiro.
+ * Hoje fica em petróleo cheio; um ponto verde marca os dias em que entrou dinheiro.
  */
 export function DayBars({
   bars,
@@ -31,8 +31,8 @@ export function DayBars({
                   styles.bar,
                   {
                     height: h,
-                    backgroundColor: b.isToday ? color.lantern : b.spent > 0 ? color.paper : color.lineStrong,
-                    opacity: b.isToday ? 1 : b.spent > 0 ? 0.62 : 1,
+                    backgroundColor: b.isToday ? color.ink : b.spent > 0 ? color.ink2 : color.lineStrong,
+                    opacity: b.isToday ? 1 : b.spent > 0 ? 0.55 : 1,
                   },
                 ]}
               />
@@ -66,8 +66,8 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'flex-end', gap: 3 },
   col: { flex: 1, alignItems: 'center' },
   bar: { width: '100%', maxWidth: 6, borderTopLeftRadius: 2, borderTopRightRadius: 2 },
-  base: { height: StyleSheet.hairlineWidth, backgroundColor: color.lineStrong, marginTop: 1 },
+  base: { height: 1, backgroundColor: color.lineStrong, marginTop: 1 },
   dots: { flexDirection: 'row', gap: 3, height: 9, alignItems: 'center' },
-  dot: { width: 4, height: 4, borderRadius: 2, backgroundColor: color.jade },
+  dot: { width: 4, height: 4, borderRadius: 2, backgroundColor: color.positive },
   labels: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 2 },
 });

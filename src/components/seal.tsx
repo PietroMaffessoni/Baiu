@@ -13,10 +13,10 @@ type Props = {
   seed?: number;
 };
 
-/** Selo carimbado em vermelhão, como num caderno de carimbos. */
-export function Seal({ lines, date, earned, size = 88, ground = color.night, seed = 0 }: Props) {
+/** Selo carimbado em petróleo, como num caderno de carimbos. O vermelho fica só para alertas. */
+export function Seal({ lines, date, earned, size = 88, ground = color.bg, seed = 0 }: Props) {
   const tilt = ((seed * 37) % 13) - 6;
-  const ink = earned ? color.vermilion : color.ink3;
+  const ink = earned ? color.ink : color.ink3;
   const c = size / 2;
   const r1 = c - 3;
   const r2 = c - 9;
@@ -53,7 +53,7 @@ export function Seal({ lines, date, earned, size = 88, ground = color.night, see
           r={r1}
           stroke={ink}
           strokeWidth={3.2}
-          fill={earned ? color.vermilionWash : 'none'}
+          fill={earned ? color.actionWash : 'none'}
           strokeDasharray={earned ? undefined : '4 5'}
         />
         <Circle cx={c} cy={c} r={r2} stroke={ink} strokeWidth={1.2} fill="none" strokeOpacity={earned ? 1 : 0.6} />
@@ -91,6 +91,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: 12,
   },
-  line: { fontFamily: font.black, textAlign: 'center', letterSpacing: 0.4 },
-  date: { fontFamily: font.bold, marginTop: 3, letterSpacing: 1 },
+  line: { fontFamily: font.displayBold, textAlign: 'center', letterSpacing: 0.4 },
+  date: { fontFamily: font.display, marginTop: 3, letterSpacing: 1 },
 });

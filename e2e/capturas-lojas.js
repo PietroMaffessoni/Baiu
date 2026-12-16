@@ -142,20 +142,20 @@ async function captureRaw(browser) {
 }
 
 const FONTS = `
-@font-face { font-family: ZB; src: url('${url(path.join(ROOT, 'assets/fonts/ZenMaruGothic-900Black.ttf'))}'); }
-@font-face { font-family: ZM; src: url('${url(path.join(ROOT, 'assets/fonts/ZenMaruGothic-700Bold.ttf'))}'); }
+@font-face { font-family: ZB; src: url('${url(path.join(ROOT, 'assets/fonts/RedHatDisplay-SemiBold.ttf'))}'); }
+@font-face { font-family: ZM; src: url('${url(path.join(ROOT, 'assets/fonts/RedHatText-Regular.ttf'))}'); }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { background: #0F1A3D; overflow: hidden; }
+body { background: #0F3238; overflow: hidden; }
 `;
 
-const WORDMARK = (w, tint = '#F4F0E6') => `
-<svg width="${w}" height="${(w * 164) / 382}" viewBox="0 0 382 164">
-  <defs><radialGradient id="d" cx="40%" cy="36%" r="62%"><stop offset="0" stop-color="#FFE3A1"/><stop offset="0.55" stop-color="#FFB648"/><stop offset="1" stop-color="#E58A2B"/></radialGradient></defs>
-  <g stroke="${tint}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <path d="M11 14 V150"/><circle cx="53" cy="108" r="42"/><circle cx="173" cy="108" r="42"/><path d="M215 66 V150"/>
-    <path d="M251 66 V150"/><path d="M287 66 V108 A42 42 0 0 0 371 108 V66"/><path d="M371 66 V150"/>
+// logotipo do guia visual (o mesmo de src/components/wordmark.tsx)
+const WORDMARK = (w, tint = '#FFFFFF') => `
+<svg width="${w}" height="${(w * 118) / 294}" viewBox="-10 -108 294 118">
+  <g fill="none" stroke="${tint}" stroke-width="17" stroke-linecap="round">
+    <path d="M0 -98V0"/><circle cx="30" cy="-30" r="30"/><circle cx="119" cy="-30" r="30"/><path d="M149 -60V0"/>
+    <path d="M181 -60V0"/><path d="M213 -60V-30A30 30 0 0 0 273 -30M273 -60V0"/>
   </g>
-  <circle cx="251" cy="20" r="16" fill="url(#d)"/>
+  <circle cx="181" cy="-91" r="11" fill="#E2AE3A"/>
 </svg>`;
 
 /** A captura dentro de um celular, com título e subtítulo em cima. */
@@ -163,15 +163,15 @@ function framed({ W, H, phoneW, top, title, sub, titleSize, subSize, padTop, img
   const s = phoneW / 393;
   return `<html><head><style>${FONTS}
   .cap { position:absolute; left:0; right:0; top:${padTop}px; text-align:center; padding:0 22px; }
-  .t { font-family: ZB; color:#F4F0E6; font-size:${titleSize}px; line-height:1.15; letter-spacing:-0.3px; }
-  .s { font-family: ZM; color:#A9B3D6; font-size:${subSize}px; line-height:1.35; margin-top:${subSize * 0.55}px; }
+  .t { font-family: ZB; color:#FFFFFF; font-size:${titleSize}px; line-height:1.15; letter-spacing:-0.5px; }
+  .s { font-family: ZM; color:#B9CBCA; font-size:${subSize}px; line-height:1.35; margin-top:${subSize * 0.55}px; }
   .phone { position:absolute; left:50%; top:${top}px; width:${phoneW + 12 * s}px; transform:translateX(-50%);
-           border-radius:${58 * s}px; padding:${6 * s}px; background:#25305A; box-shadow: 0 ${20 * s}px ${60 * s}px rgba(0,0,0,0.45); }
-  .screen { border-radius:${52 * s}px; overflow:hidden; background:#0F1A3D; }
+           border-radius:${58 * s}px; padding:${6 * s}px; background:#2F5358; box-shadow: 0 ${20 * s}px ${60 * s}px rgba(0,0,0,0.35); }
+  .screen { border-radius:${52 * s}px; overflow:hidden; background:#E8EEED; }
   .bar { height:${50 * s}px; display:flex; align-items:center; justify-content:space-between; padding:0 ${30 * s}px 0 ${38 * s}px;
-         font-family: ZM; color:#F4F0E6; font-size:${16 * s}px; }
-  .bat { width:${25 * s}px; height:${12 * s}px; border:${1.5 * s}px solid #F4F0E6; border-radius:${3.5 * s}px; padding:${1.5 * s}px; opacity:0.9 }
-  .bat i { display:block; height:100%; width:80%; background:#F4F0E6; border-radius:${1.5 * s}px; }
+         font-family: ZM; color:#0F3238; font-size:${16 * s}px; }
+  .bat { width:${25 * s}px; height:${12 * s}px; border:${1.5 * s}px solid #0F3238; border-radius:${3.5 * s}px; padding:${1.5 * s}px; opacity:0.9 }
+  .bat i { display:block; height:100%; width:80%; background:#0F3238; border-radius:${1.5 * s}px; }
   .screen img { display:block; width:${phoneW}px; }
   </style></head><body style="width:${W}px;height:${H}px;position:relative">
   <div class="cap"><div class="t">${title}</div><div class="s">${sub}</div></div>
@@ -203,16 +203,17 @@ async function compose(browser) {
     // Google Play, celular 9:16: 1080 × 1920
     await render(framed({ W: 360, H: 640, phoneW: 250, top: 140, title, sub, titleSize: 26, subSize: 14.5, padTop: 40, img }), 360, 640, 3, path.join(OUT, 'google-play', `${n}-${img}.jpg`));
   }
-  // Gráfico de destaque do Google Play: 1024 × 500, com o Baiu capturado na tela inicial
+  // Gráfico de destaque do Google Play: 1024 × 500, com o Baiu capturado na tela inicial.
+  // Fundo névoa: o Baiu vem da tela clara, com espinhos em petróleo
   const fish = 'data:image/png;base64,' + fs.readFileSync(path.join(RAW, 'baiu.png')).toString('base64');
   await render(`<html><head><style>${FONTS}
     .f { position:absolute; left:770px; top:250px; width:330px; transform:translate(-50%,-50%); }
     .l { position:absolute; left:72px; top:118px; }
-    .t { font-family: ZB; color:#F4F0E6; font-size:50px; line-height:1.08; margin-top:34px; letter-spacing:-0.5px; }
-    .s { font-family: ZM; color:#A9B3D6; font-size:21px; margin-top:16px; }
-  </style></head><body style="width:1024px;height:500px;position:relative">
+    .t { font-family: ZB; color:#0F3238; font-size:50px; line-height:1.08; margin-top:34px; letter-spacing:-1px; }
+    .s { font-family: ZM; color:#44696C; font-size:21px; margin-top:16px; }
+  </style></head><body style="width:1024px;height:500px;position:relative;background:#E8EEED">
     <img class="f" src="${fish}">
-    <div class="l">${WORDMARK(170)}<div class="t">Seu dinheiro<br>com fôlego</div><div class="s">Finanças pessoais, privadas e sem planilha.</div></div>
+    <div class="l">${WORDMARK(170, '#0F3238')}<div class="t">Seu dinheiro<br>com fôlego</div><div class="s">Finanças pessoais, privadas e sem planilha.</div></div>
   </body></html>`, 1024, 500, 1, path.join(OUT, 'google-play', 'banner-1024x500.jpg'));
   // Ícone do Google Play: 512 × 512
   await render(`<html><head><style>${FONTS}</style></head><body style="width:512px;height:512px"><img src="${url(path.join(ROOT, 'assets/images/icon.png'))}" style="width:512px;height:512px;display:block"></body></html>`, 512, 512, 1, path.join(OUT, 'google-play', 'icone-512.png'), 'png');

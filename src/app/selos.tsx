@@ -36,7 +36,7 @@ export default function Selos() {
         {seals.map((s, i) => (
           <View key={s.id} style={[styles.cell, { width: cell }]}>
             <Seal lines={s.lines} date={s.date} earned={s.earned} size={size} seed={i + 1} />
-            <T variant="captionStrong" align="center" tone={s.earned ? 'paper' : 'ink2'} style={{ marginTop: 10 }}>
+            <T variant="captionStrong" align="center" tone={s.earned ? 'ink' : 'ink2'} style={{ marginTop: 10 }}>
               {s.title}
             </T>
             <T variant="micro" tone="ink3" align="center" style={{ marginTop: 2 }}>
@@ -50,7 +50,7 @@ export default function Selos() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   pad: { paddingHorizontal: gutter },
   grid: { flexDirection: 'row', flexWrap: 'wrap', marginTop: 24, rowGap: 26 },
   cell: { alignItems: 'center', paddingHorizontal: 6 },

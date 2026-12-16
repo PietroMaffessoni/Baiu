@@ -6,7 +6,7 @@
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "baiu",
-    "userInterfaceStyle": "dark",
+    "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.pitroibas.baiu",
@@ -115,7 +115,7 @@
       "package": "com.pitroibas.baiu",
       "allowBackup": false,
       "adaptiveIcon": {
-        "backgroundColor": "#0F1A3D",
+        "backgroundColor": "#0F3238",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
@@ -137,14 +137,14 @@
     "web": {
       "output": "single",
       "favicon": "./assets/images/favicon.png",
-      "backgroundColor": "#0F1A3D"
+      "backgroundColor": "#E8EEED"
     },
     "plugins": [
       "expo-router",
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#0F1A3D",
+          "backgroundColor": "#0F3238",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200
         }
@@ -167,7 +167,7 @@
         "expo-notifications",
         {
           "icon": "./assets/images/notification-icon.png",
-          "color": "#FFB648"
+          "color": "#0F3238"
         }
       ],
       "expo-sharing",
@@ -179,7 +179,7 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "backgroundColor": "#0F1A3D",
+    "backgroundColor": "#E8EEED",
     "locales": {
       "pt": "./assets/locales/pt.json"
     },

@@ -92,8 +92,8 @@ function Row({ tx, open, onToggle }: { tx: Tx; open: boolean; onToggle: () => vo
             {shortDate(tx.date)} · {acc ? (acc.nickname ?? bankById(acc.bankId).name) : ''}
           </T>
           <View style={styles.chip}>
-            <Icon name={cat.icon} size={13} tint={color.lantern} />
-            <T variant="captionStrong" tone="lantern">
+            <Icon name={cat.icon} size={13} tint={color.action} />
+            <T variant="captionStrong" tone="action">
               {cat.label}
             </T>
           </View>
@@ -119,7 +119,7 @@ function Row({ tx, open, onToggle }: { tx: Tx; open: boolean; onToggle: () => vo
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   done: { alignItems: 'center', justifyContent: 'center', gap: 12, padding: gutter },
   row: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
   chip: {
@@ -131,6 +131,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: radius.pill,
-    backgroundColor: color.lanternWash,
+    backgroundColor: color.actionWash,
   },
 });

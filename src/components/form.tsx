@@ -19,7 +19,7 @@ import { CATEGORY } from '@/data/categories';
 import type { Account, Category } from '@/data/types';
 import { addDays, daysBetween, MESES_CURTOS, startOfDay } from '@/lib/dates';
 import { T } from '@/theme/text';
-import { color, gutter, radius } from '@/theme/tokens';
+import { color, font, gutter, radius } from '@/theme/tokens';
 import { BankMark } from './bank-mark';
 import { Icon, type IconName } from './icon';
 import { tick } from './keypad';
@@ -40,7 +40,7 @@ export function ModalHeader({
   return (
     <View style={[styles.header, { paddingTop: Platform.OS === 'ios' ? 10 : insets.top + 6 }]}>
       <Pressable onPress={left.onPress} hitSlop={10} style={styles.headerBtn} accessibilityRole="button">
-        <T variant="body" tone="lantern">
+        <T variant="body" tone="action">
           {left.label}
         </T>
       </Pressable>
@@ -65,7 +65,7 @@ export function ModalHeader({
           style={[styles.headerBtn, { alignItems: 'flex-end' }]}
           accessibilityRole="button"
           accessibilityState={{ disabled: !!right.disabled }}>
-          <T variant="bodyStrong" tone={right.disabled ? 'ink3' : 'lantern'}>
+          <T variant="bodyStrong" tone={right.disabled ? 'ink3' : 'action'}>
             {right.label}
           </T>
         </Pressable>
@@ -90,8 +90,8 @@ export function TextField(props: TextInputProps) {
   return (
     <TextInput
       placeholderTextColor={color.ink3}
-      selectionColor={color.lantern}
-      keyboardAppearance="dark"
+      selectionColor={color.action}
+      keyboardAppearance="light"
       maxLength={60}
       {...props}
       style={[styles.input, props.style]}
@@ -99,7 +99,7 @@ export function TextField(props: TextInputProps) {
   );
 }
 
-/** Pílulas de escolha única. Selecionada fica âmbar cheia. */
+/** Pílulas de escolha única. Selecionada fica petróleo cheia. */
 export function Chips<V extends string | number>({
   options,
   value,
@@ -123,7 +123,7 @@ export function Chips<V extends string | number>({
         accessibilityRole="radio"
         accessibilityState={{ checked: on }}
         style={[styles.chip, on && styles.chipOn]}>
-        <T variant="calloutStrong" style={{ color: on ? color.night : color.paper }}>
+        <T variant="calloutStrong" style={{ color: on ? color.onAction : color.ink }}>
           {o.label}
         </T>
       </Pressable>
@@ -163,7 +163,7 @@ export function Segmented<V extends string>({
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
             style={[styles.segBtn, on && styles.segOn]}>
-            <T variant="calloutStrong" style={{ color: on ? color.night : color.ink2 }}>
+            <T variant="calloutStrong" style={{ color: on ? color.onAction : color.ink2 }}>
               {o.label}
             </T>
           </Pressable>
@@ -196,7 +196,7 @@ export function AccountChips({
           accessibilityRole="radio"
           accessibilityState={{ checked: value === extra.id }}
           style={[styles.accChip, value === extra.id && styles.accChipOn]}>
-          <T variant="calloutStrong" style={{ color: value === extra.id ? color.night : color.paper }}>
+          <T variant="calloutStrong" style={{ color: value === extra.id ? color.onAction : color.ink }}>
             {extra.label}
           </T>
         </Pressable>
@@ -218,7 +218,7 @@ export function AccountChips({
             <T
               variant="calloutStrong"
               numberOfLines={1}
-              style={{ color: on ? color.night : color.paper, maxWidth: 150 }}>
+              style={{ color: on ? color.onAction : color.ink, maxWidth: 150 }}>
               {a.nickname ?? bankById(a.bankId).name}
             </T>
           </Pressable>
@@ -254,9 +254,9 @@ export function CategoryGrid({
             accessibilityLabel={CATEGORY[c].label}
             style={styles.gridCell}>
             <View style={[styles.gridGlyph, on && styles.gridGlyphOn]}>
-              <Icon name={CATEGORY[c].icon} size={20} tint={on ? color.night : color.ink2} />
+              <Icon name={CATEGORY[c].icon} size={20} tint={on ? color.onAction : color.ink2} />
             </View>
-            <T variant="micro" tone={on ? 'paper' : 'ink3'} align="center" numberOfLines={2}>
+            <T variant="micro" tone={on ? 'ink' : 'ink3'} align="center" numberOfLines={2}>
               {CATEGORY[c].label}
             </T>
           </Pressable>
@@ -322,7 +322,7 @@ export function DateField({ value, onChange, future }: { value: Date; onChange: 
               accessibilityRole="radio"
               accessibilityState={{ checked: on }}
               style={[styles.chip, on && styles.chipOn]}>
-              <T variant="calloutStrong" style={{ color: on ? color.night : color.paper }}>
+              <T variant="calloutStrong" style={{ color: on ? color.onAction : color.ink }}>
                 {q.label}
               </T>
             </Pressable>
@@ -334,8 +334,8 @@ export function DateField({ value, onChange, future }: { value: Date; onChange: 
             accessibilityRole="button"
             accessibilityLabel="Escolher outra data"
             style={[styles.chip, !isQuick && styles.chipOn]}>
-            <Icon name="calendar" size={15} tint={!isQuick ? color.night : color.paper} />
-            <T variant="calloutStrong" style={{ color: !isQuick ? color.night : color.paper }}>
+            <Icon name="calendar" size={15} tint={!isQuick ? color.onAction : color.ink} />
+            <T variant="calloutStrong" style={{ color: !isQuick ? color.onAction : color.ink }}>
               {isQuick ? 'Outra data' : shortDate(value)}
             </T>
           </Pressable>
@@ -347,7 +347,7 @@ export function DateField({ value, onChange, future }: { value: Date; onChange: 
           mode="date"
           display="inline"
           themeVariant="dark"
-          accentColor={color.lantern}
+          accentColor={color.action}
           locale="pt-BR"
           maximumDate={future ? undefined : new Date()}
           onValueChange={(_e, d) => set(d)}
@@ -365,7 +365,7 @@ export function ListRow({
   value,
   onPress,
   chevron,
-  tone = 'paper',
+  tone = 'ink',
   children,
 }: {
   icon?: IconName;
@@ -374,12 +374,12 @@ export function ListRow({
   value?: string;
   onPress?: () => void;
   chevron?: boolean;
-  tone?: 'paper' | 'vermilion' | 'lantern';
+  tone?: 'ink' | 'alert' | 'action';
   children?: ReactNode;
 }) {
   const body = (
     <View style={styles.row}>
-      {icon ? <Icon name={icon} size={19} tint={tone === 'paper' ? color.ink2 : color[tone]} /> : null}
+      {icon ? <Icon name={icon} size={19} tint={tone === 'ink' ? color.ink2 : color[tone]} /> : null}
       <View style={{ flex: 1 }}>
         <T variant="body" tone={tone}>
           {label}
@@ -431,18 +431,19 @@ const styles = StyleSheet.create({
   },
   headerBtn: { minWidth: 72, minHeight: 44, justifyContent: 'center', paddingHorizontal: 4 },
   dots: { flexDirection: 'row', gap: 6 },
-  dot: { width: 18, height: 4, borderRadius: 2, backgroundColor: color.plateHi },
-  dotOn: { backgroundColor: 'rgba(255, 182, 72, 0.45)' },
-  dotNow: { backgroundColor: color.lantern, width: 28 },
+  dot: { width: 18, height: 4, borderRadius: 2, backgroundColor: color.line },
+  dotOn: { backgroundColor: 'rgba(15, 50, 56, 0.35)' },
+  dotNow: { backgroundColor: color.action, width: 28 },
   label: { marginTop: 22, marginBottom: 8 },
   input: {
     minHeight: 48,
     paddingHorizontal: 14,
     borderRadius: 14,
-    backgroundColor: color.plate,
-    borderWidth: StyleSheet.hairlineWidth,
+    backgroundColor: color.surface,
+    borderWidth: 1,
     borderColor: color.line,
-    color: color.paper,
+    color: color.ink,
+    fontFamily: font.text,
     fontSize: 16,
   },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
@@ -455,10 +456,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     flexDirection: 'row',
     gap: 6,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: color.lineStrong,
+    borderWidth: 1,
+    borderColor: color.line,
+    backgroundColor: color.surface,
   },
-  chipOn: { backgroundColor: color.lantern, borderColor: color.lantern },
+  chipOn: { backgroundColor: color.action, borderColor: color.action },
   accChip: {
     minHeight: 44,
     paddingLeft: 8,
@@ -467,10 +469,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     flexDirection: 'row',
     gap: 8,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: color.lineStrong,
+    borderWidth: 1,
+    borderColor: color.line,
+    backgroundColor: color.surface,
   },
-  accChipOn: { backgroundColor: color.lantern, borderColor: color.lantern },
+  accChipOn: { backgroundColor: color.action, borderColor: color.action },
   grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 14 },
   gridCell: { width: '25%', alignItems: 'center', gap: 6, paddingHorizontal: 2 },
   gridGlyph: {
@@ -479,28 +482,28 @@ const styles = StyleSheet.create({
     borderRadius: 23,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: color.plate,
-    borderWidth: StyleSheet.hairlineWidth,
+    backgroundColor: color.surface,
+    borderWidth: 1,
     borderColor: color.line,
   },
-  gridGlyphOn: { backgroundColor: color.lantern, borderColor: color.lantern },
+  gridGlyphOn: { backgroundColor: color.action, borderColor: color.action },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 56, paddingVertical: 10 },
   segment: {
     flexDirection: 'row',
     padding: 4,
     borderRadius: radius.pill,
-    backgroundColor: color.plate,
-    borderWidth: StyleSheet.hairlineWidth,
+    backgroundColor: color.surface,
+    borderWidth: 1,
     borderColor: color.line,
   },
   segBtn: { flex: 1, minHeight: 38, alignItems: 'center', justifyContent: 'center', borderRadius: radius.pill },
-  segOn: { backgroundColor: color.lantern },
+  segOn: { backgroundColor: color.action },
   empty: {
     padding: 16,
     borderRadius: radius.plate,
     borderCurve: 'continuous',
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: 'rgba(255, 182, 72, 0.35)',
+    borderColor: color.lineStrong,
   },
 });

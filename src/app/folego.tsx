@@ -1,45 +1,43 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Baiu } from '@/components/baiu/baiu';
 import { Icon } from '@/components/icon';
-import { Plate, Rule } from '@/components/layout';
-import { Mark, type MarkState } from '@/components/mark';
+import { Rule } from '@/components/layout';
 import { MOODS } from '@/lib/folego';
 import { useFolego, useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, font, gutter } from '@/theme/tokens';
+import { color, gutter } from '@/theme/tokens';
+
+/** Barra em dez segmentos, como no guia: cada segmento vale um décimo do pilar. */
+function Segments({ points, max }: { points: number; max: number }) {
+  const on = Math.round((points / max) * 10);
+  return (
+    <View style={styles.segments} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      {Array.from({ length: 10 }, (_, i) => (
+        <View key={i} style={[styles.segment, i < on && styles.segmentOn]} />
+      ))}
+    </View>
+  );
+}
 
 export default function FolegoSheet() {
   const folego = useFolego();
   const { state } = useStore();
   const insets = useSafeAreaInsets();
 
-  const markFor = (points: number): { s: MarkState; f?: number } =>
-    points >= 24.5 ? { s: 'cheia' } : points <= 0.5 ? { s: 'vazia' } : { s: 'parcial', f: points / 25 };
-
   return (
-    <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: 28, paddingBottom: insets.bottom + 40 }}>
+    <ScrollView style={styles.screen} contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}>
       <View style={styles.top}>
-        <Baiu score={folego.score} width={150} />
-        <View style={{ flex: 1 }}>
-          <T variant="caption" tone="ink2">
-            Fôlego
-          </T>
-          <View style={styles.scoreRow}>
-            <Text allowFontScaling={false} style={styles.score}>
-              {folego.score}
-            </Text>
-            <T variant="callout" tone="ink3">
-              de 100
-            </T>
-          </View>
-          <T variant="title3">{folego.mood.line}</T>
-        </View>
-      </View>
+        <Baiu score={folego.score} width={220} showScore />
+        <T variant="title2" align="center" style={{ marginTop: 4 }}>
+          {folego.mood.line}
+        </T>
+        <T variant="callout" tone="ink2" align="center" tabular style={{ marginTop: 2 }}>
+          Fôlego {folego.score} de 100
+        </T>
 
-      {/* escala: os quatro estados do Baiu */}
-      <View style={styles.pad}>
+        {/* escala: os quatro estados do Baiu */}
         <View style={styles.scale}>
           {MOODS.map((m, i) => {
             const end = MOODS[i + 1]?.from ?? 100;
@@ -52,10 +50,10 @@ export default function FolegoSheet() {
                 </View>
                 <View style={styles.stateCell}>
                   <Baiu score={m.from + 12} mood={m.mood} width={54} still />
-                  <T variant="micro" tone={active ? 'lantern' : 'ink3'} align="center">
+                  <T variant={active ? 'captionStrong' : 'caption'} tone={active ? 'ink' : 'ink2'} align="center">
                     {m.label}
                   </T>
-                  <T variant="micro" tone="ink3" align="center" tabular>
+                  <T variant="micro" tone="ink2" align="center" tabular>
                     {m.from}
                   </T>
                 </View>
@@ -65,48 +63,49 @@ export default function FolegoSheet() {
         </View>
       </View>
 
-      <View style={styles.pad}>
-        <T variant="title2" style={{ marginTop: 30, marginBottom: 6 }} accessibilityRole="header">
+      <View style={styles.sheet}>
+        <T variant="title2" style={{ marginBottom: 4 }} accessibilityRole="header">
           Quatro pilares, 25 pontos cada
         </T>
-        <T variant="callout" tone="ink2" style={{ marginBottom: 14 }}>
+        <T variant="callout" tone="ink2" style={{ marginBottom: 6 }}>
           O tamanho do Baiu lê só este número. Nada aqui é sorte: cada pilar tem uma regra.
         </T>
-        <Plate style={{ paddingHorizontal: 14 }}>
-          {folego.pillars.map((p, i) => {
-            const m = markFor(p.points);
-            return (
-              <View key={p.key}>
-                {i > 0 && <Rule inset={36} />}
-                <View style={styles.pillar}>
-                  <Mark state={m.s} fill={m.f} />
-                  <View style={{ flex: 1, gap: 2 }}>
-                    <T variant="bodyStrong">{p.title}</T>
-                    <T variant="callout" tone="ink2">
-                      {p.detail}
-                    </T>
-                    <T variant="caption" tone="ink3">
-                      {p.rule}
-                    </T>
-                  </View>
-                  <T variant="calloutStrong" tabular tone={m.s === 'cheia' ? 'lantern' : 'paper'}>
-                    {Math.round(p.points)}
-                    <T variant="caption" tone="ink3">
-                      /25
-                    </T>
+        {folego.pillars.map((p) => (
+          <View key={p.key}>
+            <Rule />
+            <View
+              style={styles.pillar}
+              accessible
+              accessibilityLabel={`${p.title}: ${Math.round(p.points)} de 25. ${p.detail}`}>
+              <View style={styles.pillarHead}>
+                <T variant="bodyStrong" style={{ flex: 1 }}>
+                  {p.title}
+                </T>
+                <T variant="title3" tabular>
+                  {Math.round(p.points)}
+                  <T variant="caption" tone="ink2">
+                    {' '}
+                    de 25
                   </T>
-                </View>
+                </T>
               </View>
-            );
-          })}
-        </Plate>
+              <Segments points={p.points} max={p.max} />
+              <T variant="caption" tone="ink2">
+                {p.detail}
+              </T>
+              <T variant="caption" tone="ink3">
+                {p.rule}
+              </T>
+            </View>
+          </View>
+        ))}
 
         <View style={styles.habit}>
           <View style={styles.habitGlyph}>
-            <Icon name="bolt" size={16} tint={color.night} weight="semibold" />
+            <Icon name="bolt" size={16} tint={color.onAction} weight="semibold" />
           </View>
           <View style={{ flex: 1 }}>
-            <T variant="captionStrong" tone="lantern">
+            <T variant="captionStrong" tone="action">
               Próximo passo
             </T>
             <T variant="callout">
@@ -125,32 +124,32 @@ export default function FolegoSheet() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.nightDeep },
-  pad: { paddingHorizontal: gutter },
-  top: { flexDirection: 'row', alignItems: 'center', gap: 18, paddingHorizontal: gutter, marginBottom: 22 },
-  scoreRow: { flexDirection: 'row', alignItems: 'baseline', gap: 6 },
-  score: { fontFamily: font.black, fontSize: 64, lineHeight: 76, color: color.paper, letterSpacing: -1.5 },
-  scale: { flexDirection: 'row', gap: 4 },
-  track: { height: 6, borderRadius: 3, backgroundColor: color.plateHi, overflow: 'hidden' },
-  trackFill: { height: 6, backgroundColor: color.lantern },
+  screen: { flex: 1, backgroundColor: color.bg },
+  top: { alignItems: 'center', paddingHorizontal: gutter, paddingTop: 28, paddingBottom: 24 },
+  scale: { flexDirection: 'row', gap: 4, marginTop: 22, alignSelf: 'stretch' },
+  track: { height: 6, borderRadius: 3, backgroundColor: color.line, overflow: 'hidden' },
+  trackFill: { height: 6, backgroundColor: color.ink },
   stateCell: { alignItems: 'center', marginTop: 10, gap: 2 },
-  pillar: { flexDirection: 'row', gap: 14, paddingVertical: 14, alignItems: 'flex-start' },
+  sheet: { backgroundColor: color.surface, paddingHorizontal: gutter, paddingTop: 22, paddingBottom: 8, flexGrow: 1 },
+  pillar: { paddingVertical: 14, gap: 6 },
+  pillarHead: { flexDirection: 'row', alignItems: 'baseline', gap: 12 },
+  segments: { flexDirection: 'row', gap: 4 },
+  segment: { flex: 1, height: 8, borderRadius: 2, backgroundColor: color.line },
+  segmentOn: { backgroundColor: color.ink },
   habit: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
     marginTop: 16,
     padding: 14,
-    borderRadius: 18,
-    backgroundColor: color.plate,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: color.line,
+    borderRadius: 16,
+    backgroundColor: color.bg,
   },
   habitGlyph: {
     width: 30,
     height: 30,
     borderRadius: 15,
-    backgroundColor: color.lantern,
+    backgroundColor: color.action,
     alignItems: 'center',
     justifyContent: 'center',
   },

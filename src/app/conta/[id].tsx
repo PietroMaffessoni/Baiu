@@ -80,7 +80,7 @@ export default function ContaDetalhe() {
                 hitSlop={10}
                 accessibilityRole="button"
                 onPress={() => router.push({ pathname: '/conta-editar', params: { id: account.id } })}>
-                <T variant="body" tone="lantern">
+                <T variant="body" tone="action">
                   Editar
                 </T>
               </Pressable>
@@ -220,11 +220,11 @@ export default function ContaDetalhe() {
 
 const styles = StyleSheet.create({
   linked: { gap: 2, marginBottom: 4 },
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   missing: { alignItems: 'center', justifyContent: 'center' },
   head: { paddingHorizontal: gutter, paddingTop: 12, alignItems: 'flex-start' },
-  limitTrack: { height: 6, borderRadius: 3, backgroundColor: color.plateHi, overflow: 'hidden' },
-  limitFill: { height: 6, backgroundColor: color.lantern },
+  limitTrack: { height: 6, borderRadius: 3, backgroundColor: color.surfaceHi, overflow: 'hidden' },
+  limitFill: { height: 6, backgroundColor: color.action },
   limitRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 6, gap: 12 },
   actions: { paddingHorizontal: gutter, marginTop: 24, gap: 10 },
   pad: { paddingHorizontal: gutter, marginTop: 34 },

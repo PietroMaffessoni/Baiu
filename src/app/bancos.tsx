@@ -56,7 +56,7 @@ export default function Bancos() {
       contentContainerStyle={{ padding: gutter, paddingBottom: insets.bottom + 40, gap: 14 }}
       refreshControl={
         items.length ? (
-          <RefreshControl refreshing={status.running} onRefresh={() => void syncNow()} tintColor={color.lantern} />
+          <RefreshControl refreshing={status.running} onRefresh={() => void syncNow()} tintColor={color.action} />
         ) : undefined
       }>
       <T variant="callout" tone="ink2">
@@ -64,12 +64,12 @@ export default function Bancos() {
         aparecem aqui sem você digitar nada.
       </T>
       {status.error ? (
-        <T variant="callout" tone="vermilion">
+        <T variant="callout" tone="alert">
           {BANK_MESSAGES[status.error]}
         </T>
       ) : null}
       {status.ended?.length ? (
-        <T variant="callout" tone="lantern">
+        <T variant="callout" tone="action">
           {`A autorização de ${status.ended.join(', ')} terminou. O que já tinha vindo continua no Baiu, como contas manuais. Para voltar a receber os dados, conecte de novo.`}
         </T>
       ) : null}
@@ -119,7 +119,7 @@ export default function Bancos() {
         </View>
       ) : null}
       {historyError ? (
-        <T variant="caption" tone="vermilion">
+        <T variant="caption" tone="alert">
           {`Não deu para carregar suas autorizações. ${historyError}`}
         </T>
       ) : null}
@@ -162,18 +162,18 @@ function ItemCard({ item, onUnlinked }: { item: BankItem; onUnlinked: () => void
           <T variant="bodyStrong">{item.name}</T>
           <T
             variant="caption"
-            tone={item.status === 'ok' ? 'ink3' : item.status === 'atualizando' ? 'lantern' : 'vermilion'}>
+            tone={item.status === 'ok' ? 'ink3' : item.status === 'atualizando' ? 'action' : 'alert'}>
             {STATUS_LINE[item.status]} · atualizado {agoLabel(item.syncedAt)}
           </T>
           <T variant="caption" tone="ink3">
             {accounts} {accounts === 1 ? 'conta' : 'contas'} no Baiu
           </T>
         </View>
-        {busy === 'refresh' ? <ActivityIndicator color={color.lantern} /> : null}
+        {busy === 'refresh' ? <ActivityIndicator color={color.action} /> : null}
       </View>
 
       {error ? (
-        <T variant="caption" tone="vermilion">
+        <T variant="caption" tone="alert">
           {error}
         </T>
       ) : null}
@@ -216,7 +216,7 @@ function ItemCard({ item, onUnlinked }: { item: BankItem; onUnlinked: () => void
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   card: { padding: 14, gap: 12 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   actions: { gap: 4 },

@@ -1,18 +1,21 @@
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
 
-import { color } from '@/theme/tokens';
+import { color, font } from '@/theme/tokens';
 
-/** Barra de abas nativa: UITabBar no iPhone, barra de navegação Material no Android. */
+/** Barra de abas nativa: UITabBar no iPhone, barra de navegação Material no Android (com a pílula amarela do guia). */
 export default function AppTabs() {
   return (
     <NativeTabs
-      backgroundColor={color.nightDeep}
-      tintColor={color.lantern}
-      iconColor={{ default: color.ink3, selected: color.lantern }}
-      labelStyle={{ default: { color: color.ink3 }, selected: { color: color.lantern } }}
-      indicatorColor={color.plateHi}
-      rippleColor={color.lanternWash}
-      badgeBackgroundColor={color.vermilion}>
+      backgroundColor={color.surface}
+      tintColor={color.ink}
+      iconColor={{ default: color.ink2, selected: color.ink }}
+      labelStyle={{
+        default: { color: color.ink2, fontFamily: font.textMedium, fontSize: 13 },
+        selected: { color: color.ink, fontFamily: font.textSemi, fontSize: 13 },
+      }}
+      indicatorColor={color.puffer}
+      rippleColor={color.actionWash}
+      badgeBackgroundColor={color.alert}>
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>Início</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf={{ default: 'house', selected: 'house.fill' }} md="home" />

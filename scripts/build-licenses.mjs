@@ -91,7 +91,7 @@ for (const name of [...names].sort()) {
 }
 
 const font = {
-  name: 'Zen Maru Gothic',
+  name: 'Red Hat Display e Red Hat Text',
   license: 'OFL-1.1',
   text: fs.readFileSync(path.join(root, 'assets/fonts/OFL.txt'), 'utf8').replace(/\r\n/g, '\n').trim(),
 };

@@ -100,7 +100,7 @@ export default function NovoInvestimento() {
           </View>
           <View style={styles.pad}>
             {error ? (
-              <T variant="callout" tone="vermilion" style={{ marginTop: 18 }}>
+              <T variant="callout" tone="alert" style={{ marginTop: 18 }}>
                 {error}
               </T>
             ) : null}
@@ -149,7 +149,7 @@ export default function NovoInvestimento() {
             <T variant="title1">{origin === 'existente' ? 'Quanto vale hoje?' : 'Quanto você aplicou?'}</T>
             <AmountDisplay cents={amount.cents} />
             {error ? (
-              <T variant="callout" tone="vermilion" style={{ marginTop: 10 }}>
+              <T variant="callout" tone="alert" style={{ marginTop: 10 }}>
                 {error}
               </T>
             ) : null}
@@ -219,7 +219,7 @@ export default function NovoInvestimento() {
         )}
         <View style={styles.pad}>
           {error ? (
-            <T variant="callout" tone="vermilion" style={{ marginTop: 18 }}>
+            <T variant="callout" tone="alert" style={{ marginTop: 18 }}>
               {error}
             </T>
           ) : null}
@@ -233,7 +233,7 @@ export default function NovoInvestimento() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   pad: { paddingHorizontal: gutter },
   padLeft: { paddingLeft: gutter },
 });

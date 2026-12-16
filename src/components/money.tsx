@@ -1,25 +1,25 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import { useStore } from '@/store/store';
-import { brl, brlParts, HIDDEN } from '@/lib/money';
-import { T, type Variant } from '@/theme/text';
+import { brl, HIDDEN } from '@/lib/money';
+import { T, type Tone, type Variant } from '@/theme/text';
 import { color, font } from '@/theme/tokens';
 
 type Props = {
   value: number;
   variant?: Variant;
-  tone?: 'paper' | 'ink2' | 'ink3' | 'jade' | 'vermilion' | 'lantern';
+  tone?: Tone;
   sign?: 'auto' | 'always' | 'never';
-  /** Entradas ficam em jade automaticamente. */
+  /** Entradas ficam no verde de entrada automaticamente. */
   colorize?: boolean;
   align?: 'left' | 'right' | 'center';
 };
 
 /** Valor em reais que respeita o modo privado. */
-export function Money({ value, variant = 'body', tone = 'paper', sign = 'auto', colorize, align }: Props) {
+export function Money({ value, variant = 'body', tone = 'ink', sign = 'auto', colorize, align }: Props) {
   const { state } = useStore();
   const text = state.settings.hideValues ? HIDDEN : brl(value, { sign });
-  const finalTone = colorize && value > 0 && !state.settings.hideValues ? 'jade' : tone;
+  const finalTone = colorize && value > 0 && !state.settings.hideValues ? 'positive' : tone;
   return (
     <T
       variant={variant}
@@ -34,44 +34,33 @@ export function Money({ value, variant = 'body', tone = 'paper', sign = 'auto', 
   );
 }
 
-/** O número grande: R$ pequeno, inteiro em destaque e centavos rebaixados. */
+/** O número grande do guia: "R$ 4.420,70" numa linha, Red Hat Display 700. */
 export function BigMoney({
   value,
   size = 44,
   accessibilityLabel,
+  onDeep,
 }: {
   value: number;
   size?: number;
   accessibilityLabel?: string;
+  /** Sobre fundo petróleo: branco. */
+  onDeep?: boolean;
 }) {
   const { state } = useStore();
-  const p = brlParts(value);
-  const small = Math.round(size * 0.42);
-  const line = Math.round(size * 1.22);
-
-  if (state.settings.hideValues) {
-    return (
-      <View style={styles.row} accessibilityLabel="Valores ocultos">
-        <Text allowFontScaling={false} style={[styles.currency, { fontSize: small, lineHeight: line }]}>
-          R$
-        </Text>
-        <Text allowFontScaling={false} style={[styles.int, { fontSize: size, lineHeight: line, color: color.ink3 }]}>
-          ••••••
-        </Text>
-      </View>
-    );
-  }
-
+  const hidden = state.settings.hideValues;
+  const style = [
+    styles.big,
+    { fontSize: size, lineHeight: Math.round(size * 1.15), letterSpacing: -0.03 * size },
+    onDeep && { color: color.onDeep },
+  ];
   return (
-    <View style={styles.row} accessible accessibilityLabel={accessibilityLabel ?? brl(value)}>
-      <Text allowFontScaling={false} style={[styles.currency, { fontSize: small, lineHeight: line }]}>
-        {p.negative ? '−R$' : 'R$'}
-      </Text>
-      <Text allowFontScaling={false} style={[styles.int, { fontSize: size, lineHeight: line }]}>
-        {p.int}
-      </Text>
-      <Text allowFontScaling={false} style={[styles.cents, { fontSize: small, lineHeight: line }]}>
-        ,{p.cents}
+    <View
+      style={styles.row}
+      accessible
+      accessibilityLabel={hidden ? 'Valores ocultos' : (accessibilityLabel ?? brl(value))}>
+      <Text allowFontScaling={false} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={style}>
+        {hidden ? HIDDEN : brl(value)}
       </Text>
     </View>
   );
@@ -79,7 +68,5 @@ export function BigMoney({
 
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'baseline' },
-  currency: { fontFamily: font.bold, color: color.ink2, marginRight: 6 },
-  int: { fontFamily: font.black, color: color.paper, letterSpacing: -0.8 },
-  cents: { fontFamily: font.bold, color: color.ink2, marginLeft: 1 },
+  big: { fontFamily: font.displayBold, color: color.ink, fontVariant: ['tabular-nums'] },
 });

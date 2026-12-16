@@ -28,7 +28,7 @@ import type { Entitlement, Plan, SubStore } from '@/lib/subscription/types';
 import { isLocked, useSubscription } from '@/lib/subscription/use-subscription';
 import { useFolego, useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter, radius } from '@/theme/tokens';
+import { color, font, gutter, radius } from '@/theme/tokens';
 
 const SUPPORT = 'suporte.baiu@gmail.com';
 const today = () => new Date().toISOString().slice(0, 10);
@@ -64,7 +64,7 @@ export default function Assinatura() {
         {!sub.enabled ? (
           <Unavailable />
         ) : !sub.ready ? (
-          <ActivityIndicator color={color.lantern} style={{ marginTop: 60 }} />
+          <ActivityIndicator color={color.action} style={{ marginTop: 60 }} />
         ) : ent?.active ? (
           <Manage ent={ent} />
         ) : (
@@ -208,13 +208,13 @@ function Paywall({ ent, locked }: { ent: Entitlement | null; locked: boolean }) 
       {!plans ? (
         loadError ? (
           <View style={{ gap: 10 }}>
-            <T variant="callout" tone="vermilion" align="center">
+            <T variant="callout" tone="alert" align="center">
               {loadError}
             </T>
             <Button label="Tentar de novo" kind="secondary" onPress={retry} />
           </View>
         ) : (
-          <ActivityIndicator color={color.lantern} />
+          <ActivityIndicator color={color.action} />
         )
       ) : plans.length === 0 ? (
         <T variant="callout" tone="ink2" align="center">
@@ -230,7 +230,7 @@ function Paywall({ ent, locked }: { ent: Entitlement | null; locked: boolean }) 
             </View>
           ) : null}
           {error ? (
-            <T variant="callout" tone="vermilion" align="center">
+            <T variant="callout" tone="alert" align="center">
               {error}
             </T>
           ) : null}
@@ -359,7 +359,7 @@ function Manage({ ent }: { ent: Entitlement }) {
         <T variant="title2" align="center" accessibilityRole="header">
           {title}
         </T>
-        <T variant="callout" tone={ent.status === 'pagamento' ? 'vermilion' : 'ink2'} align="center">
+        <T variant="callout" tone={ent.status === 'pagamento' ? 'alert' : 'ink2'} align="center">
           {detail}
         </T>
       </View>
@@ -396,9 +396,9 @@ function Manage({ ent }: { ent: Entitlement }) {
                 if (on && Platform.OS !== 'web') await withoutCurtain(() => remindersAllowed(true)).catch(() => false);
                 dispatch({ type: 'setSetting', key: 'trialReminder', value: on });
               }}
-              trackColor={{ true: color.lantern, false: color.plateHi }}
-              thumbColor={Platform.OS === 'android' ? color.paper : undefined}
-              ios_backgroundColor={color.plateHi}
+              trackColor={{ true: color.action, false: color.surfaceHi }}
+              thumbColor={Platform.OS === 'android' ? color.ink : undefined}
+              ios_backgroundColor={color.surfaceHi}
               accessibilityLabel="Avisar antes da cobrança"
             />
           </ListRow>
@@ -406,7 +406,7 @@ function Manage({ ent }: { ent: Entitlement }) {
       ) : null}
 
       {error ? (
-        <T variant="callout" tone="vermilion" align="center">
+        <T variant="callout" tone="alert" align="center">
           {error}
         </T>
       ) : null}
@@ -487,7 +487,7 @@ function PlanOption({ plan, selected, onPress }: { plan: Plan; selected: boolean
       </View>
       {plan.trial ? (
         <View style={styles.badge}>
-          <T variant="micro" style={{ color: color.night, fontWeight: '700' }}>
+          <T variant="micro" style={{ color: color.onAction, fontFamily: font.textSemi }}>
             {plan.trial.count === 1 && plan.trial.unit === 'semana' ? '1ª semana grátis' : trialName(plan.trial)}
           </T>
         </View>
@@ -500,7 +500,7 @@ function Point({ icon, title, text }: { icon: IconName; title: string; text: str
   return (
     <View style={styles.point}>
       <View style={styles.glyph}>
-        <Icon name={icon} size={18} tint={color.lantern} />
+        <Icon name={icon} size={18} tint={color.action} />
       </View>
       <View style={{ flex: 1 }}>
         <T variant="calloutStrong">{title}</T>
@@ -528,7 +528,7 @@ function Line({ label, value }: { label: string; value: string }) {
 function Link({ label, onPress, busy }: { label: string; onPress: () => void; busy?: boolean }) {
   return (
     <Pressable onPress={onPress} disabled={busy} accessibilityRole="button" hitSlop={8}>
-      <T variant="caption" tone={busy ? 'ink3' : 'lantern'}>
+      <T variant="caption" tone={busy ? 'ink3' : 'action'}>
         {label}
       </T>
     </Pressable>
@@ -536,7 +536,7 @@ function Link({ label, onPress, busy }: { label: string; onPress: () => void; bu
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   center: { alignItems: 'center', gap: 10, paddingTop: 4 },
   plate: { padding: 14, gap: 14 },
   point: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
@@ -546,7 +546,7 @@ const styles = StyleSheet.create({
     borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: color.lanternWash,
+    backgroundColor: color.actionWash,
   },
   line: { flexDirection: 'row', justifyContent: 'space-between', gap: 12 },
   links: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
@@ -558,9 +558,9 @@ const styles = StyleSheet.create({
     borderRadius: radius.plate,
     borderWidth: 1.5,
     borderColor: color.line,
-    backgroundColor: color.plate,
+    backgroundColor: color.surface,
   },
-  optionOn: { borderColor: color.lantern, backgroundColor: color.plateHi },
+  optionOn: { borderColor: color.action, backgroundColor: color.surfaceHi },
   radio: {
     width: 22,
     height: 22,
@@ -570,7 +570,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  radioOn: { borderColor: color.lantern },
-  radioDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: color.lantern },
-  badge: { backgroundColor: color.lantern, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 3 },
+  radioOn: { borderColor: color.action },
+  radioDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: color.action },
+  badge: { backgroundColor: color.action, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 3 },
 });

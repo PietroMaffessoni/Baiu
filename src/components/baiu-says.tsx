@@ -33,9 +33,9 @@ export function BaiuSays({
         onPress={onOpen}
         accessibilityRole="button"
         accessibilityLabel="Conversar com o Baiu"
-        style={({ pressed }) => [styles.pill, pressed && { backgroundColor: color.plateHi }]}>
-        <Icon name="chat" size={16} tint={color.lantern} />
-        <T variant="calloutStrong" tone="lantern">
+        style={({ pressed }) => [styles.pill, pressed && { backgroundColor: color.surfaceHi }]}>
+        <Icon name="chat" size={16} tint={color.action} />
+        <T variant="calloutStrong" tone="action">
           Conversar com o Baiu
         </T>
       </Pressable>
@@ -48,7 +48,7 @@ export function BaiuSays({
       <View style={styles.bubble}>
         {top ? (
           <>
-            <T variant="captionStrong" tone="lantern">
+            <T variant="captionStrong" tone="action">
               {alerts.length > 1 ? `O Baiu notou ${alerts.length} coisas` : 'O Baiu notou'}
             </T>
             <T variant="callout" style={{ marginTop: 4 }}>
@@ -57,7 +57,7 @@ export function BaiuSays({
           </>
         ) : (
           <>
-            <T variant="captionStrong" tone="lantern">
+            <T variant="captionStrong" tone="action">
               {`Oi${firstName ? `, ${firstName}` : ''}! Eu sou o Baiu.`}
             </T>
             <T variant="callout" style={{ marginTop: 4 }}>
@@ -72,8 +72,8 @@ export function BaiuSays({
             accessibilityLabel={top ? 'Conversar sobre isso' : 'Conversar com o Baiu'}
             hitSlop={8}
             style={styles.action}>
-            <Icon name="chat" size={15} tint={color.lantern} />
-            <T variant="calloutStrong" tone="lantern">
+            <Icon name="chat" size={15} tint={color.action} />
+            <T variant="calloutStrong" tone="action">
               {top ? 'Conversar sobre isso' : 'Conversar com o Baiu'}
             </T>
           </Pressable>
@@ -102,10 +102,10 @@ const styles = StyleSheet.create({
     height: 14,
     marginBottom: -8,
     transform: [{ rotate: '45deg' }],
-    backgroundColor: color.plate,
-    borderLeftWidth: StyleSheet.hairlineWidth,
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(255, 182, 72, 0.35)',
+    backgroundColor: color.surface,
+    borderLeftWidth: 1,
+    borderTopWidth: 1,
+    borderColor: color.line,
     zIndex: 1,
   },
   bubble: {
@@ -113,9 +113,9 @@ const styles = StyleSheet.create({
     padding: 14,
     borderRadius: radius.plate,
     borderCurve: 'continuous',
-    backgroundColor: color.plate,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(255, 182, 72, 0.35)',
+    backgroundColor: color.surface,
+    borderWidth: 1,
+    borderColor: color.line,
   },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 18, marginTop: 10 },
   action: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 32 },
@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     minHeight: 40,
     borderRadius: radius.pill,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
     borderColor: color.lineStrong,
   },
 });

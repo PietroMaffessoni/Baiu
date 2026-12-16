@@ -40,5 +40,5 @@ export default function AssistenteDados() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.nightDeep },
+  screen: { flex: 1, backgroundColor: color.bg },
 });

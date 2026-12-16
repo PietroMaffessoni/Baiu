@@ -67,7 +67,7 @@ function Entry({ item }: { item: Item }) {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
   text: { paddingBottom: 14 },
 });

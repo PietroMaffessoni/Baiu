@@ -57,7 +57,7 @@ export default function NovosTermos() {
       <Plate style={{ padding: 16, gap: 10 }}>
         {legal.changes.map((c) => (
           <View key={c} style={{ flexDirection: 'row', gap: 8 }}>
-            <T variant="callout" tone="lantern" importantForAccessibility="no" accessibilityElementsHidden>
+            <T variant="callout" tone="action" importantForAccessibility="no" accessibilityElementsHidden>
               •
             </T>
             <T variant="callout" tone="ink2" style={{ flex: 1 }}>

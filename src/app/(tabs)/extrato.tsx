@@ -76,7 +76,7 @@ export default function Extrato() {
         <IconButton
           icon="plus"
           label="Registrar movimento"
-          tint={color.lantern}
+          tint={color.action}
           onPress={() => router.push(state.accounts.length ? '/movimento/novo' : '/nova-conta')}
         />
       }>
@@ -95,7 +95,7 @@ export default function Extrato() {
             <T variant="caption" tone="ink2">
               Entrou
             </T>
-            <Money value={flows.entradas} variant="title3" tone="jade" />
+            <Money value={flows.entradas} variant="title3" tone="positive" />
           </View>
           <View style={{ flex: 1 }}>
             <T variant="caption" tone="ink2">
@@ -107,7 +107,7 @@ export default function Extrato() {
             <T variant="caption" tone="ink2">
               Guardou
             </T>
-            <Money value={flows.aportes + flows.guardado} variant="title3" tone="lantern" />
+            <Money value={flows.aportes + flows.guardado} variant="title3" tone="action" />
           </View>
         </View>
         <View style={{ marginTop: 18 }}>
@@ -124,7 +124,7 @@ export default function Extrato() {
                 accessibilityRole="tab"
                 accessibilityState={{ selected: on }}
                 style={[styles.segBtn, on && styles.segOn]}>
-                <T variant="calloutStrong" style={{ color: on ? color.night : color.ink2 }}>
+                <T variant="calloutStrong" style={{ color: on ? color.onAction : color.ink2 }}>
                   {f.label}
                 </T>
               </Pressable>
@@ -179,12 +179,12 @@ const styles = StyleSheet.create({
     marginTop: 26,
     padding: 4,
     borderRadius: radius.pill,
-    backgroundColor: color.plate,
-    borderWidth: StyleSheet.hairlineWidth,
+    backgroundColor: color.surface,
+    borderWidth: 1,
     borderColor: color.line,
   },
   segBtn: { flex: 1, minHeight: 38, alignItems: 'center', justifyContent: 'center', borderRadius: radius.pill },
-  segOn: { backgroundColor: color.lantern },
+  segOn: { backgroundColor: color.action },
   day: { marginTop: 24, paddingHorizontal: gutter },
   dayHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 8 },
 });

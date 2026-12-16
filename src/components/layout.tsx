@@ -82,10 +82,10 @@ export function Section({
         {link ? (
           <Link href={link} asChild>
             <Pressable hitSlop={10} style={styles.link} accessibilityRole="link">
-              <T variant="calloutStrong" tone="lantern">
+              <T variant="calloutStrong" tone="action">
                 {linkLabel}
               </T>
-              <Icon name="chevron" size={13} tint={color.lantern} weight="semibold" />
+              <Icon name="chevron" size={13} tint={color.action} weight="semibold" />
             </Pressable>
           </Link>
         ) : null}
@@ -95,7 +95,7 @@ export function Section({
   );
 }
 
-/** Placa: superfície elevada por tom, separada por fio, nunca por sombra. */
+/** Placa: área de leitura em branco (barriga) sobre a névoa, sem sombra nem borda. */
 export function Plate({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
   return <View style={[styles.plate, style]}>{children}</View>;
 }
@@ -116,7 +116,7 @@ export function DemoNote() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   titleRow: {
     flexDirection: 'row',
     alignItems: 'flex-end',
@@ -124,17 +124,15 @@ const styles = StyleSheet.create({
     marginBottom: 20,
     gap: 12,
   },
-  section: { marginTop: 36, paddingHorizontal: gutter },
+  section: { marginTop: 32, paddingHorizontal: gutter },
   sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
   link: { flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 32 },
   plate: {
-    backgroundColor: color.plate,
+    backgroundColor: color.surface,
     borderRadius: radius.plate,
     borderCurve: 'continuous',
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: color.line,
   },
-  rule: { height: StyleSheet.hairlineWidth, backgroundColor: color.line },
+  rule: { height: 1, backgroundColor: color.line },
   demo: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 40 },
   demoDot: { width: 6, height: 6, borderRadius: 3, borderWidth: 1, borderColor: color.ink3 },
 });

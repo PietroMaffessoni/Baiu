@@ -70,7 +70,7 @@ export default function MovimentoDetalhe() {
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingTop: 28, paddingBottom: insets.bottom + 40 }}>
       <View style={styles.pad}>
         <View style={[styles.glyph, tx.kind === 'entrada' && styles.glyphIn]}>
-          <Icon name={cat.icon} size={24} tint={tx.kind === 'entrada' ? color.jade : color.ink2} />
+          <Icon name={cat.icon} size={24} tint={tx.kind === 'entrada' ? color.positive : color.ink2} />
         </View>
         <T variant="title2" style={{ marginTop: 14 }}>
           {tx.description || cat.label}
@@ -170,7 +170,7 @@ export default function MovimentoDetalhe() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.nightDeep },
+  screen: { flex: 1, backgroundColor: color.bg },
   pad: { paddingHorizontal: gutter },
   glyph: {
     width: 52,
@@ -178,10 +178,10 @@ const styles = StyleSheet.create({
     borderRadius: 26,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: color.plate,
-    borderWidth: StyleSheet.hairlineWidth,
+    backgroundColor: color.surface,
+    borderWidth: 1,
     borderColor: color.line,
   },
-  glyphIn: { backgroundColor: 'rgba(94, 214, 167, 0.1)', borderColor: 'rgba(94, 214, 167, 0.28)' },
+  glyphIn: { backgroundColor: 'rgba(31, 107, 82, 0.12)', borderColor: 'rgba(31, 107, 82, 0.28)' },
   danger: { marginTop: 56 },
 });

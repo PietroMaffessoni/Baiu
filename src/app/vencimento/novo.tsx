@@ -118,7 +118,7 @@ export default function NovoVencimento() {
             <View style={{ flex: 1, marginTop: -18 }}>
               <AmountDisplay cents={amount.cents} size={34} />
             </View>
-            <T variant="calloutStrong" tone="lantern">
+            <T variant="calloutStrong" tone="action">
               Alterar
             </T>
           </Pressable>
@@ -147,9 +147,9 @@ export default function NovoVencimento() {
             <Switch
               value={repeat}
               onValueChange={setRepeat}
-              trackColor={{ true: color.lantern, false: color.plateHi }}
-              thumbColor={Platform.OS === 'android' ? color.paper : undefined}
-              ios_backgroundColor={color.plateHi}
+              trackColor={{ true: color.action, false: color.surfaceHi }}
+              thumbColor={Platform.OS === 'android' ? color.ink : undefined}
+              ios_backgroundColor={color.surfaceHi}
               accessibilityLabel="Repete todo mês"
             />
           </View>
@@ -170,7 +170,7 @@ export default function NovoVencimento() {
 
         <View style={styles.pad}>
           {error ? (
-            <T variant="callout" tone="vermilion" style={{ marginTop: 18 }} accessibilityLiveRegion="polite">
+            <T variant="callout" tone="alert" style={{ marginTop: 18 }} accessibilityLiveRegion="polite">
               {error}
             </T>
           ) : null}
@@ -184,14 +184,14 @@ export default function NovoVencimento() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   pad: { paddingHorizontal: gutter },
   padLeft: { paddingLeft: gutter },
   amountRow: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingBottom: 14,
-    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: 1,
     borderBottomColor: color.line,
   },
   switchRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 22 },

@@ -212,7 +212,7 @@ function ProfileForm({
         hint={`Para trocar o e-mail da conta, escreva para ${SUPPORT}.`}
       />
       <FormError message={error} />
-      {saved ? <FormNote tone="jade">Dados atualizados.</FormNote> : null}
+      {saved ? <FormNote tone="positive">Dados atualizados.</FormNote> : null}
       <Button label="Salvar dados" onPress={save} loading={loading} disabled={!changed || !nameC.ok || !telC.ok} />
     </View>
   );
@@ -260,7 +260,7 @@ function PasswordForm({
       <T variant="captionStrong" tone="ink3" style={styles.groupTitle}>
         Senha
       </T>
-      {done && !open ? <FormNote tone="jade">Senha trocada.</FormNote> : null}
+      {done && !open ? <FormNote tone="positive">Senha trocada.</FormNote> : null}
       {!open ? (
         <Button
           label="Trocar senha"
@@ -338,7 +338,7 @@ function DeleteAccount({
           </T>
           {renewing ? (
             <View style={{ marginBottom: 16, gap: 10 }}>
-              <T variant="callout" tone="vermilion">
+              <T variant="callout" tone="alert">
                 Sua assinatura continua ativa na {renewing}. Excluir a conta não cancela a cobrança: cancele antes.
               </T>
               <Button label="Cancelar a assinatura primeiro" kind="secondary" onPress={() => router.push('/assinatura')} />
@@ -372,7 +372,7 @@ function DeleteAccount({
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   group: { marginTop: 24, paddingHorizontal: gutter },
   groupTitle: { marginBottom: 8, marginLeft: 4 },
 });

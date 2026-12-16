@@ -71,7 +71,7 @@ type Props = {
   style?: StyleProp<ViewStyle>;
 };
 
-export function Icon({ name, size = 20, tint = color.paper, weight = 'medium', style }: Props) {
+export function Icon({ name, size = 20, tint = color.ink, weight = 'medium', style }: Props) {
   const n = ICONS[name];
   return (
     <SymbolView

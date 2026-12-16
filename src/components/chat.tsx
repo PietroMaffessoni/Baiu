@@ -57,7 +57,7 @@ export function Bubble({ msg, score, hide, avatar = true, onAsk, onBill, disable
       <View style={{ flex: 1, alignItems: 'flex-start', gap: 8 }}>
         <View style={[styles.bubble, styles.baiu, msg.source === 'aviso' && styles.notice]}>
           {msg.source === 'aviso' ? (
-            <T variant="captionStrong" tone="lantern" style={{ marginBottom: 2 }}>
+            <T variant="captionStrong" tone="action" style={{ marginBottom: 2 }}>
               O Baiu notou
             </T>
           ) : null}
@@ -105,11 +105,11 @@ export function ActionChip({
       accessibilityState={{ disabled: !!disabled }}
       style={({ pressed }) => [
         styles.chip,
-        pressed && { backgroundColor: color.plateHi },
+        pressed && { backgroundColor: color.surfaceHi },
         disabled && { opacity: 0.5 },
       ]}>
-      {icon ? <Icon name={icon} size={15} tint={color.lantern} /> : null}
-      <T variant="calloutStrong" tone="lantern" numberOfLines={2} style={{ flexShrink: 1 }}>
+      {icon ? <Icon name={icon} size={15} tint={color.action} /> : null}
+      <T variant="calloutStrong" tone="action" numberOfLines={2} style={{ flexShrink: 1 }}>
         {label}
       </T>
     </Pressable>
@@ -181,18 +181,18 @@ const styles = StyleSheet.create({
     maxWidth: '100%',
   },
   user: {
-    backgroundColor: color.plateHi,
+    backgroundColor: color.surfaceHi,
     borderBottomRightRadius: 6,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
     borderColor: color.lineStrong,
   },
   baiu: {
-    backgroundColor: color.plate,
+    backgroundColor: color.surface,
     borderTopLeftRadius: 6,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
     borderColor: color.line,
   },
-  notice: { borderColor: 'rgba(255, 182, 72, 0.35)' },
+  notice: { borderColor: color.line },
   actions: { gap: 8, alignItems: 'flex-start' },
   chip: {
     flexDirection: 'row',
@@ -202,10 +202,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: radius.pill,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
     borderColor: color.lineStrong,
   },
   typing: { flexDirection: 'row', gap: 6, paddingVertical: 16 },
   dot: { width: 7, height: 7, borderRadius: 4, backgroundColor: color.ink2 },
-  preview: { gap: 10, padding: 12, borderRadius: 12, backgroundColor: color.nightDeep },
+  preview: { gap: 10, padding: 12, borderRadius: 12, backgroundColor: color.bg },
 });

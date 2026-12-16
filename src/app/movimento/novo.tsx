@@ -198,7 +198,7 @@ export default function NovoMovimento() {
                 <AmountDisplay cents={amount.cents} size={34} negative={kind === 'saida'} />
               </View>
             </View>
-            <T variant="calloutStrong" tone="lantern">
+            <T variant="calloutStrong" tone="action">
               Alterar
             </T>
           </Pressable>
@@ -277,7 +277,7 @@ export default function NovoMovimento() {
           <DateField value={date} onChange={setDate} />
 
           {error ? (
-            <T variant="callout" tone="vermilion" style={{ marginTop: 18 }} accessibilityLiveRegion="polite">
+            <T variant="callout" tone="alert" style={{ marginTop: 18 }} accessibilityLiveRegion="polite">
               {error}
             </T>
           ) : null}
@@ -292,14 +292,14 @@ export default function NovoMovimento() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   pad: { paddingHorizontal: gutter },
   padLeft: { paddingLeft: gutter },
   amountRow: {
     flexDirection: 'row',
     alignItems: 'center',
     paddingBottom: 14,
-    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: 1,
     borderBottomColor: color.line,
   },
 });

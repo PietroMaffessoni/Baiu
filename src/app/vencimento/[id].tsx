@@ -71,7 +71,7 @@ export default function VencimentoDetalhe() {
       <View style={styles.pad}>
         <View style={styles.status}>
           <Mark state={bill.paid ? 'cheia' : overdue ? 'riscada' : 'vazia'} />
-          <T variant="captionStrong" tone={bill.paid ? 'lantern' : overdue ? 'vermilion' : 'ink2'}>
+          <T variant="captionStrong" tone={bill.paid ? 'action' : overdue ? 'alert' : 'ink2'}>
             {bill.paid && bill.paidAt ? paidLabel(bill.paidAt) : dueLabel(due)}
           </T>
         </View>
@@ -143,7 +143,7 @@ export default function VencimentoDetalhe() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.nightDeep },
+  screen: { flex: 1, backgroundColor: color.bg },
   pad: { paddingHorizontal: gutter },
   padLeft: { paddingLeft: gutter },
   status: { flexDirection: 'row', alignItems: 'center', gap: 8 },

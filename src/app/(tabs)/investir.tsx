@@ -42,7 +42,7 @@ export default function Investir() {
           ? `${accounts.length} ${accounts.length === 1 ? 'conta' : 'contas'} de investimento`
           : 'Nenhuma conta de investimento ainda'
       }
-      right={<IconButton icon="plus" label="Adicionar investimento" tint={color.lantern} onPress={add} />}>
+      right={<IconButton icon="plus" label="Adicionar investimento" tint={color.action} onPress={add} />}>
       {accounts.length === 0 ? (
         <View style={styles.pad}>
           <EmptyPlate text="Cadastre a conta da sua corretora ou banco de investimentos. Depois, adicione cada aplicação: Tesouro, CDB, fundos, ações.">
@@ -59,7 +59,7 @@ export default function Investir() {
           <BigMoney value={total} size={40} />
           {gain !== 0 ? (
             <View style={styles.gain}>
-              <Money value={gain} variant="calloutStrong" tone={gain >= 0 ? 'jade' : 'vermilion'} sign="always" />
+              <Money value={gain} variant="calloutStrong" tone={gain >= 0 ? 'positive' : 'alert'} sign="always" />
               <T variant="callout" tone="ink2">
                 este mês ({gainPct >= 0 ? '+' : '−'}
                 {pct(Math.abs(gainPct), 2)})
@@ -88,7 +88,7 @@ export default function Investir() {
                   accessible
                   accessibilityLabel={`${name}: ${m.value > 0 ? 'com aporte' : 'sem aporte'}`}>
                   <Mark state={m.value > 0 ? 'cheia' : 'vazia'} size={20} />
-                  <T variant="micro" tone={i === months.length - 1 ? 'lantern' : 'ink3'}>
+                  <T variant="micro" tone={i === months.length - 1 ? 'action' : 'ink3'}>
                     {name[0].toUpperCase()}
                   </T>
                 </View>
@@ -144,7 +144,7 @@ export default function Investir() {
                           <View style={{ alignItems: 'flex-end' }}>
                             <Money value={h.value} variant="calloutStrong" />
                             {h.invested > 0 && Math.abs(result) >= 0.01 ? (
-                              <T variant="caption" tone={result >= 0 ? 'jade' : 'vermilion'} tabular>
+                              <T variant="caption" tone={result >= 0 ? 'positive' : 'alert'} tabular>
                                 {result >= 0 ? '+' : '−'}
                                 {pct(Math.abs(result) / h.invested, 2)}
                               </T>
@@ -175,8 +175,8 @@ export default function Investir() {
                     style={styles.addRow}
                     accessibilityRole="button"
                     onPress={() => router.push({ pathname: '/investimento/novo', params: { accountId: a.id } })}>
-                    <Icon name="plus" size={15} tint={color.lantern} weight="semibold" />
-                    <T variant="calloutStrong" tone="lantern">
+                    <Icon name="plus" size={15} tint={color.action} weight="semibold" />
+                    <T variant="calloutStrong" tone="action">
                       Adicionar investimento
                     </T>
                   </Pressable>
@@ -206,7 +206,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
     paddingVertical: 3,
     borderRadius: radius.tile,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
     borderColor: color.lineStrong,
     alignItems: 'center',
   },

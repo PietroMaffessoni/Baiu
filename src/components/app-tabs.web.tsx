@@ -33,13 +33,13 @@ export default function AppTabs() {
 type TabButtonProps = Omit<TabTriggerSlotProps, 'ref'> & { ref?: Ref<ViewInstance>; icon: IconName };
 
 function TabButton({ children, isFocused, icon, ...props }: TabButtonProps) {
-  const tint = isFocused ? color.lantern : color.ink3;
+  const tint = isFocused ? color.ink : color.ink2;
   return (
     <Pressable {...props} style={styles.btn}>
-      <View style={[styles.pill, isFocused && { backgroundColor: color.plateHi }]}>
+      <View style={[styles.pill, isFocused && { backgroundColor: color.puffer }]}>
         <Icon name={icon} size={22} tint={tint} />
       </View>
-      <T variant="micro" style={{ color: tint }}>
+      <T variant={isFocused ? 'captionStrong' : 'caption'} style={{ color: tint }}>
         {children}
       </T>
     </Pressable>
@@ -53,12 +53,12 @@ const styles = StyleSheet.create({
     right: 0,
     bottom: 0,
     flexDirection: 'row',
-    backgroundColor: color.nightDeep,
-    borderTopWidth: StyleSheet.hairlineWidth,
+    backgroundColor: color.surface,
+    borderTopWidth: 1,
     borderTopColor: color.line,
-    paddingTop: 8,
-    paddingBottom: 14,
+    paddingTop: 10,
+    paddingBottom: 16,
   },
   btn: { flex: 1, alignItems: 'center', gap: 3 },
-  pill: { width: 56, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
+  pill: { width: 50, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
 });

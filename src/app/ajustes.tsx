@@ -332,9 +332,9 @@ function Toggle({
       value={value}
       onValueChange={onChange}
       disabled={disabled}
-      trackColor={{ true: color.lantern, false: color.plateHi }}
-      thumbColor={Platform.OS === 'android' ? color.paper : undefined}
-      ios_backgroundColor={color.plateHi}
+      trackColor={{ true: color.action, false: color.surfaceHi }}
+      thumbColor={Platform.OS === 'android' ? color.ink : undefined}
+      ios_backgroundColor={color.surfaceHi}
       accessibilityLabel={label}
     />
   );
@@ -352,7 +352,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   group: { marginTop: 24, paddingHorizontal: gutter },
   groupTitle: { marginBottom: 8, marginLeft: 4 },
   about: { alignItems: 'center', marginTop: 40 },

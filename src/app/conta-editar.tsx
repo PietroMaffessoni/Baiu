@@ -110,7 +110,7 @@ export default function EditarConta() {
             <View style={{ flex: 1, marginTop: -18 }}>
               <AmountDisplay cents={balance.cents} size={34} negative={negative && !card} />
             </View>
-            <T variant="calloutStrong" tone="lantern">
+            <T variant="calloutStrong" tone="action">
               Alterar
             </T>
           </Pressable>
@@ -123,9 +123,9 @@ export default function EditarConta() {
               <Switch
                 value={negative}
                 onValueChange={setNegative}
-                trackColor={{ true: color.vermilion, false: color.plateHi }}
-                thumbColor={Platform.OS === 'android' ? color.paper : undefined}
-                ios_backgroundColor={color.plateHi}
+                trackColor={{ true: color.alert, false: color.surfaceHi }}
+                thumbColor={Platform.OS === 'android' ? color.ink : undefined}
+                ios_backgroundColor={color.surfaceHi}
                 accessibilityLabel="Conta no negativo"
               />
             </View>
@@ -165,7 +165,7 @@ export default function EditarConta() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   pad: { paddingHorizontal: gutter },
   padLeft: { paddingLeft: gutter },
   bankLine: { flexDirection: 'row', alignItems: 'center', gap: 10 },
@@ -173,7 +173,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingBottom: 14,
-    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: 1,
     borderBottomColor: color.line,
   },
   switchRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 18 },

@@ -109,7 +109,7 @@ export default function Entrar() {
         style={styles.forgot}
         accessibilityRole="link"
         hitSlop={8}>
-        <T variant="calloutStrong" tone="lantern">
+        <T variant="calloutStrong" tone="action">
           Esqueci minha senha
         </T>
       </Pressable>
@@ -125,7 +125,7 @@ export default function Entrar() {
       <Pressable onPress={() => router.replace('/cadastro')} style={styles.switch} accessibilityRole="link" hitSlop={8}>
         <T variant="callout" tone="ink2">
           Ainda não tem conta?{' '}
-          <T variant="calloutStrong" tone="lantern">
+          <T variant="calloutStrong" tone="action">
             Criar conta
           </T>
         </T>

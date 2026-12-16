@@ -113,7 +113,7 @@ export default function RecuperarSenha() {
       title="Crie uma senha nova"
       subtitle={`Se ${emailC.email} tiver conta no Baiu, o código chega em alguns minutos. Confira também o spam.`}
       onBack={leave}>
-      {recovering ? <FormNote tone="jade">Código confirmado. Agora é só criar a senha nova.</FormNote> : null}
+      {recovering ? <FormNote tone="positive">Código confirmado. Agora é só criar a senha nova.</FormNote> : null}
       {!recovering ? (
         <Field
           label="Código"

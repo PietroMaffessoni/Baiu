@@ -1,5 +1,5 @@
 import * as Haptics from 'expo-haptics';
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useMemo, type ReactNode } from 'react';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   cancelAnimation,
@@ -13,65 +13,65 @@ import Animated, {
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
+import Svg, { Circle, ClipPath, Defs, Ellipse, G, Path, Text as SvgText } from 'react-native-svg';
 
 import { moodOf, type Mood } from '@/lib/folego';
-import { paletteFor } from '@/lib/palette';
-import { BaiuBody, BaiuEyes, BaiuFin } from './art';
-import { CX, geom, VB_H, VB_W } from './geometry';
+import { color, font } from '@/theme/tokens';
+import { baiuHeight, drawScore, FIN_PATH, geo, VB, viewBox } from './geometry';
+
+export { baiuHeight } from './geometry';
+
+/** Sem o anel de espinhos, a caixa fecha no corpo e nas nadadeiras (mesma proporção). */
+const TINY_VIEWBOX = '-123 -112 246 224';
 
 type Props = {
-  /** Fôlego de 0 a 100. Define humor e tamanho. */
+  /** Fôlego de 0 a 100. Define corpo, expressão e espinhos. */
   score: number;
   /** Largura da caixa de desenho em px. */
   width?: number;
   /** Sem animação (miniaturas, legenda). */
   still?: boolean;
-  /** Força um humor (legenda da escala). */
+  /** Humor da legenda (a fala para leitores de tela usa este). */
   mood?: Mood;
   interactive?: boolean;
+  /** Mostra a nota na barriga. */
+  showScore?: boolean;
+  /** Sobre fundo petróleo: espinhos brancos. */
+  onDeep?: boolean;
 };
 
-const FIN_SPEED: Record<Mood, number> = { estufado: 520, cheio: 700, meio: 950, murcho: 1500 };
-
-/** O tamanho do Baiu é a leitura direta do fôlego. */
-export function levelScale(score: number) {
-  return 0.8 + 0.2 * Math.min(1, Math.max(0, score / 100));
-}
-
-/** Altura da caixa de desenho para uma largura. */
-export const baiuHeight = (width: number) => (width * VB_H) / VB_W;
-
-export function Baiu({ score, width = 180, still, mood: forced, interactive = false }: Props) {
+export function Baiu({ score, width = 180, still, mood: forced, interactive = false, showScore, onDeep }: Props) {
   const mood = forced ?? moodOf(score).mood;
   const reduce = useReducedMotion();
   const animate = !still && !reduce;
-  const [puffed, setPuffed] = useState(false);
 
-  const f = width / VB_W;
   const H = baiuHeight(width);
-  const g = geom(mood);
-  const pal = paletteFor(mood);
-  // id único por Baiu: na web, dois desenhos na mesma página não podem dividir o degradê
-  const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
-  const id = `baiu-${uid}-${mood}`;
-  const bodyCenterY = g.cy * f;
+  const f = width / VB.w;
+  const g = useMemo(() => geo(drawScore(score)), [score]);
+  const clip = `baiu-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
 
-  const level = useSharedValue(levelScale(score));
-  const bob = useSharedValue(0);
+  const spineOn = onDeep ? color.onDeep : color.ink;
+  const spineOff = onDeep ? color.spineOffDeep : color.spineOff;
+
+  const grow = useSharedValue(animate ? 0.86 : 1);
   const puff = useSharedValue(0);
-  const finL = useSharedValue(0);
-  const finR = useSharedValue(0);
+  const bob = useSharedValue(0);
+  const fin = useSharedValue(0);
   const blink = useSharedValue(1);
 
+  // infla uma vez ao aparecer
   useEffect(() => {
-    level.set(still ? levelScale(score) : withSpring(levelScale(score), { damping: 9, stiffness: 70 }));
-  }, [score, still, level]);
+    if (!animate) {
+      grow.set(1);
+      return;
+    }
+    grow.set(withDelay(120, withSpring(1, { damping: 8, stiffness: 90 })));
+  }, [animate, grow]);
 
   useEffect(() => {
     if (!animate) {
       bob.set(0);
-      finL.set(0);
-      finR.set(0);
+      fin.set(0);
       blink.set(1);
       return;
     }
@@ -83,9 +83,7 @@ export function Baiu({ score, width = 180, still, mood: forced, interactive = fa
         withRepeat(withTiming(1, { duration: mood === 'murcho' ? 4200 : 3000, easing: sine }), -1, true),
       ),
     );
-    const speed = FIN_SPEED[mood];
-    finL.set(withRepeat(withTiming(1, { duration: speed, easing: sine }), -1, true));
-    finR.set(withDelay(speed * 0.4, withRepeat(withTiming(1, { duration: speed, easing: sine }), -1, true)));
+    fin.set(withRepeat(withTiming(1, { duration: mood === 'murcho' ? 1500 : 800, easing: sine }), -1, true));
     blink.set(
       withRepeat(
         withSequence(withDelay(3600, withTiming(0.08, { duration: 80 })), withTiming(1, { duration: 130 })),
@@ -94,82 +92,151 @@ export function Baiu({ score, width = 180, still, mood: forced, interactive = fa
       ),
     );
     return () => {
-      [bob, finL, finR, blink].forEach(cancelAnimation);
+      [bob, fin, blink].forEach(cancelAnimation);
     };
-  }, [animate, mood, bob, finL, finR, blink]);
+  }, [animate, mood, bob, fin, blink]);
 
   const floatStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: bob.get() * H * 0.025 }, { rotate: `${bob.get() * 1.6}deg` }],
+    transform: [{ translateY: bob.get() * H * 0.02 }],
   }));
 
-  const bodyStyle = useAnimatedStyle(() => {
-    const s = level.get() * (1 + 0.1 * puff.get());
-    const p = bodyCenterY - H / 2;
-    return { transform: [{ translateY: p }, { scale: s }, { translateY: -p }] };
-  });
+  // só o corpo cresce; o anel de espinhos fica parado
+  const bodyStyle = useAnimatedStyle(() => ({
+    transform: [{ scale: grow.get() * (1 + 0.08 * puff.get()) }],
+  }));
 
-  const finLStyle = useAnimatedStyle(() => {
-    const deg = -10 + finL.get() * 24 + puff.get() * 14;
-    const px = (CX - g.finX) * f - width / 2;
-    const py = g.finY * f - H / 2;
-    return {
-      transform: [
-        { translateX: px },
-        { translateY: py },
-        { rotate: `${deg}deg` },
-        { translateX: -px },
-        { translateY: -py },
-      ],
-    };
-  });
-  const finRStyle = useAnimatedStyle(() => {
-    const deg = -(-10 + finR.get() * 24 + puff.get() * 14);
-    const px = (CX + g.finX) * f - width / 2;
-    const py = g.finY * f - H / 2;
-    return {
-      transform: [
-        { translateX: px },
-        { translateY: py },
-        { rotate: `${deg}deg` },
-        { translateX: -px },
-        { translateY: -py },
-      ],
-    };
-  });
+  // nadadeiras giram em torno da raiz
+  const finPivot = (side: 1 | -1) => ({ x: (side * g.fin.x - VB.x) * f - width / 2, y: (g.fin.y - VB.y) * f - H / 2 });
+  const pr = finPivot(1);
+  const pl = finPivot(-1);
+  const finRStyle = useAnimatedStyle(() => ({
+    transform: [
+      { translateX: pr.x },
+      { translateY: pr.y },
+      { rotate: `${-6 + fin.get() * 12 - puff.get() * 10}deg` },
+      { translateX: -pr.x },
+      { translateY: -pr.y },
+    ],
+  }));
+  const finLStyle = useAnimatedStyle(() => ({
+    transform: [
+      { translateX: pl.x },
+      { translateY: pl.y },
+      { rotate: `${6 - fin.get() * 12 + puff.get() * 10}deg` },
+      { translateX: -pl.x },
+      { translateY: -pl.y },
+    ],
+  }));
 
-  const eyeStyle = useAnimatedStyle(() => {
-    const p = g.eyeY * f - H / 2;
-    return { transform: [{ translateY: p }, { scaleY: puff.get() > 0.5 ? 1 : blink.get() }, { translateY: -p }] };
-  });
+  const eyeY = (g.eye.y - VB.y) * f - H / 2;
+  const eyeStyle = useAnimatedStyle(() => ({
+    transform: [{ translateY: eyeY }, { scaleY: puff.get() > 0.5 ? 1 : blink.get() }, { translateY: -eyeY }],
+  }));
 
   const onIn = () => {
-    setPuffed(true);
     puff.set(withSpring(1, { damping: 7, stiffness: 180 }));
     if (Platform.OS !== 'web') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
   };
   const onOut = () => {
-    setPuffed(false);
     puff.set(withSpring(0, { damping: 10, stiffness: 120 }));
     if (Platform.OS !== 'web') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
   };
 
   const label = `Baiu, ${moodOf(score).label.toLowerCase()}. Fôlego ${score}.`;
+  // até 60 px o guia pede o Baiu sem espinhos, com o corpo ocupando a caixa
+  const tiny = width <= 60;
+  const layer = (children: ReactNode) => (
+    <Svg width={width} height={H} viewBox={tiny ? TINY_VIEWBOX : viewBox} style={StyleSheet.absoluteFill}>
+      {children}
+    </Svg>
+  );
 
   const fish = (
-    <Animated.View style={[styles.abs, { width, height: H }, bodyStyle]}>
-      <Animated.View style={[styles.abs, finLStyle]}>
-        <BaiuFin mood={mood} width={width} side={-1} pal={pal} />
+    <>
+      {tiny
+        ? null
+        : layer(
+            <>
+              <Path d={g.off} stroke={spineOff} strokeWidth={5.5} strokeLinecap="round" fill="none" />
+              <Path d={g.on} stroke={spineOn} strokeWidth={5.5} strokeLinecap="round" fill="none" />
+            </>,
+          )}
+      <Animated.View style={[StyleSheet.absoluteFill, bodyStyle]}>
+        <Animated.View style={[StyleSheet.absoluteFill, finRStyle]}>
+          {layer(
+            <Path
+              d={FIN_PATH}
+              transform={`translate(${g.fin.x} ${g.fin.y}) rotate(${g.fin.rotate}) scale(${g.fin.scale})`}
+              fill={color.puffer}
+            />,
+          )}
+        </Animated.View>
+        <Animated.View style={[StyleSheet.absoluteFill, finLStyle]}>
+          {layer(
+            <Path
+              d={FIN_PATH}
+              transform={`translate(${-g.fin.x} ${g.fin.y}) scale(-1 1) rotate(${g.fin.rotate}) scale(${g.fin.scale})`}
+              fill={color.puffer}
+            />,
+          )}
+        </Animated.View>
+        {layer(
+          <>
+            <Defs>
+              <ClipPath id={clip}>
+                <Path d={g.body} />
+              </ClipPath>
+            </Defs>
+            <Path d={g.body} fill={color.puffer} />
+            <Path d={g.belly} fill={color.surface} clipPath={`url(#${clip})`} />
+            {g.sad ? (
+              <Path d={g.fold} fill="none" stroke={color.spineOff} strokeWidth={3} strokeLinecap="round" />
+            ) : null}
+            {g.puff ? (
+              <G>
+                <Ellipse cx={0} cy={g.mouthY} rx={4.6} ry={5.2} fill={color.ink} />
+                <Path d={g.cheek} fill="none" stroke={color.pufferShade} strokeWidth={3.4} strokeLinecap="round" />
+              </G>
+            ) : (
+              <Path d={g.mouth} fill="none" stroke={color.ink} strokeWidth={4} strokeLinecap="round" />
+            )}
+            {showScore ? (
+              <SvgText
+                x={0}
+                y={g.numberY}
+                textAnchor="middle"
+                fontFamily={font.displayBold}
+                fontSize={g.numberSize}
+                fill={color.ink}>
+                {String(Math.round(score))}
+              </SvgText>
+            ) : null}
+          </>,
+        )}
+        <Animated.View style={[StyleSheet.absoluteFill, eyeStyle]}>
+          {layer(
+            <>
+              {([1, -1] as const).map((side) => (
+                <G
+                  key={side}
+                  transform={`translate(${side * g.eye.x} ${g.eye.y}) scale(${g.eye.scale})`}>
+                  <Circle r={10} fill={color.ink} />
+                  <Circle cx={3.2} cy={-3.6} r={2.8} fill={color.surface} />
+                  {g.sad ? (
+                    <Path
+                      d={side === 1 ? 'M-9 -20 L9 -15' : 'M-9 -15 L9 -20'}
+                      stroke={color.ink}
+                      strokeWidth={4}
+                      strokeLinecap="round"
+                    />
+                  ) : null}
+                </G>
+              ))}
+            </>,
+          )}
+        </Animated.View>
       </Animated.View>
-      <Animated.View style={[styles.abs, finRStyle]}>
-        <BaiuFin mood={mood} width={width} side={1} pal={pal} />
-      </Animated.View>
-      <View style={styles.abs}>
-        <BaiuBody mood={mood} width={width} pal={pal} id={id} puffed={puffed} />
-      </View>
-      <Animated.View style={[styles.abs, eyeStyle]}>
-        <BaiuEyes mood={mood} width={width} puffed={puffed} />
-      </Animated.View>
-    </Animated.View>
+    </>
   );
 
   return (
@@ -181,22 +248,14 @@ export function Baiu({ score, width = 180, still, mood: forced, interactive = fa
           accessibilityRole="button"
           accessibilityLabel={label}
           accessibilityHint="Segure para o Baiu estufar"
-          style={[styles.abs, { width, height: H }]}>
+          style={StyleSheet.absoluteFill}>
           {fish}
         </Pressable>
       ) : (
-        <View
-          accessible
-          accessibilityRole="image"
-          accessibilityLabel={label}
-          style={[styles.abs, { width, height: H }]}>
+        <View accessible accessibilityRole="image" accessibilityLabel={label} style={StyleSheet.absoluteFill}>
           {fish}
         </View>
       )}
     </Animated.View>
   );
 }
-
-const styles = StyleSheet.create({
-  abs: { position: 'absolute', left: 0, top: 0 },
-});

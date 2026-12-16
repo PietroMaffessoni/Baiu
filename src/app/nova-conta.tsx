@@ -103,7 +103,7 @@ export default function NovaConta() {
       <View style={styles.header}>
         {step !== 'pronto' ? (
           <Pressable onPress={back} hitSlop={10} style={styles.headerBtn} accessibilityRole="button">
-            <T variant="body" tone="lantern">
+            <T variant="body" tone="action">
               {step === 'banco' ? 'Cancelar' : 'Voltar'}
             </T>
           </Pressable>
@@ -129,9 +129,9 @@ export default function NovaConta() {
                   onPress={() => router.replace('/conectar')}
                   accessibilityRole="button"
                   accessibilityLabel="Conectar pelo Open Finance"
-                  style={({ pressed }) => [styles.connect, pressed && { backgroundColor: color.plateHi }]}>
+                  style={({ pressed }) => [styles.connect, pressed && { backgroundColor: color.surfaceHi }]}>
                   <View style={styles.connectGlyph}>
-                    <Icon name="link" size={18} tint={color.night} weight="semibold" />
+                    <Icon name="link" size={18} tint={color.onAction} weight="semibold" />
                   </View>
                   <View style={{ flex: 1 }}>
                     <T variant="bodyStrong">Conectar pelo Open Finance</T>
@@ -157,8 +157,8 @@ export default function NovaConta() {
                   onChangeText={setQuery}
                   placeholder="Buscar instituição"
                   placeholderTextColor={color.ink3}
-                  selectionColor={color.lantern}
-                  keyboardAppearance="dark"
+                  selectionColor={color.action}
+                  keyboardAppearance="light"
                   autoCorrect={false}
                   style={styles.searchInput}
                   accessibilityLabel="Buscar instituição"
@@ -227,7 +227,7 @@ export default function NovaConta() {
                   accessibilityRole="radio"
                   accessibilityState={{ checked: kind === k.kind }}>
                   <View style={styles.kindGlyph}>
-                    <Icon name={k.icon} size={19} tint={color.lantern} />
+                    <Icon name={k.icon} size={19} tint={color.action} />
                   </View>
                   <View style={{ flex: 1 }}>
                     <T variant="bodyStrong">{KIND_LABEL[k.kind]}</T>
@@ -274,8 +274,8 @@ export default function NovaConta() {
                 onChangeText={setNick}
                 placeholder="Apelido, se quiser. Ex.: Reserva da viagem"
                 placeholderTextColor={color.ink3}
-                selectionColor={color.lantern}
-                keyboardAppearance="dark"
+                selectionColor={color.action}
+                keyboardAppearance="light"
                 maxLength={32}
                 style={styles.nick}
                 accessibilityLabel="Apelido da conta, opcional"
@@ -296,7 +296,7 @@ export default function NovaConta() {
                         accessibilityRole="radio"
                         accessibilityState={{ checked: due === d }}
                         style={[styles.chip, due === d && styles.chipOn]}>
-                        <T variant="calloutStrong" tabular style={{ color: due === d ? color.night : color.paper }}>
+                        <T variant="calloutStrong" tabular style={{ color: due === d ? color.onAction : color.ink }}>
                           {d}
                         </T>
                       </Pressable>
@@ -342,7 +342,7 @@ export default function NovaConta() {
                   Fôlego {result.before}
                 </T>
                 <Icon name="chevron" size={12} tint={color.ink3} weight="semibold" />
-                <T variant="calloutStrong" tone={result.after > result.before ? 'lantern' : 'paper'} tabular>
+                <T variant="calloutStrong" tone={result.after > result.before ? 'action' : 'ink'} tabular>
                   {result.after}
                 </T>
               </View>
@@ -409,7 +409,7 @@ function Keypad({
             else if (k === '00') onDouble();
             else onDigit(Number(k));
           }}
-          style={({ pressed }) => [styles.key, pressed && { backgroundColor: color.plate }]}
+          style={({ pressed }) => [styles.key, pressed && { backgroundColor: color.surface }]}
           accessibilityRole="button"
           accessibilityLabel={k === 'back' ? 'Apagar' : k}>
           {k === 'back' ? (
@@ -434,9 +434,9 @@ const styles = StyleSheet.create({
     padding: 14,
     borderRadius: radius.plate,
     borderCurve: 'continuous',
-    backgroundColor: color.plate,
+    backgroundColor: color.surface,
     borderWidth: 1,
-    borderColor: 'rgba(255, 182, 72, 0.45)',
+    borderColor: color.lineStrong,
   },
   connectGlyph: {
     width: 34,
@@ -444,9 +444,9 @@ const styles = StyleSheet.create({
     borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: color.lantern,
+    backgroundColor: color.action,
   },
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -457,9 +457,9 @@ const styles = StyleSheet.create({
   },
   headerBtn: { minWidth: 72, minHeight: 44, justifyContent: 'center', paddingHorizontal: 4 },
   dots: { flexDirection: 'row', gap: 6 },
-  dot: { width: 18, height: 4, borderRadius: 2, backgroundColor: color.plateHi },
-  dotOn: { backgroundColor: 'rgba(255, 182, 72, 0.45)' },
-  dotNow: { backgroundColor: color.lantern, width: 28 },
+  dot: { width: 18, height: 4, borderRadius: 2, backgroundColor: color.line },
+  dotOn: { backgroundColor: 'rgba(15, 50, 56, 0.35)' },
+  dotNow: { backgroundColor: color.action, width: 28 },
   pad: { paddingHorizontal: gutter },
   search: {
     flexDirection: 'row',
@@ -470,11 +470,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     minHeight: 48,
     borderRadius: radius.pill,
-    backgroundColor: color.plate,
-    borderWidth: StyleSheet.hairlineWidth,
+    backgroundColor: color.surface,
+    borderWidth: 1,
     borderColor: color.line,
   },
-  searchInput: { flex: 1, color: color.paper, fontSize: 16, paddingVertical: 10 },
+  searchInput: { flex: 1, color: color.ink, fontFamily: font.text, fontSize: 16, paddingVertical: 10 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 62, paddingVertical: 10 },
   rowPressed: { opacity: 0.6 },
   soon: { flexDirection: 'row', gap: 8, marginTop: 16, alignItems: 'flex-start' },
@@ -485,20 +485,21 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: color.lanternWash,
+    backgroundColor: color.actionWash,
   },
   amount: { flexDirection: 'row', alignItems: 'baseline', marginTop: 22 },
-  amountSmall: { fontFamily: font.bold, fontSize: 22, marginRight: 4 },
-  amountInt: { fontFamily: font.black, fontSize: 52, lineHeight: 64, color: color.paper, letterSpacing: -1 },
+  amountSmall: { fontFamily: font.display, fontSize: 22, marginRight: 4 },
+  amountInt: { fontFamily: font.displayBold, fontSize: 52, lineHeight: 64, color: color.ink, letterSpacing: -1 },
   nick: {
     marginTop: 16,
     minHeight: 48,
     paddingHorizontal: 14,
     borderRadius: 14,
-    backgroundColor: color.plate,
-    borderWidth: StyleSheet.hairlineWidth,
+    backgroundColor: color.surface,
+    borderWidth: 1,
     borderColor: color.line,
-    color: color.paper,
+    color: color.ink,
+    fontFamily: font.text,
     fontSize: 16,
   },
   chips: { flexDirection: 'row', gap: 8 },
@@ -508,13 +509,13 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
     borderColor: color.lineStrong,
   },
-  chipOn: { backgroundColor: color.lantern, borderColor: color.lantern },
+  chipOn: { backgroundColor: color.action, borderColor: color.action },
   keypad: { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: gutter - 6, marginTop: 16 },
   key: { width: '33.333%', height: 58, alignItems: 'center', justifyContent: 'center', borderRadius: 16 },
-  keyText: { fontFamily: font.bold, fontSize: 26, color: color.paper },
+  keyText: { fontFamily: font.display, fontSize: 26, color: color.ink },
   done: { flex: 1 },
   delta: {
     flexDirection: 'row',
@@ -524,7 +525,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     minHeight: 36,
     borderRadius: radius.pill,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
     borderColor: color.lineStrong,
   },
 });

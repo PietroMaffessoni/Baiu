@@ -236,7 +236,7 @@ export default function Conectar() {
               </T>
             ) : null}
             {error ? (
-              <T variant="callout" tone="vermilion">
+              <T variant="callout" tone="alert">
                 {error}
               </T>
             ) : null}
@@ -300,7 +300,7 @@ export default function Conectar() {
                   <T
                     key={part.text}
                     variant="callout"
-                    tone="lantern"
+                    tone="action"
                     accessibilityRole="link"
                     onPress={() => Linking.openURL(CELCOIN_LINKS[part.link!])}
                     style={styles.link}>
@@ -343,13 +343,13 @@ export default function Conectar() {
             />
             {error ? (
               <>
-                <T variant="callout" tone="vermilion">
+                <T variant="callout" tone="alert">
                   {error}
                 </T>
                 <Button label="Tentar de novo" kind="secondary" onPress={loadBanks} />
               </>
             ) : null}
-            {!banks && !error ? <ActivityIndicator color={color.lantern} /> : null}
+            {!banks && !error ? <ActivityIndicator color={color.action} /> : null}
             {banks && shown.length === 0 ? (
               <T variant="callout" tone="ink2">
                 Nenhum banco com esse nome no Open Finance.
@@ -370,12 +370,12 @@ export default function Conectar() {
                     accessibilityRole="button"
                     accessibilityLabel={b.name}
                     accessibilityState={{ disabled: down }}
-                    style={({ pressed }) => [styles.row, pressed && { backgroundColor: color.plateHi }, down && { opacity: 0.45 }]}>
+                    style={({ pressed }) => [styles.row, pressed && { backgroundColor: color.surfaceHi }, down && { opacity: 0.45 }]}>
                     <BankMark bankId={bankIdFor(b.name)} size={34} />
                     <View style={{ flex: 1 }}>
                       <T variant="body">{b.name}</T>
                       {b.status !== 'OPERATIONAL' ? (
-                        <T variant="caption" tone={down ? 'vermilion' : 'lantern'}>
+                        <T variant="caption" tone={down ? 'alert' : 'action'}>
                           {down ? 'Fora do ar agora' : 'Instabilidade'}
                         </T>
                       ) : null}
@@ -433,14 +433,14 @@ export default function Conectar() {
             <View style={{ gap: 4 }}>
               <T variant="title3">Prazo do compartilhamento</T>
               <View style={styles.term}>
-                <Icon name="check" size={16} tint={color.lantern} />
+                <Icon name="check" size={16} tint={color.action} />
                 <T variant="callout">{TERM}</T>
               </View>
             </View>
 
             <Plate style={styles.plate}>
               <View style={styles.term}>
-                <Icon name="lock" size={16} tint={color.lantern} />
+                <Icon name="lock" size={16} tint={color.action} />
                 <T variant="calloutStrong" style={{ flex: 1 }}>
                   {REDIRECT_NOTICE}
                 </T>
@@ -465,7 +465,7 @@ export default function Conectar() {
             </T>
 
             {error ? (
-              <T variant="callout" tone="vermilion">
+              <T variant="callout" tone="alert">
                 {error}
               </T>
             ) : null}
@@ -483,12 +483,12 @@ export default function Conectar() {
               {`Confirme o compartilhamento em ${consent.name} e volte para o Baiu. A gente confere sozinho quando você voltar.`}
             </T>
             {pending ? (
-              <T variant="callout" tone="lantern" align="center">
+              <T variant="callout" tone="action" align="center">
                 Ainda não recebemos a autorização do banco. Termine lá e volte aqui.
               </T>
             ) : null}
             {error ? (
-              <T variant="callout" tone="vermilion" align="center">
+              <T variant="callout" tone="alert" align="center">
                 {error}
               </T>
             ) : null}
@@ -511,7 +511,7 @@ export default function Conectar() {
             <T variant="callout" tone="ink2" align="center">
               Na primeira vez pode levar até um minuto: o Baiu traz o histórico e separa tudo por categoria.
             </T>
-            <ActivityIndicator color={color.lantern} />
+            <ActivityIndicator color={color.action} />
           </View>
         ) : null}
 
@@ -590,7 +590,7 @@ function Point({ icon, title, text }: { icon: IconName; title: string; text: str
   return (
     <View style={styles.point}>
       <View style={styles.glyph}>
-        <Icon name={icon} size={18} tint={color.lantern} />
+        <Icon name={icon} size={18} tint={color.action} />
       </View>
       <View style={{ flex: 1 }}>
         <T variant="calloutStrong">{title}</T>
@@ -627,7 +627,7 @@ function More({ title, text, list }: { title: string; text?: string; list?: stri
         <T variant="calloutStrong" style={{ flex: 1 }}>
           {title}
         </T>
-        <T variant="caption" tone="lantern">
+        <T variant="caption" tone="action">
           {open ? 'Esconder' : 'Ver detalhes'}
         </T>
       </Pressable>
@@ -661,7 +661,7 @@ function Line({ label, value }: { label: string; value: number }) {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   center: { alignItems: 'center', gap: 14, paddingTop: 12 },
   plate: { padding: 14, gap: 12 },
   point: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
@@ -671,10 +671,10 @@ const styles = StyleSheet.create({
     borderRadius: 17,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: color.lanternWash,
+    backgroundColor: color.actionWash,
   },
   bullet: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
-  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: color.lantern, marginTop: 7 },
+  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: color.action, marginTop: 7 },
   line: { flexDirection: 'row', justifyContent: 'space-between' },
   legal: { lineHeight: 22 },
   link: { textDecorationLine: 'underline' },

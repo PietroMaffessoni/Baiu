@@ -182,11 +182,11 @@ export default function Cadastro() {
         <Check checked={terms} onChange={setTerms} error={submitted} label="Li e aceito os Termos de uso e a Política de privacidade">
           <T variant="callout">
             Li e aceito os{' '}
-            <T variant="calloutStrong" tone="lantern" onPress={() => router.push('/termos')} accessibilityRole="link">
+            <T variant="calloutStrong" tone="action" onPress={() => router.push('/termos')} accessibilityRole="link">
               Termos de uso
             </T>{' '}
             e a{' '}
-            <T variant="calloutStrong" tone="lantern" onPress={() => router.push('/privacidade')} accessibilityRole="link">
+            <T variant="calloutStrong" tone="action" onPress={() => router.push('/privacidade')} accessibilityRole="link">
               Política de privacidade
             </T>
             .
@@ -212,7 +212,7 @@ export default function Cadastro() {
         hitSlop={8}>
         <T variant="callout" tone="ink2">
           Já tem conta?{' '}
-          <T variant="calloutStrong" tone="lantern">
+          <T variant="calloutStrong" tone="action">
             Entrar
           </T>
         </T>
@@ -224,11 +224,11 @@ export default function Cadastro() {
 function Suggestion({ value, onUse, onKeep }: { value: string; onUse: () => void; onKeep?: () => void }) {
   return (
     <View style={{ flex: 1, gap: 6 }} accessibilityLiveRegion="polite">
-      <T variant="caption" tone="lantern">
-        Você quis dizer <T variant="captionStrong" tone="lantern">{value}</T>?
+      <T variant="caption" tone="action">
+        Você quis dizer <T variant="captionStrong" tone="action">{value}</T>?
       </T>
       <View style={{ flexDirection: 'row', gap: 18 }}>
-        <T variant="captionStrong" tone="lantern" onPress={onUse} accessibilityRole="button">
+        <T variant="captionStrong" tone="action" onPress={onUse} accessibilityRole="button">
           Usar este
         </T>
         {onKeep ? (

@@ -32,9 +32,9 @@ export default function Contas() {
   const [focus, setFocus] = useState<string | null>(null);
 
   const parts = [
-    { key: 'corrente', label: 'Disponível', value: s.corrente, tint: color.paper },
-    { key: 'reserva', label: 'Reserva', value: s.reserva, tint: color.lanternCore },
-    { key: 'investido', label: 'Investido', value: s.investido, tint: color.lantern },
+    { key: 'corrente', label: 'Disponível', value: s.corrente, tint: color.ink },
+    { key: 'reserva', label: 'Reserva', value: s.reserva, tint: color.ink2 },
+    { key: 'investido', label: 'Investido', value: s.investido, tint: color.lineStrong },
   ];
   const whole = Math.max(
     1,
@@ -49,7 +49,7 @@ export default function Contas() {
         <IconButton
           icon="plus"
           label="Adicionar conta"
-          tint={color.lantern}
+          tint={color.action}
           onPress={() => router.push('/nova-conta')}
         />
       }>
@@ -218,10 +218,10 @@ function AccountRow({
             style={styles.open}
             accessibilityRole="button"
             onPress={() => router.push({ pathname: '/conta/[id]', params: { id: account.id } })}>
-            <T variant="calloutStrong" tone="lantern">
+            <T variant="calloutStrong" tone="action">
               Abrir conta
             </T>
-            <Icon name="chevron" size={13} tint={color.lantern} weight="semibold" />
+            <Icon name="chevron" size={13} tint={color.action} weight="semibold" />
           </Pressable>
         </Animated.View>
       )}
@@ -242,7 +242,7 @@ const styles = StyleSheet.create({
     gap: 8,
     marginTop: 14,
     paddingTop: 12,
-    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopWidth: 1,
     borderTopColor: color.line,
   },
   group: { marginTop: 28, paddingHorizontal: gutter },

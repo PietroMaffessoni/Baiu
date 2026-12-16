@@ -97,18 +97,18 @@ const styles = StyleSheet.create({
   rail: {
     height: 8,
     borderRadius: 4,
-    backgroundColor: color.plateHi,
+    backgroundColor: color.line,
     marginHorizontal: THUMB / 2,
     overflow: 'hidden',
   },
-  fill: { height: 8, backgroundColor: color.lantern },
+  fill: { height: 8, backgroundColor: color.action },
   thumb: {
     position: 'absolute',
     width: THUMB,
     height: THUMB,
     borderRadius: THUMB / 2,
-    backgroundColor: color.lanternCore,
+    backgroundColor: color.surface,
     borderWidth: 3,
-    borderColor: color.lantern,
+    borderColor: color.action,
   },
 });

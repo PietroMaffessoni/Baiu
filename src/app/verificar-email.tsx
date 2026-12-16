@@ -72,20 +72,20 @@ export default function VerificarEmail() {
           if (c.length === OTP_LENGTH && c !== tried.current) verify(c);
         }}
         placeholder={'0'.repeat(OTP_LENGTH)}
-        placeholderTextColor={color.plateHi}
+        placeholderTextColor={color.surfaceHi}
         keyboardType="number-pad"
         textContentType="oneTimeCode"
         autoComplete="one-time-code"
         maxLength={OTP_LENGTH}
         autoFocus
-        selectionColor={color.lantern}
-        keyboardAppearance="dark"
-        style={[styles.code, error && { borderColor: color.vermilion }]}
+        selectionColor={color.action}
+        keyboardAppearance="light"
+        style={[styles.code, error && { borderColor: color.alert }]}
         accessibilityLabel="Código de confirmação"
       />
 
       <FormError message={error} />
-      {notice ? <FormNote tone="jade">{notice}</FormNote> : null}
+      {notice ? <FormNote tone="positive">{notice}</FormNote> : null}
 
       <Button label="Confirmar" onPress={() => verify()} loading={loading} disabled={code.length !== OTP_LENGTH} />
 
@@ -104,14 +104,14 @@ export default function VerificarEmail() {
         </T>
         <T variant="caption" tone="ink3">
           Se este e-mail já tiver conta no Baiu, nenhum código é enviado.{' '}
-          <T variant="captionStrong" tone="lantern" onPress={() => router.replace('/entrar')} accessibilityRole="link">
+          <T variant="captionStrong" tone="action" onPress={() => router.replace('/entrar')} accessibilityRole="link">
             Entre com sua senha
           </T>
           .
         </T>
         <T variant="caption" tone="ink3">
           Digitou o e-mail errado?{' '}
-          <T variant="captionStrong" tone="lantern" onPress={() => router.back()} accessibilityRole="link">
+          <T variant="captionStrong" tone="action" onPress={() => router.back()} accessibilityRole="link">
             Corrigir
           </T>
           .
@@ -125,11 +125,11 @@ const styles = StyleSheet.create({
   code: {
     minHeight: 64,
     borderRadius: 16,
-    backgroundColor: color.plate,
+    backgroundColor: color.surface,
     borderWidth: 1,
     borderColor: color.lineStrong,
-    color: color.paper,
-    fontFamily: font.bold,
+    color: color.ink,
+    fontFamily: font.display,
     fontSize: 30,
     letterSpacing: 12,
     textAlign: 'center',

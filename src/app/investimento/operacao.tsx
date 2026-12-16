@@ -108,7 +108,7 @@ export default function OperacaoInvestimento() {
       )}
       {error ? (
         <View style={styles.pad}>
-          <T variant="callout" tone="vermilion" style={{ marginTop: 12 }}>
+          <T variant="callout" tone="alert" style={{ marginTop: 12 }}>
             {error}
           </T>
         </View>
@@ -130,7 +130,7 @@ export default function OperacaoInvestimento() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   pad: { paddingHorizontal: gutter },
   padLeft: { paddingLeft: gutter },
 });

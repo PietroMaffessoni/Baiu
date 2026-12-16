@@ -49,7 +49,7 @@ export function TxRow({ tx, accounts, perspective, showAccount = true, onPress }
   const body = (
     <View style={styles.row}>
       <View style={[styles.glyph, income && styles.glyphIn]}>
-        <Icon name={cat.icon} size={17} tint={income ? color.jade : color.ink2} />
+        <Icon name={cat.icon} size={17} tint={income ? color.positive : color.ink2} />
       </View>
       <View style={styles.text}>
         <T variant="calloutStrong" numberOfLines={1}>
@@ -80,17 +80,15 @@ export function TxRow({ tx, accounts, perspective, showAccount = true, onPress }
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 11, minHeight: 60 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, minHeight: 60 },
   glyph: {
     width: 38,
     height: 38,
     borderRadius: 19,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: color.plate,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: color.line,
+    backgroundColor: color.surfaceHi,
   },
-  glyphIn: { backgroundColor: 'rgba(94, 214, 167, 0.1)', borderColor: 'rgba(94, 214, 167, 0.28)' },
+  glyphIn: { backgroundColor: 'rgba(31, 107, 82, 0.12)' },
   text: { flex: 1, gap: 1 },
 });

@@ -25,7 +25,7 @@ import { useAlerts, useAssistant, type AiMode } from '@/lib/assistant/use-assist
 import { newId } from '@/lib/ledger';
 import { useFolego, useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter, radius } from '@/theme/tokens';
+import { color, font, gutter, radius } from '@/theme/tokens';
 
 /**
  * Conversa com o Baiu. Com a IA desligada no app (AI_ENABLED), só respostas
@@ -175,7 +175,7 @@ export default function BaiuChat() {
               disabled={ai.busy}
               accessibilityRole="button"
               accessibilityLabel={s}
-              style={({ pressed }) => [styles.suggestion, pressed && { backgroundColor: color.plateHi }]}>
+              style={({ pressed }) => [styles.suggestion, pressed && { backgroundColor: color.surfaceHi }]}>
               <T variant="callout">{s}</T>
             </Pressable>
           ))}
@@ -186,7 +186,7 @@ export default function BaiuChat() {
             onChangeText={setText}
             placeholder="Pergunte ao Baiu"
             placeholderTextColor={color.ink3}
-            selectionColor={color.lantern}
+            selectionColor={color.action}
             style={styles.input}
             multiline
             // na web o campo começaria com duas linhas
@@ -204,7 +204,7 @@ export default function BaiuChat() {
             accessibilityLabel="Enviar"
             accessibilityState={{ disabled: !canSend }}
             style={({ pressed }) => [styles.send, !canSend && { opacity: 0.4 }, pressed && { opacity: 0.8 }]}>
-            <Icon name="up" size={20} tint={color.night} weight="semibold" />
+            <Icon name="up" size={20} tint={color.onAction} weight="semibold" />
           </Pressable>
         </View>
         <T variant="micro" tone="ink3" align="center" style={{ marginTop: 6 }}>
@@ -244,7 +244,7 @@ function ModeNote({ mode, declined, onEnable }: { mode: AiMode; declined: boolea
             accessibilityRole="button"
             accessibilityLabel="Conhecer a conversa com IA"
             hitSlop={8}>
-            <T variant="captionStrong" tone="lantern">
+            <T variant="captionStrong" tone="action">
               Conhecer a conversa com IA
             </T>
           </Pressable>
@@ -296,20 +296,20 @@ function ConsentCard({
         accessibilityState={{ expanded: open }}
         hitSlop={8}
         style={styles.disclosure}>
-        <T variant="calloutStrong" tone="lantern">
+        <T variant="calloutStrong" tone="action">
           {open ? 'Esconder o resumo' : 'Ver o resumo que seria enviado agora'}
         </T>
         <Icon
           name="chevron"
           size={12}
-          tint={color.lantern}
+          tint={color.action}
           weight="semibold"
           style={{ transform: [{ rotate: open ? '-90deg' : '90deg' }] }}
         />
       </Pressable>
       {open ? <ContextPreview sections={preview} hide={state.settings.hideValues} /> : null}
       {error ? (
-        <T variant="caption" tone="vermilion">
+        <T variant="caption" tone="alert">
           {error}
         </T>
       ) : null}
@@ -325,14 +325,14 @@ function ConsentCard({
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
+  screen: { flex: 1, backgroundColor: color.bg },
   header: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: gutter - 4,
     paddingBottom: 8,
-    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomWidth: 1,
     borderBottomColor: color.line,
   },
   headerTitle: { alignItems: 'center', flex: 1 },
@@ -343,7 +343,7 @@ const styles = StyleSheet.create({
     gap: 10,
     padding: 12,
     borderRadius: radius.plate,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
     borderColor: color.line,
   },
   consent: {
@@ -351,17 +351,17 @@ const styles = StyleSheet.create({
     padding: 16,
     borderRadius: radius.plate,
     borderCurve: 'continuous',
-    backgroundColor: color.plate,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(255, 182, 72, 0.35)',
+    backgroundColor: color.surface,
+    borderWidth: 1,
+    borderColor: color.line,
   },
   point: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
-  pointDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: color.lantern, marginTop: 7 },
+  pointDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: color.action, marginTop: 7 },
   disclosure: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 32 },
   composer: {
-    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopWidth: 1,
     borderTopColor: color.line,
-    backgroundColor: color.night,
+    backgroundColor: color.bg,
     paddingTop: 8,
   },
   suggestions: { gap: 8, paddingHorizontal: gutter, paddingBottom: 8 },
@@ -370,7 +370,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     justifyContent: 'center',
     borderRadius: radius.pill,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
     borderColor: color.lineStrong,
   },
   inputRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 8, paddingHorizontal: gutter },
@@ -382,17 +382,18 @@ const styles = StyleSheet.create({
     paddingTop: 11,
     paddingBottom: 11,
     borderRadius: 22,
-    backgroundColor: color.plate,
-    borderWidth: StyleSheet.hairlineWidth,
+    backgroundColor: color.surface,
+    borderWidth: 1,
     borderColor: color.line,
-    color: color.paper,
+    color: color.ink,
+    fontFamily: font.text,
     fontSize: 16,
   },
   send: {
     width: 44,
     height: 44,
     borderRadius: 22,
-    backgroundColor: color.lantern,
+    backgroundColor: color.action,
     alignItems: 'center',
     justifyContent: 'center',
   },

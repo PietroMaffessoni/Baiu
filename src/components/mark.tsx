@@ -17,10 +17,10 @@ export function Mark({ state, size = 22, fill }: { state: MarkState; size?: numb
       <Svg width={size} height={size}>
         {state === 'cheia' && (
           <>
-            <Circle cx={c} cy={c} r={r} fill={color.lantern} />
+            <Circle cx={c} cy={c} r={r} fill={color.action} />
             <Path
               d={`M ${c - r * 0.42} ${c + 0.2} L ${c - r * 0.08} ${c + r * 0.34} L ${c + r * 0.46} ${c - r * 0.32}`}
-              stroke={color.night}
+              stroke={color.onAction}
               strokeWidth={2}
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -30,20 +30,20 @@ export function Mark({ state, size = 22, fill }: { state: MarkState; size?: numb
         )}
         {state === 'parcial' && (
           <>
-            <Circle cx={c} cy={c} r={r} stroke={color.lantern} strokeWidth={1.5} fill="none" />
-            <Path d={arcPath(c, r - 3.2, fill ?? 0.5)} fill={color.lantern} />
+            <Circle cx={c} cy={c} r={r} stroke={color.action} strokeWidth={1.5} fill="none" />
+            <Path d={arcPath(c, r - 3.2, fill ?? 0.5)} fill={color.action} />
           </>
         )}
         {state === 'vazia' && <Circle cx={c} cy={c} r={r} stroke={color.lineStrong} strokeWidth={1.5} fill="none" />}
         {state === 'riscada' && (
           <>
-            <Circle cx={c} cy={c} r={r} stroke={color.vermilion} strokeWidth={1.5} fill="none" />
+            <Circle cx={c} cy={c} r={r} stroke={color.alert} strokeWidth={1.5} fill="none" />
             <Line
               x1={c - r * 0.55}
               y1={c + r * 0.55}
               x2={c + r * 0.55}
               y2={c - r * 0.55}
-              stroke={color.vermilion}
+              stroke={color.alert}
               strokeWidth={2}
               strokeLinecap="round"
             />

@@ -1,5 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
+import { StatusBar } from 'expo-status-bar';
 import { Platform, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,7 +11,7 @@ import { T } from '@/theme/text';
 import { color, gutter } from '@/theme/tokens';
 import { Baiu, baiuHeight } from './baiu/baiu';
 import { Button, IconButton } from './button';
-import { Mark } from './mark';
+import { Icon } from './icon';
 import { Wordmark } from './wordmark';
 
 /** Fôlegos por onde o Baiu passa enquanto a pessoa decide. */
@@ -78,31 +79,29 @@ export function Welcome({
 
   // em telas baixas o Baiu encolhe para os três botões caberem
   const avail = height - insets.top - insets.bottom;
-  const fishW = Math.min(270, Math.round(width * 0.66), Math.round(avail * 0.3));
-  const fishTop = insets.top + 6;
+  const fishW = Math.min(280, Math.round(width * 0.7), Math.round(avail * 0.32));
   const fishH = baiuHeight(fishW);
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ flexGrow: 1 }} bounces={false}>
-      <View style={{ height: fishTop + fishH * 0.96, paddingTop: fishTop, alignItems: 'center' }}>
-        <Baiu score={score} width={fishW} />
+      <StatusBar style="light" />
+      <View style={[styles.top, { paddingTop: insets.top + 12 }]}>
+        <Animated.View entering={FadeIn.duration(500)}>
+          <Wordmark width={82} tint={color.onDeep} />
+        </Animated.View>
+        {onClose ? <IconButton icon="close" label="Fechar" onPress={onClose} tint={color.onDeep} /> : null}
       </View>
-      {onClose ? (
-        <View style={[styles.close, { top: insets.top + 8 }]}>
-          <IconButton icon="close" label="Fechar" onPress={onClose} />
-        </View>
-      ) : null}
+      <View style={{ height: fishH + 8, marginTop: 8, alignItems: 'center' }}>
+        <Baiu score={score} width={fishW} onDeep />
+      </View>
 
       <View style={[styles.body, { paddingBottom: insets.bottom + 18 }]}>
-        <Animated.View entering={FadeIn.duration(500)}>
-          <Wordmark width={104} />
-        </Animated.View>
         <Animated.View entering={FadeInDown.delay(120).duration(500)}>
-          <T variant="hero" style={{ marginTop: 18 }}>
+          <T variant="hero" tone="onDeep">
             Cuide do seu dinheiro.{'\n'}O Baiu enche junto.
           </T>
           {avail >= 680 ? (
-            <T variant="body" tone="ink2" style={{ marginTop: 12, maxWidth: 360 }}>
+            <T variant="body" tone="onDeep2" style={{ marginTop: 12, maxWidth: 360 }}>
               Reúna suas contas, converse com o Baiu sobre seu dinheiro e veja ele ganhar fôlego a cada bom hábito.
             </T>
           ) : null}
@@ -115,34 +114,36 @@ export function Welcome({
               'Um selo para cada bom hábito',
             ].map((t) => (
               <View key={t} style={styles.point}>
-                <Mark state="cheia" size={20} />
-                <T variant="callout">{t}</T>
+                <Icon name="check" size={18} tint={color.puffer} weight="semibold" />
+                <T variant="callout" tone="onDeep">
+                  {t}
+                </T>
               </View>
             ))}
           </Animated.View>
         ) : null}
         <View style={{ flex: 1, minHeight: 20 }} />
         <Animated.View entering={FadeInDown.delay(260).duration(500)} style={{ gap: 8 }}>
-          <Button label="Começar" onPress={onStart} disabled={filling} />
+          <Button label="Começar" kind="accent" onPress={onStart} disabled={filling} />
           <Pressable
             onPress={onSignIn}
             disabled={filling}
             accessibilityRole="button"
             accessibilityLabel="Já tenho conta"
             style={styles.signIn}>
-            <T variant="callout" tone="ink2">
+            <T variant="callout" tone="onDeep2">
               Já tem uma conta?{' '}
-              <T variant="calloutStrong" tone="lantern">
+              <T variant="calloutStrong" tone="onDeep">
                 Entrar
               </T>
             </T>
           </Pressable>
           <Button
             label={filling ? 'Enchendo o Baiu…' : 'Explorar com dados de exemplo'}
-            kind="quiet"
+            kind="onDeep"
             onPress={explore}
           />
-          <T variant="caption" tone="ink3" align="center" style={{ marginTop: 4 }}>
+          <T variant="caption" tone="onDeep2" align="center" style={{ marginTop: 4 }}>
             Seus registros financeiros ficam só neste aparelho, protegidos por criptografia.
           </T>
         </Animated.View>
@@ -152,8 +153,14 @@ export function Welcome({
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: color.night },
-  close: { position: 'absolute', left: gutter },
+  screen: { flex: 1, backgroundColor: color.deep },
+  top: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: gutter,
+    minHeight: 44,
+  },
   body: { flex: 1, paddingHorizontal: gutter, paddingTop: 8 },
   points: { marginTop: 20, gap: 10 },
   point: { flexDirection: 'row', alignItems: 'center', gap: 12 },

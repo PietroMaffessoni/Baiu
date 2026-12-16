@@ -70,7 +70,7 @@ export function Keypad({
             else if (k === '00') onDouble();
             else onDigit(Number(k));
           }}
-          style={({ pressed }) => [styles.key, pressed && { backgroundColor: color.plate }]}
+          style={({ pressed }) => [styles.key, pressed && { backgroundColor: color.surface }]}
           accessibilityRole="button"
           accessibilityLabel={k === 'back' ? 'Apagar' : k}>
           {k === 'back' ? (
@@ -88,9 +88,9 @@ export function Keypad({
 
 const styles = StyleSheet.create({
   amount: { flexDirection: 'row', alignItems: 'baseline', marginTop: 22 },
-  amountSmall: { fontFamily: font.bold, marginRight: 4 },
-  amountInt: { fontFamily: font.black, color: color.paper, letterSpacing: -1, flexShrink: 1 },
+  amountSmall: { fontFamily: font.display, marginRight: 4 },
+  amountInt: { fontFamily: font.displayBold, color: color.ink, letterSpacing: -1, flexShrink: 1 },
   keypad: { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: gutter - 6, marginTop: 16 },
   key: { width: '33.333%', height: 58, alignItems: 'center', justifyContent: 'center', borderRadius: 16 },
-  keyText: { fontFamily: font.bold, fontSize: 26, color: color.paper },
+  keyText: { fontFamily: font.display, fontSize: 26, color: color.ink },
 });

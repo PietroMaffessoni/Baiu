@@ -126,6 +126,6 @@ function LockScreen({ onUnlock }: { onUnlock: () => void }) {
 
 const styles = StyleSheet.create({
   fill: { flex: 1 },
-  curtain: { backgroundColor: color.night, alignItems: 'center', justifyContent: 'center' },
-  lock: { backgroundColor: color.night, paddingHorizontal: gutter, justifyContent: 'space-between' },
+  curtain: { backgroundColor: color.bg, alignItems: 'center', justifyContent: 'center' },
+  lock: { backgroundColor: color.bg, paddingHorizontal: gutter, justifyContent: 'space-between' },
 });
