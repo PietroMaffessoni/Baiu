@@ -1,5 +1,6 @@
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
 
+import { INVEST_TAB_ENABLED } from '@/lib/features';
 import { color, font } from '@/theme/tokens';
 
 /** Barra de abas nativa: UITabBar no iPhone, barra de navegação Material no Android (com a pílula amarela do guia). */
@@ -34,7 +35,7 @@ export default function AppTabs() {
           md="receipt_long"
         />
       </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="investir">
+      <NativeTabs.Trigger name="investir" hidden={!INVEST_TAB_ENABLED}>
         <NativeTabs.Trigger.Label>Investir</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon sf="chart.line.uptrend.xyaxis" md="trending_up" />
       </NativeTabs.Trigger>

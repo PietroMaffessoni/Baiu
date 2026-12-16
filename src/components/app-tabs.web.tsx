@@ -2,6 +2,7 @@ import { TabList, TabSlot, Tabs, TabTrigger, type TabTriggerSlotProps } from 'ex
 import type { Ref } from 'react';
 import { Pressable, StyleSheet, View, type ViewInstance } from 'react-native';
 
+import { INVEST_TAB_ENABLED } from '@/lib/features';
 import { T } from '@/theme/text';
 import { color } from '@/theme/tokens';
 import { Icon, type IconName } from './icon';
@@ -21,9 +22,11 @@ export default function AppTabs() {
         <TabTrigger name="extrato" href="/extrato" asChild>
           <TabButton icon="calendar">Extrato</TabButton>
         </TabTrigger>
-        <TabTrigger name="investir" href="/investir" asChild>
-          <TabButton icon="growth">Investir</TabButton>
-        </TabTrigger>
+        {INVEST_TAB_ENABLED ? (
+          <TabTrigger name="investir" href="/investir" asChild>
+            <TabButton icon="growth">Investir</TabButton>
+          </TabTrigger>
+        ) : null}
       </TabList>
     </Tabs>
   );
