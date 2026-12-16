@@ -1,4 +1,5 @@
 import * as Notifications from 'expo-notifications';
+import { AndroidImportance, IosAuthorizationStatus } from 'expo-notifications';
 import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
@@ -35,17 +36,17 @@ export async function configureReminders() {
     await Notifications.setNotificationChannelAsync(CHANNEL, {
       name: 'Vencimentos',
       description: 'Avisos de contas a pagar',
-      importance: Notifications.AndroidImportance.HIGH,
+      importance: AndroidImportance.HIGH,
     });
     await Notifications.setNotificationChannelAsync(ALERTS_CHANNEL, {
       name: 'Avisos do Baiu',
       description: 'Quando um gasto foge do normal',
-      importance: Notifications.AndroidImportance.DEFAULT,
+      importance: AndroidImportance.DEFAULT,
     });
     await Notifications.setNotificationChannelAsync(TRIAL_CHANNEL, {
       name: 'Assinatura',
       description: 'Aviso antes da primeira cobrança',
-      importance: Notifications.AndroidImportance.DEFAULT,
+      importance: AndroidImportance.DEFAULT,
     });
   }
 }
@@ -54,7 +55,7 @@ export async function configureReminders() {
 export async function remindersAllowed(ask: boolean): Promise<boolean> {
   await configureReminders();
   const current = await Notifications.getPermissionsAsync();
-  if (current.granted || current.ios?.status === Notifications.IosAuthorizationStatus.PROVISIONAL) return true;
+  if (current.granted || current.ios?.status === IosAuthorizationStatus.PROVISIONAL) return true;
   if (!ask || !current.canAskAgain) return false;
   const res = await Notifications.requestPermissionsAsync({
     ios: { allowAlert: true, allowBadge: false, allowSound: true },
