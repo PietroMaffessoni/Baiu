@@ -38,3 +38,10 @@ export function pct(value: number, digits = 1) {
 }
 
 export const HIDDEN = `R$${NBSP}••••`;
+
+/** O número grande da Palco: reais e centavos em pedaços, para os centavos saírem menores. */
+export function bigMoneyText(value: number, hidden: boolean): { main: string; cents: string | null } {
+  if (hidden) return { main: HIDDEN, cents: null };
+  const p = brlParts(value);
+  return { main: `${p.negative ? MINUS : ''}R$${NBSP}${p.int}`, cents: `,${p.cents}` };
+}

@@ -1,7 +1,7 @@
 import { Text, View } from 'react-native';
 
 import { useStore } from '@/store/store';
-import { brl, HIDDEN } from '@/lib/money';
+import { bigMoneyText, brl, HIDDEN } from '@/lib/money';
 import { T, type Tone, type Variant } from '@/theme/text';
 import { color, font, themed } from '@/theme/tokens';
 
@@ -34,7 +34,10 @@ export function Money({ value, variant = 'body', tone = 'ink', sign = 'auto', co
   );
 }
 
-/** O número grande do guia: "R$ 4.420,70" numa linha, Red Hat Display 700. */
+/**
+ * O número grande: "R$ 16.563" em Red Hat Display 700, apertado, e ",35" menor na cor de apoio.
+ * `onDeep`: sobre o palco (branco, centavos em onDeep2).
+ */
 export function BigMoney({
   value,
   size = 44,
@@ -49,18 +52,25 @@ export function BigMoney({
 }) {
   const { state } = useStore();
   const hidden = state.settings.hideValues;
+  const { main, cents } = bigMoneyText(value, hidden);
   const style = [
     styles.big,
-    { fontSize: size, lineHeight: Math.round(size * 1.15), letterSpacing: -0.03 * size },
+    { fontSize: size, lineHeight: Math.round(size * 1.15), letterSpacing: -0.04 * size },
     onDeep && { color: color.onDeep },
   ];
+  const small = Math.round(size * 0.6);
   return (
     <View
       style={styles.row}
       accessible
       accessibilityLabel={hidden ? 'Valores ocultos' : (accessibilityLabel ?? brl(value))}>
       <Text allowFontScaling={false} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={style}>
-        {hidden ? HIDDEN : brl(value)}
+        {main}
+        {cents ? (
+          <Text style={{ fontSize: small, letterSpacing: -0.02 * small, color: onDeep ? color.onDeep2 : color.ink2 }}>
+            {cents}
+          </Text>
+        ) : null}
       </Text>
     </View>
   );

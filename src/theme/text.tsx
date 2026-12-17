@@ -1,5 +1,6 @@
 import { StyleSheet, Text, type TextProps, type TextStyle } from 'react-native';
 
+import { trackingFor } from './motion';
 import { color, font } from './tokens';
 
 export type Variant =
@@ -56,6 +57,7 @@ export function T({ variant = 'body', tone = 'ink', tabular, align, style, ...re
       maxFontSizeMultiplier={maxScale[variant] ?? 1.6}
       style={[
         styles[variant],
+        tracked[variant],
         { color: color[tones[tone]] },
         tabular && styles.tabular,
         align ? { textAlign: align } : null,
@@ -86,3 +88,11 @@ export const styles = StyleSheet.create({
   micro: { fontFamily: font.textMedium, fontSize: 12, lineHeight: 16, letterSpacing: 0.1 },
   tabular: { fontVariant: ['tabular-nums'] },
 });
+
+/** Espaço entre letras por tamanho (títulos apertam), calculado uma vez por variante. */
+const tracked = Object.fromEntries(
+  (Object.keys(styles) as Variant[]).map((v) => {
+    const ls = trackingFor(v, (styles[v] as TextStyle).fontSize ?? 16);
+    return [v, ls === undefined ? null : { letterSpacing: ls }];
+  }),
+) as Record<Variant, TextStyle | null>;
