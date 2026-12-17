@@ -1,13 +1,116 @@
-import { Link, type Href } from 'expo-router';
-import type { ReactNode } from 'react';
-import { Pressable, ScrollView, View, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
+import { Link, useIsFocused, type Href } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { useState, type ReactNode } from 'react';
+import {
+  Pressable,
+  ScrollView,
+  useWindowDimensions,
+  View,
+  type ScrollViewProps,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
+import Animated, {
+  useAnimatedReaction,
+  useAnimatedScrollHandler,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { scheduleOnRN } from 'react-native-worklets';
 
-import { depth } from '@/theme/motion';
+import { depth, stageProgress } from '@/theme/motion';
 import { T } from '@/theme/text';
 import { color, gutter, radius, themed } from '@/theme/tokens';
 import { Icon } from './icon';
 import { PressableScale } from './pressable-scale';
+
+type StageScreenProps = {
+  /** Conteúdo do palco, já sobre petróleo. */
+  stage: ReactNode;
+  /** Título curto da barra compacta que aparece quando a folha cobre o palco. */
+  compactTitle: string;
+  /** Ações à direita da barra compacta. */
+  compactRight?: ReactNode;
+  refreshControl?: ScrollViewProps['refreshControl'];
+  /** Conteúdo da folha. */
+  children: ReactNode;
+};
+
+/**
+ * Tela da Palco: o palco petróleo no topo e a folha névoa que sobe por cima dele.
+ * Ao rolar, o palco anda na metade da velocidade e esmaece; quando a folha chega ao topo,
+ * uma barra compacta petróleo assume com um título curto. Tudo segue a rolagem quadro a quadro.
+ */
+export function StageScreen({ stage, compactTitle, compactRight, refreshControl, children }: StageScreenProps) {
+  const insets = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
+  const reduce = useReducedMotion();
+  const focused = useIsFocused();
+  const y = useSharedValue(0);
+  const stageH = useSharedValue(360);
+  const [compact, setCompact] = useState(false);
+
+  const barH = insets.top + 48;
+  const onScroll = useAnimatedScrollHandler((e) => {
+    y.set(e.contentOffset.y);
+  });
+
+  useAnimatedReaction(
+    () => y.get() > stageH.get() - barH - 8,
+    (on, prev) => {
+      if (on !== prev) scheduleOnRN(setCompact, on);
+    },
+  );
+
+  const stageStyle = useAnimatedStyle(() => {
+    if (reduce) return {};
+    const off = Math.max(0, y.get());
+    return {
+      transform: [{ translateY: off * 0.5 }],
+      opacity: 1 - stageProgress(off, 0, stageH.get() * 0.8),
+    };
+  });
+
+  const barStyle = useAnimatedStyle(() => ({
+    opacity: stageProgress(y.get(), stageH.get() - barH - 24, 24),
+  }));
+
+  return (
+    <View style={styles.stageRoot}>
+      {focused ? <StatusBar style="light" /> : null}
+      <Animated.ScrollView
+        onScroll={onScroll}
+        scrollEventThrottle={16}
+        style={styles.stageScroll}
+        contentInsetAdjustmentBehavior="never"
+        showsVerticalScrollIndicator={false}
+        refreshControl={refreshControl}>
+        <Animated.View
+          style={[{ paddingTop: insets.top + 6 }, stageStyle]}
+          onLayout={(e) => stageH.set(e.nativeEvent.layout.height)}>
+          {stage}
+        </Animated.View>
+        <View style={[styles.sheet, depth.sheet, { minHeight: height, paddingBottom: insets.bottom + 110 }]}>
+          {children}
+          {/* rolar além do fim mostra névoa, não o petróleo do fundo */}
+          <View style={styles.sheetTail} />
+        </View>
+      </Animated.ScrollView>
+      <Animated.View
+        style={[styles.compactBar, { height: barH, paddingTop: insets.top }, barStyle]}
+        pointerEvents={compact ? 'box-none' : 'none'}
+        accessibilityElementsHidden={!compact}
+        importantForAccessibility={compact ? 'auto' : 'no-hide-descendants'}>
+        <T variant="title3" tone="onDeep" numberOfLines={1} style={styles.compactTitle}>
+          {compactTitle}
+        </T>
+        {compactRight ? <View style={styles.compactRight}>{compactRight}</View> : null}
+      </Animated.View>
+    </View>
+  );
+}
 
 type ScreenProps = ScrollViewProps & {
   title?: string;
@@ -137,6 +240,29 @@ export function DemoNote() {
 
 const styles = themed(() => ({
   screen: { flex: 1, backgroundColor: color.bg },
+  stageRoot: { flex: 1, backgroundColor: color.stage },
+  stageScroll: { flex: 1, backgroundColor: color.stage },
+  sheet: {
+    backgroundColor: color.bg,
+    borderTopLeftRadius: radius.sheet,
+    borderTopRightRadius: radius.sheet,
+    borderCurve: 'continuous',
+    paddingTop: 22,
+  },
+  sheetTail: { position: 'absolute', left: 0, right: 0, top: '100%', height: 1000, backgroundColor: color.bg },
+  compactBar: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    backgroundColor: color.stage,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: gutter - 4,
+  },
+  compactTitle: { textAlign: 'center', flexShrink: 1 },
+  compactRight: { position: 'absolute', right: gutter - 8, bottom: 2, flexDirection: 'row', gap: 6 },
   titleRow: {
     flexDirection: 'row',
     alignItems: 'flex-end',
