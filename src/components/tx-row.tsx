@@ -1,4 +1,4 @@
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { bankById } from '@/data/banks';
 import { CATEGORY, METHOD_LABEL } from '@/data/categories';
@@ -8,7 +8,6 @@ import { T } from '@/theme/text';
 import { color, themed } from '@/theme/tokens';
 import { Icon } from './icon';
 import { Money } from './money';
-import { PressableScale } from './pressable-scale';
 
 const nameOf = (a?: Account) => (a ? (a.nickname ?? bankById(a.bankId).name) : 'Conta removida');
 
@@ -70,17 +69,20 @@ export function TxRow({ tx, accounts, perspective, showAccount = true, onPress }
 
   if (!onPress) return body;
   return (
-    <PressableScale
-      kind="row"
+    // linha de lista: destaca em vez de encolher, como as listas do iOS
+    <Pressable
       onPress={onPress}
+      style={({ pressed }) => [styles.press, pressed && { backgroundColor: color.surfaceHi }]}
       accessibilityRole="button"
       accessibilityHint="Abre os detalhes do movimento">
       {body}
-    </PressableScale>
+    </Pressable>
   );
 }
 
 const styles = themed(() => ({
+  /** Destaque arredondado que passa um pouco das bordas do texto. */
+  press: { marginHorizontal: -8, paddingHorizontal: 8, borderRadius: 12, borderCurve: 'continuous' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, minHeight: 60 },
   glyph: {
     width: 38,

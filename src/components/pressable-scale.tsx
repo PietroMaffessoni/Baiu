@@ -29,7 +29,7 @@ export function PressableScale({ kind, style, onPressIn, onPressOut, ...rest }: 
     <AnimatedPressable
       {...rest}
       onPressIn={(e) => {
-        const t = { duration: 90, easing: Easing.out(Easing.quad) };
+        const t = { duration: 90, easing: Easing.bezier(0.23, 1, 0.32, 1) };
         scale.set(withTiming(fb.scale, t));
         opacity.set(withTiming(fb.opacity, t));
         onPressIn?.(e);

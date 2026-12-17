@@ -3,7 +3,8 @@
 //   npm run capturas:palco                 gera a versão web e captura as telas
 //   npm run capturas:palco -- --sem-build  reaproveita a versão web já gerada (e2e/.web)
 //
-// Saída: e2e/capturas/palco/{claro,escuro}-{inicio,inicio-rolado,extrato,contas}.png e
+// Saída: e2e/capturas/palco/{claro,escuro}-{inicio,inicio-rolado,extrato,contas}.png, as telas que só
+// herdam componentes ({claro,escuro}-herda-{folego,ajustes,vencimentos,movimento}.png) e
 // claro-vazio-{inicio,extrato,contas}.png (conta nova, sem dados). Não mexe em store/imagens.
 const { spawnSync } = require('child_process');
 const fs = require('fs');
@@ -76,6 +77,22 @@ async function capture(browser, scheme) {
   await shot('extrato');
   await t.tap('Contas', { nth: -1, wait: 900 });
   await shot('contas');
+  // telas que só herdam os componentes, para conferir que nada quebrou
+  await t.tap('Início', { nth: -1, wait: 900 });
+  await page.getByLabel(/^Fôlego \d+ de 100/).first().click();
+  await shot('herda-folego');
+  await page.goBack();
+  await t.W(900);
+  await t.btn('Ajustes', { wait: 900 });
+  await shot('herda-ajustes');
+  await t.tap('Vencimentos', { nth: -1, wait: 900 });
+  await shot('herda-vencimentos');
+  await page.goBack();
+  await t.W(900);
+  await page.goBack();
+  await t.W(900);
+  await t.btn('Registrar movimento', { wait: 1200 });
+  await shot('herda-movimento');
   await ctx.close();
 }
 
