@@ -72,7 +72,7 @@ export default function Extrato() {
     <View style={styles.stage}>
       <View style={styles.titleRow}>
         <View style={{ flex: 1 }}>
-          <T variant="hero" tone="onDeep" accessibilityRole="header">
+          <T variant="stageTitle" tone="onDeep" accessibilityRole="header">
             Extrato
           </T>
           <T variant="callout" tone="onDeep2" style={{ marginTop: 2 }}>

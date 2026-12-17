@@ -20,7 +20,7 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
-import { depth, stageProgress } from '@/theme/motion';
+import { compactBarTouches, depth, stageProgress } from '@/theme/motion';
 import { T } from '@/theme/text';
 import { color, gutter, radius, themed } from '@/theme/tokens';
 import { Icon } from './icon';
@@ -100,7 +100,7 @@ export function StageScreen({ stage, compactTitle, compactRight, refreshControl,
       </Animated.ScrollView>
       <Animated.View
         style={[styles.compactBar, { height: barH, paddingTop: insets.top }, barStyle]}
-        pointerEvents={compact ? 'box-none' : 'none'}
+        pointerEvents={compactBarTouches(compact)}
         accessibilityElementsHidden={!compact}
         importantForAccessibility={compact ? 'auto' : 'no-hide-descendants'}>
         <T variant="title3" tone="onDeep" numberOfLines={1} style={styles.compactTitle}>

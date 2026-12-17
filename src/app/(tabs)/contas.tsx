@@ -45,7 +45,7 @@ export default function Contas() {
     <View style={styles.stage}>
       <View style={styles.titleRow}>
         <View style={{ flex: 1 }}>
-          <T variant="hero" tone="onDeep" accessibilityRole="header">
+          <T variant="stageTitle" tone="onDeep" accessibilityRole="header">
             Contas
           </T>
           <T variant="callout" tone="onDeep2" style={{ marginTop: 2 }}>

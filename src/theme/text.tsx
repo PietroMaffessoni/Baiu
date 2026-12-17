@@ -6,6 +6,7 @@ import { color, font } from './tokens';
 export type Variant =
   | 'display'
   | 'hero'
+  | 'stageTitle'
   | 'title1'
   | 'title2'
   | 'title3'
@@ -49,6 +50,7 @@ export type Tone = keyof typeof tones;
 const maxScale: Partial<Record<Variant, number>> = {
   display: 1.15,
   hero: 1.2,
+  stageTitle: 1.2,
   title1: 1.25,
   title2: 1.3,
 };
@@ -78,6 +80,8 @@ export function T({ variant = 'body', tone = 'ink', tabular, align, style, ...re
 export const styles = StyleSheet.create({
   display: { fontFamily: font.displayBold, fontSize: 44, lineHeight: 50, letterSpacing: -1.3 },
   hero: { fontFamily: font.display, fontSize: 34, lineHeight: 40, letterSpacing: -0.7 },
+  /** Título das abas no palco: o tamanho do destaque em Display Bold. */
+  stageTitle: { fontFamily: font.displayBold, fontSize: 34, lineHeight: 40 },
   title1: { fontFamily: font.display, fontSize: 28, lineHeight: 33, letterSpacing: -0.55 },
   title2: { fontFamily: font.display, fontSize: 20, lineHeight: 25 },
   title3: { fontFamily: font.display, fontSize: 17, lineHeight: 23 },

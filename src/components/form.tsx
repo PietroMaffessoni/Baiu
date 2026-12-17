@@ -491,10 +491,10 @@ const styles = themed(() => ({
     padding: 3,
     borderRadius: 12,
     borderCurve: 'continuous',
-    backgroundColor: color.surfaceHi,
+    backgroundColor: color.segTrack,
   },
   segBtn: { flex: 1, minHeight: 36, alignItems: 'center', justifyContent: 'center', borderRadius: 9, borderCurve: 'continuous' },
-  segOn: { backgroundColor: color.surface, boxShadow: '0px 2px 8px -2px rgba(15, 50, 56, 0.2)' },
+  segOn: { backgroundColor: color.segThumb, boxShadow: '0px 2px 8px -2px rgba(0, 0, 0, 0.25)' },
   empty: {
     padding: 16,
     borderRadius: radius.plate,

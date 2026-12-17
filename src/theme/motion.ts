@@ -29,6 +29,7 @@ export function pressFeedback(kind: PressKind, reduceMotion: boolean): { scale: 
 const tracking: Partial<Record<Variant, number>> = {
   display: -0.04,
   hero: -0.03,
+  stageTitle: -0.03,
   title1: -0.03,
   title2: -0.02,
 };
@@ -36,6 +37,17 @@ const tracking: Partial<Record<Variant, number>> = {
 export function trackingFor(variant: Variant, fontSize: number): number | undefined {
   const k = tracking[variant];
   return k === undefined ? undefined : k * fontSize;
+}
+
+/** Opacidade final do toque: multiplica a de quem chamou (um botão desativado continua apagado). */
+export function pressOpacity(base: number | undefined, pressed: number): number {
+  'worklet';
+  return (base ?? 1) * pressed;
+}
+
+/** A barra compacta, quando aparece, segura o toque como uma barra do iOS; escondida, deixa passar. */
+export function compactBarTouches(compact: boolean): 'auto' | 'none' {
+  return compact ? 'auto' : 'none';
 }
 
 /** Quanto de um trecho da rolagem já passou: 0 antes de `start`, 1 depois de `start + span`. */

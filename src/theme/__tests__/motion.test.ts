@@ -1,4 +1,6 @@
-import { pressFeedback, springs, stageProgress, trackingFor } from '../motion';
+import { compactBarTouches, pressFeedback, pressOpacity, springs, stageProgress, trackingFor } from '../motion';
+import { font } from '../tokens';
+import { styles as textStyles } from '../text';
 
 describe('números de movimento da Palco', () => {
   it('encolhe cada tipo de alvo na medida certa ao encostar', () => {
@@ -29,5 +31,22 @@ describe('números de movimento da Palco', () => {
     expect(stageProgress(125, 100, 50)).toBe(0.5);
     expect(stageProgress(400, 100, 50)).toBe(1);
     expect(stageProgress(-80, 100, 50)).toBe(0);
+  });
+
+  it('o toque não apaga a transparência de quem chamou (botão desativado continua apagado)', () => {
+    expect(pressOpacity(0.4, 1)).toBeCloseTo(0.4);
+    expect(pressOpacity(undefined, 0.7)).toBeCloseTo(0.7);
+    expect(pressOpacity(0.4, 0.7)).toBeCloseTo(0.28);
+  });
+
+  it('a barra compacta segura o toque quando aparece, e não deixa vazar para a folha embaixo', () => {
+    expect(compactBarTouches(true)).toBe('auto');
+    expect(compactBarTouches(false)).toBe('none');
+  });
+
+  it('o título das abas no palco é Display Bold no tamanho de destaque, apertado', () => {
+    expect(textStyles.stageTitle.fontFamily).toBe(font.displayBold);
+    expect(textStyles.stageTitle.fontSize).toBe(34);
+    expect(trackingFor('stageTitle', 34)).toBeCloseTo(-1.02);
   });
 });

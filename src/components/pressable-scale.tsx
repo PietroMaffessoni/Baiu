@@ -1,4 +1,4 @@
-import { Pressable, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -8,7 +8,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { pressFeedback, springs, type PressKind } from '@/theme/motion';
+import { pressFeedback, pressOpacity, springs, type PressKind } from '@/theme/motion';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -23,7 +23,12 @@ export function PressableScale({ kind, style, onPressIn, onPressOut, ...rest }: 
   const fb = pressFeedback(kind, reduce);
   const scale = useSharedValue(1);
   const opacity = useSharedValue(1);
-  const animated = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }], opacity: opacity.get() }));
+  // a opacidade de quem chamou (botão desativado: 0,4) é a base; o toque só multiplica
+  const base = StyleSheet.flatten(style)?.opacity;
+  const animated = useAnimatedStyle(() => ({
+    transform: [{ scale: scale.get() }],
+    opacity: pressOpacity(base as number | undefined, opacity.get()),
+  }));
 
   return (
     <AnimatedPressable
