@@ -394,8 +394,8 @@ Os produtos das lojas são configurados antes. Veja a seção Assinatura de `sto
 1. Em app.revenuecat.com, crie um projeto chamado **Baiu**.
 2. Adicione o app da **App Store** (bundle `com.pitroibas.baiu`), com a chave de compra dentro do app gerada no App Store Connect.
 3. Adicione o app do **Google Play** (pacote `com.pitroibas.baiu`), com a conta de serviço. Os arquivos das duas lojas vão direto para o painel, nunca por mensagem.
-4. Em **Product catalog, Entitlements**, crie o direito de uso com o identificador exato `assinatura`. Ligue a ele os produtos `baiu_mensal` (App Store) e `baiu_mensal:mensal` (Google Play).
-5. Em **Offerings**, deixe a oferta `default` como atual, com o pacote **Monthly** apontando para os dois produtos.
+4. Em **Product catalog, Entitlements**, crie o direito de uso com o identificador exato `assinatura`. Ligue a ele os produtos `baiu_mensal` e `baiu_anual` (App Store) e `baiu_mensal:mensal` e `baiu_anual:anual` (Google Play).
+5. Em **Offerings**, deixe a oferta `default` como atual, com dois pacotes: **Monthly** (`baiu_mensal` e `baiu_mensal:mensal`) e **Annual** (`baiu_anual` e `baiu_anual:anual`). O app mostra só esses dois tipos de pacote.
 6. Em **Project settings**, confira que **Restore behavior** está em "Transfer to new App User ID".
 7. Em **Project settings, API keys**, faça duas coisas:
    - Copie as chaves públicas do SDK (`appl_...` e `goog_...`) para o `.env.local` e para o EAS, com os nomes `EXPO_PUBLIC_REVENUECAT_IOS_KEY` e `EXPO_PUBLIC_REVENUECAT_ANDROID_KEY`. Sem elas, o app não cobra ninguém.
