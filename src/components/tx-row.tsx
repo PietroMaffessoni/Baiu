@@ -1,4 +1,4 @@
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { bankById } from '@/data/banks';
 import { CATEGORY, METHOD_LABEL } from '@/data/categories';
@@ -8,6 +8,7 @@ import { T } from '@/theme/text';
 import { color, themed } from '@/theme/tokens';
 import { Icon } from './icon';
 import { Money } from './money';
+import { PressableScale } from './pressable-scale';
 
 const nameOf = (a?: Account) => (a ? (a.nickname ?? bankById(a.bankId).name) : 'Conta removida');
 
@@ -69,13 +70,13 @@ export function TxRow({ tx, accounts, perspective, showAccount = true, onPress }
 
   if (!onPress) return body;
   return (
-    <Pressable
+    <PressableScale
+      kind="row"
       onPress={onPress}
-      style={({ pressed }) => pressed && { opacity: 0.6 }}
       accessibilityRole="button"
       accessibilityHint="Abre os detalhes do movimento">
       {body}
-    </Pressable>
+    </PressableScale>
   );
 }
 

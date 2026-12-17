@@ -3,9 +3,11 @@ import type { ReactNode } from 'react';
 import { Pressable, ScrollView, View, type ScrollViewProps, type StyleProp, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { depth } from '@/theme/motion';
 import { T } from '@/theme/text';
 import { color, gutter, radius, themed } from '@/theme/tokens';
 import { Icon } from './icon';
+import { PressableScale } from './pressable-scale';
 
 type ScreenProps = ScrollViewProps & {
   title?: string;
@@ -87,9 +89,35 @@ export function Section({
   );
 }
 
-/** Placa: área de leitura em branco (barriga) sobre a névoa, sem sombra nem borda. */
-export function Plate({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
-  return <View style={[styles.plate, style]}>{children}</View>;
+/** Placa: área de leitura em branco (barriga) sobre a névoa, com o relevo da Palco. Tocável com `onPress`. */
+export function Plate({
+  children,
+  style,
+  onPress,
+  accessibilityLabel,
+}: {
+  children: ReactNode;
+  style?: StyleProp<ViewStyle>;
+  onPress?: () => void;
+  accessibilityLabel?: string;
+}) {
+  if (onPress) {
+    return (
+      <PressableScale
+        kind="plate"
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel}
+        style={[styles.plate, depth.plate(), style]}>
+        {children}
+      </PressableScale>
+    );
+  }
+  return (
+    <View style={[styles.plate, depth.plate(), style]} accessibilityLabel={accessibilityLabel}>
+      {children}
+    </View>
+  );
 }
 
 export function Rule({ inset = 0 }: { inset?: number }) {

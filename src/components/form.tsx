@@ -13,6 +13,7 @@ import { color, currentScheme, font, gutter, radius, themed } from '@/theme/toke
 import { BankMark } from './bank-mark';
 import { Icon, type IconName } from './icon';
 import { tick } from './keypad';
+import { PressableScale } from './pressable-scale';
 
 /** Cabeçalho de modal: ação à esquerda, progresso ou título no meio, ação opcional à direita. */
 export function ModalHeader({
@@ -104,7 +105,8 @@ export function Chips<V extends string | number>({
   const body = options.map((o) => {
     const on = o.value === value;
     return (
-      <Pressable
+      <PressableScale
+        kind="button"
         key={String(o.value)}
         onPress={() => {
           tick();
@@ -116,7 +118,7 @@ export function Chips<V extends string | number>({
         <T variant="calloutStrong" style={{ color: on ? color.onAction : color.ink }}>
           {o.label}
         </T>
-      </Pressable>
+      </PressableScale>
     );
   });
   if (scroll) {

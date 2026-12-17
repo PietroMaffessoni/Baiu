@@ -1,10 +1,11 @@
 import * as Haptics from 'expo-haptics';
 import type { ReactNode } from 'react';
-import { ActivityIndicator, Platform, Pressable, View, type StyleProp, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Platform, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { T } from '@/theme/text';
 import { color, currentScheme, radius, themed } from '@/theme/tokens';
 import { Icon, type IconName } from './icon';
+import { PressableScale } from './pressable-scale';
 
 type Props = {
   label: string;
@@ -21,7 +22,8 @@ type Props = {
 export function Button({ label, onPress, kind = 'primary', icon, disabled, loading, style, accessibilityHint }: Props) {
   const fg = color[FG[kind]];
   return (
-    <Pressable
+    <PressableScale
+      kind="button"
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityHint={accessibilityHint}
@@ -32,13 +34,7 @@ export function Button({ label, onPress, kind = 'primary', icon, disabled, loadi
         onPress?.();
       }}
       android_ripple={{ color: ripple(kind), borderless: false }}
-      style={({ pressed }) => [
-        styles.base,
-        styles[kind],
-        pressed && styles.pressed,
-        (disabled || loading) && styles.disabled,
-        style,
-      ]}>
+      style={[styles.base, styles[kind], (disabled || loading) && styles.disabled, style]}>
       <View style={styles.inner}>
         {loading ? (
           <ActivityIndicator color={fg} />
@@ -49,34 +45,41 @@ export function Button({ label, onPress, kind = 'primary', icon, disabled, loadi
           {label}
         </T>
       </View>
-    </Pressable>
+    </PressableScale>
   );
 }
 
-/** Botão redondo de ícone, 44pt, para barras de topo. */
+/**
+ * Botão redondo de ícone, 44pt, para barras de topo. `glass` é o botão de vidro do palco:
+ * círculo translúcido com uma borda de luz em cima e ícone branco.
+ */
 export function IconButton({
   icon,
   label,
   onPress,
-  tint = color.ink,
+  tint,
+  variant = 'plain',
   children,
 }: {
   icon: IconName;
   label: string;
   onPress?: () => void;
   tint?: string;
+  variant?: 'plain' | 'glass';
   children?: ReactNode;
 }) {
+  const glass = variant === 'glass';
   return (
-    <Pressable
+    <PressableScale
+      kind="icon"
       accessibilityRole="button"
       accessibilityLabel={label}
       hitSlop={6}
       onPress={onPress}
-      style={({ pressed }) => [styles.iconBtn, pressed && { backgroundColor: color.surfaceHi }]}>
-      <Icon name={icon} size={19} tint={tint} />
+      style={glass ? styles.glassBtn : styles.iconBtn}>
+      <Icon name={icon} size={19} tint={tint ?? (glass ? color.onDeep : color.ink)} />
       {children}
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -118,7 +121,6 @@ const styles = themed(() => ({
   quiet: { backgroundColor: 'transparent', minHeight: 44, paddingHorizontal: 12 },
   onDeep: { backgroundColor: 'transparent', minHeight: 44, paddingHorizontal: 12 },
   danger: { backgroundColor: 'transparent', borderWidth: 1, borderColor: color.alert },
-  pressed: { opacity: 0.86, transform: [{ scale: 0.985 }] },
   disabled: { opacity: 0.4 },
   iconBtn: {
     width: 44,
@@ -127,5 +129,14 @@ const styles = themed(() => ({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: 'transparent',
+  },
+  glassBtn: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: color.onStageGlass,
+    boxShadow: 'inset 0px 1px 0px rgba(255, 255, 255, 0.14)',
   },
 }));

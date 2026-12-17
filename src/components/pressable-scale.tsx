@@ -1,0 +1,45 @@
+import { Pressable, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withSpring,
+  withTiming,
+} from 'react-native-reanimated';
+
+import { pressFeedback, springs, type PressKind } from '@/theme/motion';
+
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+
+type Props = Omit<PressableProps, 'style'> & { kind: PressKind; style?: StyleProp<ViewStyle> };
+
+/**
+ * Toque da Palco: encolhe no instante em que o dedo encosta e volta numa mola sem quique,
+ * sempre a partir do valor da tela (interromper no meio não pula).
+ */
+export function PressableScale({ kind, style, onPressIn, onPressOut, ...rest }: Props) {
+  const reduce = useReducedMotion();
+  const fb = pressFeedback(kind, reduce);
+  const scale = useSharedValue(1);
+  const opacity = useSharedValue(1);
+  const animated = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }], opacity: opacity.get() }));
+
+  return (
+    <AnimatedPressable
+      {...rest}
+      onPressIn={(e) => {
+        const t = { duration: 90, easing: Easing.out(Easing.quad) };
+        scale.set(withTiming(fb.scale, t));
+        opacity.set(withTiming(fb.opacity, t));
+        onPressIn?.(e);
+      }}
+      onPressOut={(e) => {
+        scale.set(withSpring(1, springs.ui));
+        opacity.set(withSpring(1, springs.ui));
+        onPressOut?.(e);
+      }}
+      style={[style, animated]}
+    />
+  );
+}
