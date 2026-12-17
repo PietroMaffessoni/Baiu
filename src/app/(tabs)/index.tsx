@@ -1,7 +1,6 @@
 import { Link, router } from 'expo-router';
 import { useMemo } from 'react';
 import { Pressable, RefreshControl, ScrollView, useWindowDimensions, View } from 'react-native';
-import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BaiuSays } from '@/components/baiu-says';
@@ -119,9 +118,8 @@ export default function Home() {
         ) : null}
       </View>
 
-      {/* o Baiu, com o fôlego na barriga e um halo fraco onde ele está */}
+      {/* o Baiu, com o fôlego na barriga */}
       <View style={styles.stageFish}>
-        <Halo size={Math.round(fishW * 1.3)} />
         <Baiu score={folego.score} width={fishW} interactive showScore onDeep />
         <View style={styles.moodRow}>
           <T variant="title2" tone="onDeep" align="center">
@@ -355,21 +353,6 @@ export default function Home() {
   );
 }
 
-/** Brilho fraco do baiacu atrás do mascote: o único brilho do palco. */
-function Halo({ size }: { size: number }) {
-  return (
-    <Svg width={size} height={size} style={[styles.halo, { marginLeft: -size / 2, top: -size * 0.12 }]} pointerEvents="none">
-      <Defs>
-        <RadialGradient id="halo" cx="50%" cy="50%" r="50%">
-          <Stop offset="0" stopColor={color.puffer} stopOpacity={0.22} />
-          <Stop offset="1" stopColor={color.puffer} stopOpacity={0} />
-        </RadialGradient>
-      </Defs>
-      <Circle cx={size / 2} cy={size / 2} r={size / 2} fill="url(#halo)" />
-    </Svg>
-  );
-}
-
 function Notice({
   icon,
   tone,
@@ -455,7 +438,6 @@ const styles = themed(() => ({
   topActions: { flexDirection: 'row', gap: 8 },
   balance: { alignItems: 'center', paddingHorizontal: gutter, marginTop: 22 },
   stageFish: { alignItems: 'center', paddingHorizontal: gutter, marginTop: 14, paddingBottom: 26 },
-  halo: { position: 'absolute', left: '50%' },
   moodRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',

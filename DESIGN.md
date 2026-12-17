@@ -64,7 +64,7 @@ Início, Extrato e Contas usam o **palco**: o topo da aba em petróleo (`stage`)
 
 - Sobre o palco: texto `onDeep`/`onDeep2`, botões de ícone de vidro (`IconButton variant="glass"`), chips `onDeep`, barras `DayBars onDeep`, entradas em `positiveOnDeep` (#6CC5A0) e o amarelo pode ser texto (Guardou), porque está sobre petróleo.
 - No escuro o palco é #143A41 (a superfície do designer), para se separar da folha (#0B2328).
-- Atrás do Baiu, um halo amarelo bem fraco (gradiente radial, 22% no centro): o único brilho do app.
+- O Baiu fica direto sobre o palco, sem brilho atrás (o halo do primeiro desenho saiu a pedido do dono).
 - Toque: tudo que é tocável encolhe na hora em que o dedo encosta (botão 0,97; placa 0,98; ícone 0,92) e volta numa mola sem quique (`PressableScale`, molas em `src/theme/motion.ts`). Linhas de lista não encolhem: destacam. Com Reduzir Movimento, escurece em vez de encolher e o palco não anda.
 - Números grandes: `BigMoney` com reais apertados (−0,04em) e centavos a 60% do tamanho, na cor de apoio. Títulos apertam por tamanho (`trackingFor`).
 
