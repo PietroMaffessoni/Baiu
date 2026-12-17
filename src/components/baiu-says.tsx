@@ -2,6 +2,7 @@ import { Pressable, View } from 'react-native';
 
 import type { Alert } from '@/lib/assistant/insights';
 import { maskValues } from '@/lib/assistant/text';
+import { depth } from '@/theme/motion';
 import { T } from '@/theme/text';
 import { color, gutter, radius, themed } from '@/theme/tokens';
 import { Icon } from './icon';
@@ -17,7 +18,10 @@ export function BaiuSays({
   hide,
   onOpen,
   onDismiss,
+  inSheet,
 }: {
+  /** No topo da folha da Palco: sem o rabicho (o Baiu está no palco, acima) e com relevo. */
+  inSheet?: boolean;
   alerts: Alert[];
   greeted: boolean;
   firstName?: string;
@@ -33,7 +37,7 @@ export function BaiuSays({
         onPress={onOpen}
         accessibilityRole="button"
         accessibilityLabel="Conversar com o Baiu"
-        style={({ pressed }) => [styles.pill, pressed && { backgroundColor: color.surfaceHi }]}>
+        style={({ pressed }) => [styles.pill, inSheet && { marginTop: 0 }, pressed && { backgroundColor: color.surfaceHi }]}>
         <Icon name="chat" size={16} tint={color.action} />
         <T variant="calloutStrong" tone="action">
           Conversar com o Baiu
@@ -43,9 +47,9 @@ export function BaiuSays({
   }
 
   return (
-    <View style={styles.wrap}>
-      <View style={styles.tail} />
-      <View style={styles.bubble}>
+    <View style={[styles.wrap, inSheet && { marginTop: 0 }]}>
+      {inSheet ? null : <View style={styles.tail} />}
+      <View style={[styles.bubble, inSheet && [{ borderWidth: 0 }, depth.plate()]]}>
         {top ? (
           <>
             <T variant="captionStrong" tone="action">
