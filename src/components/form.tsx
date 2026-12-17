@@ -96,14 +96,18 @@ export function Chips<V extends string | number>({
   value,
   onChange,
   scroll,
+  onDeep,
 }: {
   options: { value: V; label: string }[];
   value: V | null;
   onChange: (v: V) => void;
   scroll?: boolean;
+  /** Sobre o palco: escolhido em branco com texto petróleo, os outros em vidro. */
+  onDeep?: boolean;
 }) {
   const body = options.map((o) => {
     const on = o.value === value;
+    const fg = onDeep ? (on ? color.deep : color.onDeep) : on ? color.onAction : color.ink;
     return (
       <PressableScale
         kind="button"
@@ -114,8 +118,8 @@ export function Chips<V extends string | number>({
         }}
         accessibilityRole="radio"
         accessibilityState={{ checked: on }}
-        style={[styles.chip, on && styles.chipOn]}>
-        <T variant="calloutStrong" style={{ color: on ? color.onAction : color.ink }}>
+        style={[styles.chip, on && styles.chipOn, onDeep && (on ? styles.chipDeepOn : styles.chipDeep)]}>
+        <T variant="calloutStrong" style={{ color: fg }}>
           {o.label}
         </T>
       </PressableScale>
@@ -131,7 +135,7 @@ export function Chips<V extends string | number>({
   return <View style={styles.chipRow}>{body}</View>;
 }
 
-/** Controle segmentado em pílula, como o filtro do extrato. */
+/** Controle segmentado do iOS, como o filtro do extrato: trilho e a opção escolhida em placa. */
 export function Segmented<V extends string>({
   options,
   value,
@@ -155,7 +159,7 @@ export function Segmented<V extends string>({
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
             style={[styles.segBtn, on && styles.segOn]}>
-            <T variant="calloutStrong" style={{ color: on ? color.onAction : color.ink2 }}>
+            <T variant="calloutStrong" style={{ color: on ? color.ink : color.ink2 }}>
               {o.label}
             </T>
           </Pressable>
@@ -453,6 +457,8 @@ const styles = themed(() => ({
     backgroundColor: color.surface,
   },
   chipOn: { backgroundColor: color.action, borderColor: color.action },
+  chipDeep: { backgroundColor: color.onStageGlass, borderWidth: 0 },
+  chipDeepOn: { backgroundColor: color.onDeep, borderWidth: 0 },
   accChip: {
     minHeight: 44,
     paddingLeft: 8,
@@ -482,14 +488,13 @@ const styles = themed(() => ({
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 56, paddingVertical: 10 },
   segment: {
     flexDirection: 'row',
-    padding: 4,
-    borderRadius: radius.pill,
-    backgroundColor: color.surface,
-    borderWidth: 1,
-    borderColor: color.line,
+    padding: 3,
+    borderRadius: 12,
+    borderCurve: 'continuous',
+    backgroundColor: color.surfaceHi,
   },
-  segBtn: { flex: 1, minHeight: 38, alignItems: 'center', justifyContent: 'center', borderRadius: radius.pill },
-  segOn: { backgroundColor: color.action },
+  segBtn: { flex: 1, minHeight: 36, alignItems: 'center', justifyContent: 'center', borderRadius: 9, borderCurve: 'continuous' },
+  segOn: { backgroundColor: color.surface, boxShadow: '0px 2px 8px -2px rgba(15, 50, 56, 0.2)' },
   empty: {
     padding: 16,
     borderRadius: radius.plate,

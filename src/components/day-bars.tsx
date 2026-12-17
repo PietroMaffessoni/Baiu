@@ -12,10 +12,13 @@ export function DayBars({
   bars,
   height = 56,
   labels = ['30 dias atrás', 'hoje'],
+  onDeep,
 }: {
   bars: DayBar[];
   height?: number;
   labels?: [string, string] | null;
+  /** Sobre o palco: barras em branco translúcido, hoje em amarelo. */
+  onDeep?: boolean;
 }) {
   const max = Math.max(1, ...bars.map((b) => b.spent));
   const total = bars.reduce((n, b) => n + b.spent, 0);
@@ -31,8 +34,18 @@ export function DayBars({
                   styles.bar,
                   {
                     height: h,
-                    backgroundColor: b.isToday ? color.ink : b.spent > 0 ? color.ink2 : color.lineStrong,
-                    opacity: b.isToday ? 1 : b.spent > 0 ? 0.55 : 1,
+                    backgroundColor: onDeep
+                      ? b.isToday
+                        ? color.puffer
+                        : b.spent > 0
+                          ? 'rgba(255, 255, 255, 0.28)'
+                          : 'rgba(255, 255, 255, 0.14)'
+                      : b.isToday
+                        ? color.ink
+                        : b.spent > 0
+                          ? color.ink2
+                          : color.lineStrong,
+                    opacity: onDeep || b.isToday ? 1 : b.spent > 0 ? 0.55 : 1,
                   },
                 ]}
               />
@@ -40,20 +53,20 @@ export function DayBars({
           );
         })}
       </View>
-      <View style={styles.base} />
+      <View style={[styles.base, onDeep && { backgroundColor: 'rgba(255, 255, 255, 0.14)' }]} />
       <View style={styles.dots}>
         {bars.map((b) => (
           <View key={b.key} style={styles.col}>
-            {b.earned ? <View style={styles.dot} /> : null}
+            {b.earned ? <View style={[styles.dot, onDeep && { backgroundColor: color.positiveOnDeep }]} /> : null}
           </View>
         ))}
       </View>
       {labels && (
         <View style={styles.labels}>
-          <T variant="micro" tone="ink3">
+          <T variant="micro" tone={onDeep ? 'onDeep2' : 'ink3'}>
             {labels[0]}
           </T>
-          <T variant="micro" tone="ink3">
+          <T variant="micro" tone={onDeep ? 'onDeep2' : 'ink3'}>
             {labels[1]}
           </T>
         </View>
