@@ -6,7 +6,7 @@ import Animated, { FadeIn, FadeOut, LinearTransition } from 'react-native-reanim
 import { BankMark } from '@/components/bank-mark';
 import { Button, IconButton } from '@/components/button';
 import { Icon } from '@/components/icon';
-import { DemoNote, Plate, Rule, Screen } from '@/components/layout';
+import { DemoNote, Plate, Rule, StageScreen } from '@/components/layout';
 import { EmptyPlate } from '@/components/form';
 import { BigMoney, Money } from '@/components/money';
 import { TxRow } from '@/components/tx-row';
@@ -32,69 +32,73 @@ export default function Contas() {
   const [focus, setFocus] = useState<string | null>(null);
 
   const parts = [
-    { key: 'corrente', label: 'Disponível', value: s.corrente, tint: color.ink },
-    { key: 'reserva', label: 'Reserva', value: s.reserva, tint: color.ink2 },
-    { key: 'investido', label: 'Investido', value: s.investido, tint: color.lineStrong },
+    { key: 'corrente', label: 'Disponível', value: s.corrente, tint: color.onDeep },
+    { key: 'reserva', label: 'Reserva', value: s.reserva, tint: color.onDeep2 },
+    { key: 'investido', label: 'Investido', value: s.investido, tint: 'rgba(255, 255, 255, 0.3)' },
   ];
   const whole = Math.max(
     1,
     parts.reduce((n, p) => n + p.value, 0),
   );
 
+  const stage = (
+    <View style={styles.stage}>
+      <View style={styles.titleRow}>
+        <View style={{ flex: 1 }}>
+          <T variant="hero" tone="onDeep" accessibilityRole="header">
+            Contas
+          </T>
+          <T variant="callout" tone="onDeep2" style={{ marginTop: 2 }}>
+            {`${state.accounts.length} ${state.accounts.length === 1 ? 'conta cadastrada' : 'contas cadastradas'}`}
+          </T>
+        </View>
+        <IconButton icon="plus" variant="glass" label="Adicionar conta" onPress={() => router.push('/nova-conta')} />
+      </View>
+      {state.accounts.length > 0 && (
+        <View style={[styles.pad, { marginTop: 24 }]}>
+          <T variant="callout" tone="onDeep2">
+            Patrimônio líquido
+          </T>
+          <BigMoney value={s.patrimonio} size={40} onDeep />
+          <View style={styles.stack} accessible accessibilityLabel="Composição do patrimônio">
+            {parts.map((p) =>
+              p.value > 0 ? (
+                <View key={p.key} style={{ flex: p.value / whole, backgroundColor: p.tint, height: 8 }} />
+              ) : null,
+            )}
+          </View>
+          <View style={styles.legend}>
+            {parts.map((p) => (
+              <View key={p.key} style={styles.legendItem}>
+                <View style={[styles.legendDot, { backgroundColor: p.tint }]} />
+                <View>
+                  <T variant="micro" tone="onDeep2">
+                    {p.label}
+                  </T>
+                  <Money value={p.value} variant="captionStrong" tone="onDeep" />
+                </View>
+              </View>
+            ))}
+          </View>
+          {s.fatura > 0 && (
+            <View style={styles.faturaLine}>
+              <Icon name="card" size={15} tint={color.onDeep2} />
+              <T variant="caption" tone="onDeep2" style={{ flex: 1 }}>
+                Faturas em aberto
+              </T>
+              <Money value={-s.fatura} variant="captionStrong" tone="onDeep" />
+            </View>
+          )}
+        </View>
+      )}
+    </View>
+  );
+
   return (
-    <Screen
-      title="Contas"
-      subtitle={`${state.accounts.length} ${state.accounts.length === 1 ? 'conta cadastrada' : 'contas cadastradas'}`}
-      right={
-        <IconButton
-          icon="plus"
-          label="Adicionar conta"
-          tint={color.action}
-          onPress={() => router.push('/nova-conta')}
-        />
-      }>
+    <StageScreen stage={stage} compactTitle="Contas">
       {state.accounts.length === 0 && (
         <View style={styles.pad}>
           <EmptyPlate text="Cadastre as contas onde você recebe e paga: conta corrente, reserva, cartão e corretora. O Baiu soma tudo aqui." />
-        </View>
-      )}
-      {state.accounts.length > 0 && (
-        <View style={styles.pad}>
-          <Plate style={styles.summary}>
-            <T variant="caption" tone="ink2">
-              Patrimônio líquido
-            </T>
-            <BigMoney value={s.patrimonio} size={36} />
-            <View style={styles.stack} accessible accessibilityLabel="Composição do patrimônio">
-              {parts.map((p) =>
-                p.value > 0 ? (
-                  <View key={p.key} style={{ flex: p.value / whole, backgroundColor: p.tint, height: 8 }} />
-                ) : null,
-              )}
-            </View>
-            <View style={styles.legend}>
-              {parts.map((p) => (
-                <View key={p.key} style={styles.legendItem}>
-                  <View style={[styles.legendDot, { backgroundColor: p.tint }]} />
-                  <View>
-                    <T variant="micro" tone="ink3">
-                      {p.label}
-                    </T>
-                    <Money value={p.value} variant="captionStrong" />
-                  </View>
-                </View>
-              ))}
-            </View>
-            {s.fatura > 0 && (
-              <View style={styles.faturaLine}>
-                <Icon name="card" size={15} tint={color.ink2} />
-                <T variant="caption" tone="ink2" style={{ flex: 1 }}>
-                  Faturas em aberto
-                </T>
-                <Money value={-s.fatura} variant="captionStrong" />
-              </View>
-            )}
-          </Plate>
         </View>
       )}
 
@@ -145,7 +149,7 @@ export default function Contas() {
         </View>
       </View>
       {state.demo && <DemoNote />}
-    </Screen>
+    </StageScreen>
   );
 }
 
@@ -231,7 +235,8 @@ function AccountRow({
 
 const styles = themed(() => ({
   pad: { paddingHorizontal: gutter },
-  summary: { padding: 18, gap: 4 },
+  stage: { paddingBottom: 28 },
+  titleRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 12, paddingLeft: gutter, paddingRight: gutter - 4 },
   stack: { flexDirection: 'row', gap: 3, marginTop: 14, borderRadius: 4, overflow: 'hidden' },
   legend: { flexDirection: 'row', marginTop: 12, gap: 8 },
   legendItem: { flex: 1, flexDirection: 'row', gap: 7 },
@@ -243,9 +248,9 @@ const styles = themed(() => ({
     marginTop: 14,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: color.line,
+    borderTopColor: color.deepLine,
   },
-  group: { marginTop: 28, paddingHorizontal: gutter },
+  group: { paddingHorizontal: gutter, marginBottom: 24 },
   groupTitle: { marginBottom: 10 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 68, paddingVertical: 12 },
   expand: { paddingLeft: 54, paddingBottom: 8 },

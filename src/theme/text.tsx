@@ -36,6 +36,8 @@ const tones = {
   onAction: 'onAction',
   onDeep: 'onDeep',
   onDeep2: 'onDeep2',
+  /** Entradas sobre o palco. */
+  positiveOnDeep: 'positiveOnDeep',
   /** Amarelo: só sobre petróleo, nunca sobre fundo claro. */
   puffer: 'puffer',
   onPuffer: 'onPuffer',
