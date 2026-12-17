@@ -16,6 +16,7 @@ import Animated, {
 import Svg, { Circle, ClipPath, Defs, Ellipse, G, Path, Text as SvgText } from 'react-native-svg';
 
 import { moodOf, type Mood } from '@/lib/folego';
+import { springs } from '@/theme/motion';
 import { color, font, mascot } from '@/theme/tokens';
 import { baiuHeight, drawScore, FIN_PATH, geo, VB, viewBox } from './geometry';
 
@@ -66,7 +67,7 @@ export function Baiu({ score, width = 180, still, mood: forced, interactive = fa
       grow.set(1);
       return;
     }
-    grow.set(withDelay(120, withSpring(1, { damping: 8, stiffness: 90 })));
+    grow.set(withDelay(120, withSpring(1, springs.level)));
   }, [animate, grow]);
 
   useEffect(() => {
@@ -135,11 +136,11 @@ export function Baiu({ score, width = 180, still, mood: forced, interactive = fa
   }));
 
   const onIn = () => {
-    puff.set(withSpring(1, { damping: 7, stiffness: 180 }));
+    puff.set(withSpring(1, springs.momentum));
     if (Platform.OS !== 'web') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
   };
   const onOut = () => {
-    puff.set(withSpring(0, { damping: 10, stiffness: 120 }));
+    puff.set(withSpring(0, springs.momentum));
     if (Platform.OS !== 'web') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
   };
 
