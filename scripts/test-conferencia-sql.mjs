@@ -32,6 +32,7 @@ for (const f of [
   '20261027120000_bancos_sem_assinatura.sql',
   '20261105120000_config.sql',
   '20261106120000_aceites_e_registros.sql',
+  '20261218120000_conexao_openai.sql',
 ])
   await db.exec(read(`migrations/${f}`));
 rows = await check();

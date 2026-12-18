@@ -165,9 +165,9 @@ union all
 select 50, 'Histórico de migrações (' || coalesce(
          case when to_regclass('supabase_migrations.schema_migrations') is not null then
            (xpath('/row/n/text()', query_to_xml($q$select count(*) as n from supabase_migrations.schema_migrations
-             where version in ('20261014120000', '20261015120000', '20261015130000', '20261023120000', '20261027120000', '20261105120000', '20261106120000')$q$,
+             where version in ('20261014120000', '20261015120000', '20261015130000', '20261023120000', '20261027120000', '20261105120000', '20261106120000', '20261218120000')$q$,
              false, true, '')))[1]::text
-         end, '0') || ' de 7 registradas)',
+         end, '0') || ' de 8 registradas)',
        '⚠️',
        'Só informativo: migrações coladas à mão no SQL Editor não entram nesse histórico. Valem os itens acima.'
 union all

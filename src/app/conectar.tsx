@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, AppState, Linking, Platform, Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Check } from '@/components/auth-form';
 import { Baiu } from '@/components/baiu/baiu';
 import { BankMark } from '@/components/bank-mark';
 import { Button } from '@/components/button';
@@ -12,6 +13,7 @@ import { Plate } from '@/components/layout';
 import { normalize } from '@/lib/assistant/insights';
 import { BANK_MESSAGES, BankFailure, bankBackend, MAX_BANKS } from '@/lib/bank/client';
 import {
+  AI_NOTICE,
   CATEGORIES,
   CELCOIN_LINKS,
   DISCLAIMER_1,
@@ -42,12 +44,13 @@ const message = (e: unknown) => BANK_MESSAGES[e instanceof BankFailure ? e.code 
 
 /**
  * Conectar um banco pelo Open Finance, na jornada que o Banco Central exige:
- * 1. o Baiu explica e a pessoa aceita os termos da Celcoin;
+ * 1. o Baiu explica, a pessoa autoriza o envio à OpenAI pela Polp e aceita os termos da Celcoin;
  * 2. escolhe o banco;
  * 3. confere os dados, a finalidade e o prazo, e informa o CPF;
  * 4. vai ao app do banco autorizar e volta;
  * 5. o Baiu traz e organiza tudo.
- * Reconectar pula direto para o passo 4: as categorias são as mesmas.
+ * Reconectar pula direto para o passo 4: as categorias são as mesmas. A autorização
+ * da OpenAI é pedida de novo, porque cada reconexão registra um aceite novo.
  */
 export default function Conectar() {
   const { itemId } = useLocalSearchParams<{ itemId?: string }>();
@@ -58,6 +61,7 @@ export default function Conectar() {
   const { syncNow } = useBank();
   const [step, setStep] = useState<Step>('intro');
   const [busy, setBusy] = useState(false);
+  const [aiOk, setAiOk] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [banks, setBanks] = useState<Institution[] | null>(null);
   const [query, setQuery] = useState('');
@@ -226,12 +230,13 @@ export default function Conectar() {
                 {IOS_HIDDEN_APP}
               </T>
             ) : null}
+            <AiConsent checked={aiOk} onChange={setAiOk} />
             {error ? (
               <T variant="callout" tone="alert">
                 {error}
               </T>
             ) : null}
-            <Button label={GO} onPress={restart} loading={busy} />
+            <Button label={GO} onPress={restart} loading={busy} disabled={!aiOk} />
           </>
         ) : null}
 
@@ -285,6 +290,8 @@ export default function Conectar() {
               ))}
             </View>
 
+            <AiConsent checked={aiOk} onChange={setAiOk} />
+
             <T variant="callout" style={styles.legal}>
               {DISCLAIMER_1.map((part) =>
                 part.link ? (
@@ -305,6 +312,7 @@ export default function Conectar() {
 
             <Button
               label="Continuar"
+              disabled={!aiOk}
               onPress={() => {
                 setStep('banco');
                 if (!banks) loadBanks();
@@ -574,6 +582,26 @@ export default function Conectar() {
         ) : null}
       </ScrollView>
     </View>
+  );
+}
+
+/** Aviso e permissão do envio à OpenAI, em destaque e separado dos textos do Banco Central. */
+function AiConsent({ checked, onChange }: { checked: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <Plate style={styles.plate}>
+      <View style={styles.term}>
+        <Icon name="sparkle" size={16} tint={color.action} />
+        <T variant="calloutStrong" style={{ flex: 1 }}>
+          {AI_NOTICE.title}
+        </T>
+      </View>
+      <T variant="callout" tone="ink2">
+        {AI_NOTICE.text}
+      </T>
+      <Check checked={checked} onChange={onChange} label={AI_NOTICE.check}>
+        <T variant="callout">{AI_NOTICE.check}</T>
+      </Check>
+    </Plate>
   );
 }
 

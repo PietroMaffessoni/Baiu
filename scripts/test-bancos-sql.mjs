@@ -34,10 +34,12 @@ for (const f of [
   '20261023120000_polp.sql',
   '20261027120000_bancos_sem_assinatura.sql',
   '20261105120000_config.sql',
+  '20261218120000_conexao_openai.sql',
 ])
   await db.exec(read(f));
 await db.exec(read('20261027120000_bancos_sem_assinatura.sql'));
 await db.exec(read('20261105120000_config.sql'));
+await db.exec(read('20261218120000_conexao_openai.sql'));
 ok('migrações dos bancos rodam duas vezes sem erro', true);
 
 const meta = JSON.stringify({ full_name: 'Maria Silva', phone: '+5511996421873', terms_version: '2026-10-15', privacy_version: '2026-10-15', adult: true });
@@ -49,15 +51,16 @@ const as = async (uid) => {
 };
 
 await as(ana);
-ok('ligar conexão funciona', (await fails(`select public.bank_link('item-1', 'Nubank', '2026-10-23', array['ACCOUNT', 'INVESTMENTS'])`)) === null);
+ok('ligar conexão funciona', (await fails(`select public.bank_link('item-1', 'Nubank', '2026-12-18', array['ACCOUNT', 'INVESTMENTS'])`)) === null);
 ok('guarda as categorias autorizadas', (await one(`select products from public.bank_connections where item_id = 'item-1'`)).products.join() === 'ACCOUNT,INVESTMENTS');
-ok('categoria desconhecida é recusada', (await fails(`select public.bank_link('item-3', 'Itaú', '2026-10-23', array['TUDO'])`)) !== null);
-ok('ligar de novo não duplica', (await fails(`select public.bank_link('item-1', 'Nubank', '2026-10-23')`)) === null);
+ok('versão antiga do termo é recusada', /desatualizada/.test((await fails(`select public.bank_link('item-7', 'Inter', '2026-10-23')`)) ?? ''));
+ok('categoria desconhecida é recusada', (await fails(`select public.bank_link('item-3', 'Itaú', '2026-12-18', array['TUDO'])`)) !== null);
+ok('ligar de novo não duplica', (await fails(`select public.bank_link('item-1', 'Nubank', '2026-12-18')`)) === null);
 ok('versão inválida é recusada', (await fails(`select public.bank_link('item-2', 'Itaú', 'x')`)) !== null);
 ok('versão que não é a atual é recusada', (await fails(`select public.bank_link('item-2', 'Itaú', '1999-01-01')`)) !== null);
 ok('termo anterior à Polp é recusado', (await fails(`select public.bank_link('item-2', 'Itaú', '2026-10-15')`)) !== null);
-ok('identificador vazio é recusado', (await fails(`select public.bank_link('', 'Itaú', '2026-10-23')`)) !== null);
-await fails(`select public.bank_link('item-2', 'Itaú', '2026-10-23')`);
+ok('identificador vazio é recusado', (await fails(`select public.bank_link('', 'Itaú', '2026-12-18')`)) !== null);
+await fails(`select public.bank_link('item-2', 'Itaú', '2026-12-18')`);
 const mine = await one(`select count(*)::int as n from public.bank_connections`);
 ok('a pessoa vê as próprias conexões', mine.n === 2, JSON.stringify(mine));
 const cons = await one(`select count(*)::int as n from public.consents where document = 'conexao_bancaria' and revoked_at is null`);
@@ -78,15 +81,15 @@ const revoked = await one(`select count(*)::int as n from public.consents where 
 const hist = await one(`select count(*)::int as n, count(revoked_at)::int as r from public.bank_connections`);
 ok('desligar encerra a conexão e o aceite, mas guarda o histórico', after.n === 2 && hist.r === 1 && revoked.n === 1, JSON.stringify([hist, revoked]));
 ok('desligar de novo não muda a data', (await fails(`select public.bank_unlink('item-1')`)) === null);
-ok('reconectar reativa a conexão e registra novo aceite', (await fails(`select public.bank_link('item-1', 'Nubank', '2026-10-23', array['ACCOUNT'])`)) === null &&
+ok('reconectar reativa a conexão e registra novo aceite', (await fails(`select public.bank_link('item-1', 'Nubank', '2026-12-18', array['ACCOUNT'])`)) === null &&
   (await one(`select revoked_at from public.bank_connections where item_id = 'item-1'`)).revoked_at === null &&
   (await one(`select count(*)::int as n from public.consents where reference = 'item-1' and revoked_at is null`)).n === 1);
 
 await as(null);
-ok('sem login não liga conexão', (await fails(`select public.bank_link('item-9', 'X', '2026-10-23')`)) !== null);
+ok('sem login não liga conexão', (await fails(`select public.bank_link('item-9', 'X', '2026-12-18')`)) !== null);
 await db.exec(`reset role`);
 await db.exec(`set role anon`);
-ok('visitante anônimo não chama as funções', /permission denied/.test((await fails(`select public.bank_link('i', 'X', '2026-10-23')`)) ?? ''));
+ok('visitante anônimo não chama as funções', /permission denied/.test((await fails(`select public.bank_link('i', 'X', '2026-12-18')`)) ?? ''));
 ok('visitante anônimo não lê conexões', (await fails(`select * from public.bank_connections`)) !== null);
 ok('visitante anônimo não lista as conexões de todos', (await fails(`select * from public.bank_active_connections()`)) !== null);
 

@@ -55,6 +55,20 @@ export const PURPOSES = [
   'Proteção dos direitos do usuário',
 ];
 
+/**
+ * Aviso do Baiu, fora dos textos fixos do Banco Central: a Polp manda a descrição
+ * dos movimentos à OpenAI (EUA) para sugerir categorias, em toda conexão, sem opção
+ * de desligar (resposta da Polp em 17/12/2026). A Apple (regra 5.1.2(i)) pede
+ * permissão explícita antes de dados irem para uma IA de terceiros, e a LGPD
+ * (art. 33, VIII) aceita o consentimento específico e em destaque para a
+ * transferência internacional. Mudar este texto exige nova BANK_CONSENT_VERSION.
+ */
+export const AI_NOTICE = {
+  title: 'Inteligência artificial nas categorias',
+  text: 'Para sugerir a categoria de cada movimento, a Polp envia à OpenAI, empresa de inteligência artificial dos Estados Unidos, a descrição dos movimentos e o nome dos estabelecimentos. A descrição pode trazer o nome de quem enviou ou recebeu um Pix. A OpenAI não usa esses dados para treinar modelos e os guarda por no máximo 30 dias. Sem esse envio não é possível conectar bancos pelo Baiu.',
+  check: 'Autorizo esse envio à OpenAI, nos Estados Unidos',
+};
+
 /** Hoje a Polp só cria autorizações por prazo indeterminado (etapa 3.6). */
 export const TERM = 'Prazo indeterminado: até você cancelar';
 

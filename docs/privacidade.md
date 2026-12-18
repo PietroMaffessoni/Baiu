@@ -48,7 +48,7 @@ Conectar bancos é opcional. Você autoriza no Baiu e depois no app do seu banco
 
 Os dados vêm do seu banco para a Celcoin Instituição de Pagamento, autorizada pelo Banco Central e participante do Open Finance, que os recebe conforme os Termos de Uso e a Norma de Privacidade Externa dela, apresentados quando você conecta. A Polp, empresa brasileira de tecnologia, faz a ponte entre a Celcoin e o Baiu, como operadora a pedido do Baiu. Elas recebem os dados que você autorizar: contas e saldos, cartões e faturas, movimentos (valor, data e descrição) e investimentos, com o histórico que cada banco disponibiliza.
 
-Para sugerir a categoria de cada movimento e padronizar o nome dos estabelecimentos, a Polp envia à OpenAI, empresa dos Estados Unidos, a descrição dos movimentos e o nome dos estabelecimentos, como suboperadora. Isso faz parte do serviço da Polp e acontece em toda conexão. A descrição pode trazer o nome de quem enviou ou recebeu um Pix ou uma transferência, quando o banco o inclui. A Polp informa que esses dados não são usados para treinar modelos de inteligência artificial.
+Para sugerir a categoria de cada movimento e padronizar o nome dos estabelecimentos, a Polp envia à OpenAI, empresa dos Estados Unidos, a descrição dos movimentos e o nome dos estabelecimentos, como suboperadora. Isso faz parte do serviço da Polp e acontece em toda conexão. A descrição pode trazer o nome de quem enviou ou recebeu um Pix ou uma transferência, quando o banco o inclui. A Polp informa que esses dados não são usados para treinar modelos de inteligência artificial. Antes de conectar, o Baiu pede, em destaque, a sua autorização para esse envio. Sem ela, não é possível conectar bancos.
 
 Para criar a autorização, você informa o seu CPF. Ele vai para a Polp e a Celcoin, e o banco confere se é o titular da conta. O Baiu não guarda o seu CPF.
 
@@ -80,7 +80,7 @@ Saber como você conheceu o Baiu, se você responder: legítimo interesse em ent
 
 Conectar seus bancos, buscar e organizar seus dados financeiros: seu consentimento (art. 7º, I), dado no Baiu e confirmado no seu banco pelo Open Finance. Você pode revogar quando quiser.
 
-Sugestão de categorias pela Polp, com envio da descrição dos movimentos à OpenAI, nos Estados Unidos: faz parte da conexão que você autorizou (art. 7º, I). A transferência internacional segue os mecanismos do art. 33 da LGPD adotados pela Polp no contrato dela com a OpenAI. Os detalhes podem ser pedidos pelo canal do encarregado.
+Sugestão de categorias pela Polp, com envio da descrição dos movimentos à OpenAI, nos Estados Unidos: faz parte da conexão que você autorizou (art. 7º, I). A transferência internacional se apoia no seu consentimento específico, pedido em destaque na tela de conectar banco (art. 33, VIII), e nos mecanismos do art. 33 adotados pela Polp no contrato dela com a OpenAI. Os detalhes podem ser pedidos pelo canal do encarregado.
 
 Assinatura: conferir se ela está ativa, liberar as funções que dependem dela e avisar antes do fim da semana grátis: execução do contrato (art. 7º, V). O envio ao RevenueCat, nos Estados Unidos, é necessário para executar esse contrato (art. 33, IX).
 
@@ -96,7 +96,7 @@ Polp: faz a ponte com o Open Finance, como operadora, só se você conectar algu
 
 Celcoin Instituição de Pagamento: instituição autorizada pelo Banco Central que recebe os dados dos bancos pelo Open Finance, só se você conectar algum banco, conforme os Termos de Uso e a Norma de Privacidade Externa dela.
 
-OpenAI: contratada pela Polp, como suboperadora, só se você conectar algum banco. Recebe a descrição dos movimentos e o nome dos estabelecimentos para sugerir categorias, sem usá-los para treinar modelos. Fica nos Estados Unidos, o que configura transferência internacional, feita com os mecanismos do art. 33 da LGPD adotados pela Polp.
+OpenAI: contratada pela Polp, como suboperadora, só se você conectar algum banco. Recebe a descrição dos movimentos e o nome dos estabelecimentos para sugerir categorias, sem usá-los para treinar modelos. Fica nos Estados Unidos, o que configura transferência internacional, feita com o seu consentimento específico (art. 33, VIII) e com os mecanismos do art. 33 da LGPD adotados pela Polp.
 
 Provedor de envio de e-mails: recebe apenas o seu e-mail para entregar os códigos de confirmação e de recuperação de senha, como operador.
 

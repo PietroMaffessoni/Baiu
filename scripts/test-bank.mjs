@@ -165,7 +165,7 @@ const call = async (body, w = world(), e = env(), headers = {}) => {
   } catch {}
   return { status: r.status, body: json, calls: w.calls };
 };
-const START = { action: 'start', institutionId: NUBANK, cpf: CPF, consentVersion: '2026-10-23' };
+const START = { action: 'start', institutionId: NUBANK, cpf: CPF, consentVersion: '2026-12-18' };
 
 // CPF
 ok('cpf: válido com e sem pontuação', validCpf(CPF) && validCpf('52998224725'));
@@ -186,7 +186,7 @@ ok('cpf: dígito errado, repetido ou curto é recusado', !validCpf('52998224724'
   ok('start: devolve o endereço do banco', r.status === 200 && r.body.url === 'https://banco.exemplo/autorizar/c-novo' && r.body.id === 'c-novo' && r.body.name === 'Nubank' && r.body.sandbox === false);
   ok('start: autorização criada com o id da pessoa, o CPF só com números e as categorias certas', post.body.cliente_user_id === UID && post.body.cpf === '52998224725' && post.body.products.join() === 'ACCOUNT,CREDIT_CARD_ACCOUNT,INVESTMENTS' && post.body.avoidDuplicates === true);
   ok('start: sem endereço de volta configurado, não manda redirectUrl', !('redirectUrl' in post.body));
-  ok('start: registra a autorização com o login da pessoa', rpc.body.item_id === 'c-novo' && rpc.body.version === '2026-10-23' && rpc.body.institution === 'Nubank' && rpc.headers.Authorization === 'Bearer token-da-pessoa');
+  ok('start: registra a autorização com o login da pessoa', rpc.body.item_id === 'c-novo' && rpc.body.version === '2026-12-18' && rpc.body.institution === 'Nubank' && rpc.headers.Authorization === 'Bearer token-da-pessoa');
   ok('start: as chaves da Polp não vão para o app', !JSON.stringify(r.body).includes('segredo'));
   ok('start: o CPF não vai para o banco de dados do Baiu', !r.calls.filter((c) => c.url.includes('supabase')).some((c) => JSON.stringify(c.body ?? '').includes('52998224725')));
 }
@@ -239,11 +239,11 @@ ok('start: sem versão do aceite, recusa', (await call({ ...START, consentVersio
 
 // reconnect e status
 {
-  const r = await call({ action: 'reconnect', itemId: 'c-1', consentVersion: '2026-10-23' }, world({ status: 'EXPIRED' }));
+  const r = await call({ action: 'reconnect', itemId: 'c-1', consentVersion: '2026-12-18' }, world({ status: 'EXPIRED' }));
   ok('reconnect: recria a mesma autorização e devolve o novo endereço', r.status === 200 && r.body.id === 'c-1' && r.body.url === 'https://banco.exemplo/de-novo/c-1' && r.body.name === 'Nubank');
   ok('reconnect: registra o novo aceite', r.calls.some((c) => c.url.endsWith('/rpc/bank_link') && c.body.item_id === 'c-1'));
 }
-ok('reconnect: autorização de outra pessoa é recusada', (await call({ action: 'reconnect', itemId: 'c-1', consentVersion: '2026-10-23' }, world({ owner: 'outra' }))).status === 404);
+ok('reconnect: autorização de outra pessoa é recusada', (await call({ action: 'reconnect', itemId: 'c-1', consentVersion: '2026-12-18' }, world({ owner: 'outra' }))).status === 404);
 {
   const r = await call({ action: 'status', itemId: 'c-1' }, world({ status: 'AUTHORISED', execution: 'AWAITING_RESOURCES' }));
   ok('status: autorizado, com os dados ainda chegando', r.body.consent === 'AUTHORISED' && r.body.item.status === 'UPDATING' && r.body.item.name === 'Nubank');
