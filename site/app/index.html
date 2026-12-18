@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baixar o Baiu</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.png" type="image/png">
+<script>
+  // link da bio e do QR code: manda cada aparelho direto para a sua loja
+  var IOS = 'https://apps.apple.com/br/app/idSEU_ID';
+  var ANDROID = 'https://play.google.com/store/apps/details?id=com.pitroibas.baiu';
+  var ua = navigator.userAgent || '';
+  if (/android/i.test(ua)) location.replace(ANDROID);
+  else if (/iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document)) location.replace(IOS);
+  else location.replace('/#baixar');
+</script>
+</head>
+<body style="font-family:system-ui;background:#0F3238;color:#fff;display:grid;place-items:center;min-height:100vh;margin:0">
+<p>Abrindo a loja… <a style="color:#E2AE3A" href="/#baixar">Toque aqui se não abrir</a>.</p>
+</body>
+</html>

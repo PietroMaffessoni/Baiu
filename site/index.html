@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baixe o Baiu: seu dinheiro com fôlego</title>
+<meta name="description" content="O Baiu é um baiacu que enche conforme você cuida do seu dinheiro. Baixe na App Store ou no Google Play. Primeira semana grátis.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E8EEED" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B2328" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Baiu: seu dinheiro com fôlego">
+<meta property="og:description" content="Um baiacu que enche conforme você cuida do seu dinheiro. Primeira semana grátis.">
+<meta property="og:image" content="/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Quando o app estiver na App Store, troque SEU_ID pelo número do app e descomente:
+<meta name="apple-itunes-app" content="app-id=SEU_ID">
+-->
+<link rel="preload" href="/fonts/RedHatDisplay-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+@font-face{font-family:"Red Hat Display";src:url(/fonts/RedHatDisplay-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Red Hat Display";src:url(/fonts/RedHatDisplay-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Red Hat Text";src:url(/fonts/RedHatText-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Red Hat Text";src:url(/fonts/RedHatText-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+
+/* cores do guia do designer (DESIGN.md), claro e escuro */
+:root{
+  --bg:#E8EEED; --ink:#0F3238; --ink2:#44696C; --ink3:#4D7073;
+  --btn:#0F3238; --on-btn:#FFFFFF; --btn-hover:#18454C;
+  --qr:#0F3238; --puffer:#E2AE3A;
+  --shadow:15,50,56;
+  /* topo de cada captura, para a barra de status emendar na tela */
+  --top-inicio:#0F3238; --top-contas:#0F3238; --top-folego:#E8EEED;
+  --sb-folego:#0F3238;
+  --display:"Red Hat Display",system-ui,sans-serif; --text:"Red Hat Text",system-ui,sans-serif;
+  --spring:cubic-bezier(.2,.85,.25,1); /* sem rebote: amortecimento crítico */
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0B2328; --ink:#EEF4F3; --ink2:#A3BCBD; --ink3:#A3BCBD;
+    --btn:#E2AE3A; --on-btn:#0F3238; --btn-hover:#EDBB4B;
+    --qr:#0F3238; --qr-bg:#EEF4F3; --shadow:0,0,0;
+    --top-inicio:#143A41; --top-contas:#143A41; --top-folego:#0B2328;
+    --sb-folego:#EEF4F3;
+  }
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--puffer);outline-offset:4px;border-radius:999px}
+
+.page{min-height:100svh;display:grid;grid-template-rows:1fr auto}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,4vw,64px);max-width:1280px;width:100%;margin:0 auto;padding:clamp(40px,6vh,72px) clamp(24px,5vw,64px) 24px}
+
+/* coluna do texto */
+.intro{display:flex;flex-direction:column;align-items:center;text-align:center}
+.logo{display:block;width:132px;height:auto;color:var(--ink)}
+h1{margin:30px 0 0;font:700 clamp(38px,4.4vw,60px)/1.04 var(--display);letter-spacing:-.035em;text-wrap:balance}
+h1 span{display:block}
+h1 .dim{color:var(--ink2)}
+.qr{margin-top:34px;width:208px;aspect-ratio:1;color:var(--qr);background:var(--qr-bg,transparent);border-radius:28px;padding:var(--qr-pad,0)}
+@media (prefers-color-scheme:dark){.qr{--qr-pad:14px;width:236px}}
+.qr svg{width:100%;height:100%;display:block}
+.hint{margin:22px 0 0;color:var(--ink2);font-size:16px;letter-spacing:.005em}
+.hint .mobile{display:none}
+.stores{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px}
+.store{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;min-width:168px;padding:0 26px 0 22px;border-radius:28px;background:var(--btn);color:var(--on-btn);text-decoration:none;font:600 17px/1 var(--text);letter-spacing:-.005em;transition:transform .12s ease-out,background-color .2s ease}
+.store svg{width:22px;height:22px;flex:none}
+.store:hover{background:var(--btn-hover)}
+.store:active{transform:scale(.97)}
+.perks{text-wrap:balance;margin:18px 0 0;font-size:14px;color:var(--ink3)}
+.perks b{font-weight:600;color:var(--ink)}
+
+/* palco dos celulares */
+.stage{position:relative;height:clamp(520px,74vh,700px);perspective:1800px}
+.fan{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
+.device{
+  --w:clamp(230px,22vw,300px);
+  position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:9/19.64;
+  margin-left:calc(var(--w) / -2);margin-top:calc(var(--w) * -1.091);
+  container-type:inline-size;
+  border-radius:calc(var(--w) * .165);padding:calc(var(--w) * .034);
+  background:#111416;
+  box-shadow:
+    inset 0 0 0 calc(var(--w) * .011) #2A2E31,
+    inset 0 0 0 calc(var(--w) * .015) #0A0C0D,
+    0 0 0 .5px rgba(255,255,255,.08),
+    0 50px 90px -30px rgba(var(--shadow),.45),
+    0 24px 40px -24px rgba(var(--shadow),.35);
+  transform:translate3d(var(--x,0px),var(--y,0px),var(--z,0px)) rotateY(var(--ry,0deg)) rotateZ(var(--rz,0deg)) scale(var(--s,1));
+  opacity:0;
+  transition:transform 1.1s var(--spring),opacity .5s ease-out;
+}
+.device .screen{position:relative;width:100%;height:100%;border-radius:13.2cqw;overflow:hidden;background:var(--top)}
+.device .screen img{position:absolute;top:10cqw;left:0;width:100%;height:auto}
+.island{position:absolute;top:2.4cqw;left:50%;width:30cqw;height:8.4cqw;margin-left:-15cqw;border-radius:4.2cqw;background:#000;z-index:2}
+.sb{position:absolute;inset:0 0 auto 0;height:10cqw;display:flex;align-items:center;justify-content:space-between;padding:.8cqw 8cqw 0 10cqw;color:var(--sb,#fff);font:600 4.6cqw/1 -apple-system,"SF Pro Text",system-ui,sans-serif;letter-spacing:-.01em;z-index:1}
+.sb svg{height:3.6cqw;width:auto;margin-left:1.6cqw}
+.sb .icons{display:flex;align-items:center}
+.d-center{--top:var(--top-inicio);z-index:3}
+.d-left{--top:var(--top-contas);z-index:1}
+.d-right{--top:var(--top-folego);--sb:var(--sb-folego);z-index:1}
+/* empilhados no centro antes de abrir em leque */
+.d-left,.d-right{--s:.84;--z:-80px}
+.d-center{--y:24px;--s:.96}
+.ready .device{opacity:1}
+.ready .d-center{--y:0px;--s:1;transition-delay:.05s}
+.ready .d-left{--x:-62%;--y:22px;--ry:16deg;--rz:-7deg;transition-delay:.22s}
+.ready .d-right{--x:62%;--y:22px;--ry:-16deg;--rz:7deg;transition-delay:.22s}
+
+/* texto entra junto, de leve */
+.intro > *{opacity:0;transform:translateY(10px);transition:opacity .6s ease-out,transform .8s var(--spring)}
+.ready .intro > *{opacity:1;transform:none}
+.ready .intro > :nth-child(2){transition-delay:.06s}
+.ready .intro > :nth-child(3){transition-delay:.12s}
+.ready .intro > :nth-child(4){transition-delay:.16s}
+.ready .intro > :nth-child(5){transition-delay:.2s}
+.ready .intro > :nth-child(6){transition-delay:.24s}
+
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 22px;padding:20px 24px calc(22px + env(safe-area-inset-bottom));font-size:13px;color:var(--ink3)}
+footer a{text-decoration:none;padding:12px 4px;margin:-6px 0}
+footer a:hover{color:var(--ink);text-decoration:underline}
+
+/* tablet e celular: tudo numa coluna */
+@media (max-width:900px){
+  main{grid-template-columns:1fr;padding-top:max(48px,env(safe-area-inset-top));gap:8px}
+  .qr{display:none}
+  .hint{margin-top:16px}
+  .hint .desktop{display:none}
+  .hint .mobile{display:inline}
+  h1{margin-top:26px}
+  .stage{height:clamp(380px,110vw,620px);perspective:1400px}
+  .device{--w:clamp(176px,46vw,270px)}
+  .ready .d-left{--x:-56%;--y:18px}
+  .ready .d-right{--x:56%;--y:18px}
+}
+@media (max-width:400px){
+  .stores{width:100%;flex-wrap:nowrap}
+  .store{min-width:0;flex:1 1 0;padding:0 16px;gap:8px;font-size:16px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .device,.intro > *{transition:opacity .3s ease!important;transition-delay:0s!important}
+  .fan{transform:none!important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<main>
+  <div class="intro">
+    <svg class="logo" viewBox="-10 -108 294 118" role="img" aria-label="Baiu">
+      <g fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round">
+        <path d="M0 -98V0"/><circle cx="30" cy="-30" r="30"/><circle cx="119" cy="-30" r="30"/>
+        <path d="M149 -60V0"/><path d="M181 -60V0"/><path d="M213 -60V-30A30 30 0 0 0 273 -30M273 -60V0"/>
+      </g>
+      <circle cx="181" cy="-91" r="11" fill="#E2AE3A"/>
+    </svg>
+
+    <h1><span>Seu dinheiro com fôlego</span><span class="dim">começa no app.</span></h1>
+
+    <div class="qr" id="qr" role="img" aria-label="QR code para baixar o Baiu"></div>
+
+    <p class="hint">
+      <span class="desktop">Aponte a câmera do celular para baixar o Baiu.</span>
+      <span class="mobile">Escolha a loja do seu celular.</span>
+    </p>
+
+    <div class="stores" id="baixar">
+      <!-- Troque SEU_ID pelo número do app na App Store quando ele for publicado -->
+      <a class="store" data-store="ios" href="https://apps.apple.com/br/app/idSEU_ID">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.4-.6 3.1-1.5z"/></svg>
+        App Store
+      </a>
+      <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.pitroibas.baiu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.2 2.3c-.3.3-.4.7-.4 1.2v17c0 .5.1.9.4 1.2l9.6-9.7zM17 15.5 13.8 12 17 8.6l3.9 2.2c1.1.6 1.1 1.7 0 2.3zM16.4 15.9 13.8 12l-9.6 9.7c.4.4.9.4 1.6.1zM16.4 8.1 5.8 2.2c-.7-.4-1.2-.3-1.6.1l9.6 9.7z"/></svg>
+        Google Play
+      </a>
+    </div>
+
+    <p class="perks"><b>Primeira semana grátis.</b> Sem anúncios e sem rastreamento.</p>
+  </div>
+
+  <div class="stage" aria-hidden="true">
+    <div class="fan" id="fan">
+      <div class="device d-left">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="sb"><span>9:41</span><span class="icons"><svg viewBox="0 0 18 12"><path fill="currentColor" d="M1 8h3v4H1zM5.5 6h3v6h-3zM10 3.5h3V12h-3zM14.5 1h3v11h-3z"/></svg><svg viewBox="0 0 16 12"><path fill="currentColor" d="M8 2.6c2.3 0 4.4.9 5.9 2.4l1.2-1.2A10 10 0 0 0 .9 3.8L2.1 5A8.3 8.3 0 0 1 8 2.6zm0 3.4c1.4 0 2.6.5 3.5 1.4l1.2-1.2a6.6 6.6 0 0 0-9.4 0l1.2 1.2C5.4 6.5 6.6 6 8 6zm0 3.3c-.5 0-1 .2-1.3.6L8 11.2l1.3-1.3c-.3-.4-.8-.6-1.3-.6z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4z" fill="currentColor" opacity=".4"/></svg></span></div>
+          <picture>
+            <source srcset="/img/escuro-contas.webp" media="(prefers-color-scheme: dark)">
+            <img src="/img/claro-contas.webp" width="560" height="1214" alt="">
+          </picture>
+        </div>
+      </div>
+      <div class="device d-right">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="sb"><span>9:41</span><span class="icons"><svg viewBox="0 0 18 12"><path fill="currentColor" d="M1 8h3v4H1zM5.5 6h3v6h-3zM10 3.5h3V12h-3zM14.5 1h3v11h-3z"/></svg><svg viewBox="0 0 16 12"><path fill="currentColor" d="M8 2.6c2.3 0 4.4.9 5.9 2.4l1.2-1.2A10 10 0 0 0 .9 3.8L2.1 5A8.3 8.3 0 0 1 8 2.6zm0 3.4c1.4 0 2.6.5 3.5 1.4l1.2-1.2a6.6 6.6 0 0 0-9.4 0l1.2 1.2C5.4 6.5 6.6 6 8 6zm0 3.3c-.5 0-1 .2-1.3.6L8 11.2l1.3-1.3c-.3-.4-.8-.6-1.3-.6z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4z" fill="currentColor" opacity=".4"/></svg></span></div>
+          <picture>
+            <source srcset="/img/escuro-folego.webp" media="(prefers-color-scheme: dark)">
+            <img src="/img/claro-folego.webp" width="560" height="1214" alt="">
+          </picture>
+        </div>
+      </div>
+      <div class="device d-center">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="sb"><span>9:41</span><span class="icons"><svg viewBox="0 0 18 12"><path fill="currentColor" d="M1 8h3v4H1zM5.5 6h3v6h-3zM10 3.5h3V12h-3zM14.5 1h3v11h-3z"/></svg><svg viewBox="0 0 16 12"><path fill="currentColor" d="M8 2.6c2.3 0 4.4.9 5.9 2.4l1.2-1.2A10 10 0 0 0 .9 3.8L2.1 5A8.3 8.3 0 0 1 8 2.6zm0 3.4c1.4 0 2.6.5 3.5 1.4l1.2-1.2a6.6 6.6 0 0 0-9.4 0l1.2 1.2C5.4 6.5 6.6 6 8 6zm0 3.3c-.5 0-1 .2-1.3.6L8 11.2l1.3-1.3c-.3-.4-.8-.6-1.3-.6z"/></svg><svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="23" height="11" rx="3.3" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="8" rx="2" fill="currentColor"/><path d="M25 4v4c.8-.3 1.4-1.1 1.4-2S25.8 4.3 25 4z" fill="currentColor" opacity=".4"/></svg></span></div>
+          <picture>
+            <source srcset="/img/escuro-inicio.webp" media="(prefers-color-scheme: dark)">
+            <img src="/img/claro-inicio.webp" width="560" height="1214" alt="" fetchpriority="high">
+          </picture>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 Baiu</span>
+  <a href="https://github.com/PietroMaffessoni/Baiu/blob/main/docs/privacidade.md">Privacidade</a>
+  <a href="https://github.com/PietroMaffessoni/Baiu/blob/main/docs/termos.md">Termos</a>
+  <a href="https://github.com/PietroMaffessoni/Baiu/blob/main/docs/suporte.md">Suporte</a>
+</footer>
+</div>
+
+<script src="/js/qrcode.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // 1. a loja do aparelho vem primeiro
+  var ua = navigator.userAgent || '';
+  var os = /android/i.test(ua) ? 'android'
+    : (/iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document)) ? 'ios' : null;
+  if (os) {
+    var box = document.getElementById('baixar');
+    box.prepend(box.querySelector('[data-store="' + os + '"]'));
+  }
+
+  // 2. QR code de pontos, apontando para /app deste mesmo domínio (que manda cada celular para a sua loja)
+  var target = (location.protocol.indexOf('http') === 0 ? location.origin : 'https://baiu.app') + '/app';
+  try {
+    var qr = qrcode(0, 'H');
+    qr.addData(target);
+    qr.make();
+    var n = qr.getModuleCount(), pad = 1, size = n + pad * 2;
+    var finder = function (r, c) { return (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7); };
+    // espaço do Baiu no meio (o nível H aguenta perder ~30% dos pontos)
+    var hole = Math.round(n * 0.24) | 1, h0 = (n - hole) / 2, h1 = h0 + hole;
+    var inHole = function (r, c) { return r >= h0 && r < h1 && c >= h0 && c < h1; };
+    var dots = '';
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
+      if (!qr.isDark(r, c) || finder(r, c) || inHole(r, c)) continue;
+      // quadradinhos arredondados: bolinhas perfeitas falham em alguns leitores
+      dots += '<rect x="' + (c + pad + .04) + '" y="' + (r + pad + .04) + '" width=".92" height=".92" rx=".35"/>';
+    }
+    var eye = function (x, y) {
+      x += pad; y += pad;
+      return '<rect x="' + (x + .5) + '" y="' + (y + .5) + '" width="6" height="6" rx="2.2" fill="none" stroke="currentColor" stroke-width="1"/>' +
+             '<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3" rx="1.2"/>';
+    };
+    var cx = size / 2, k = (hole * 0.98) / 744;
+    var fish = '<g transform="translate(' + cx + ' ' + cx + ') scale(' + k + ') translate(-512 -505)">' +
+      '<path fill="#E2AE3A" d="M252 470C230 445 205 420 180 432C165 440 172 470 165 482C152 500 145 520 165 535C190 548 225 540 250 538Z"/>' +
+      '<path fill="#E2AE3A" d="M772 470C794 445 819 420 844 432C859 440 852 470 859 482C872 500 879 520 859 535C834 548 799 540 774 538Z"/>' +
+      '<clipPath id="qrbody"><circle cx="512" cy="512" r="268"/></clipPath>' +
+      '<circle cx="512" cy="512" r="268" fill="#E2AE3A"/>' +
+      '<path clip-path="url(#qrbody)" fill="#fff" d="M200 500Q512 640 824 500V800H200Z"/>' +
+      '<circle cx="416" cy="441" r="28" fill="#0F3238"/><circle cx="608" cy="441" r="28" fill="#0F3238"/>' +
+      '<path d="M484 486Q512 506 540 486" stroke="#0F3238" stroke-width="10" stroke-linecap="round" fill="none"/></g>';
+    document.getElementById('qr').innerHTML =
+      '<svg viewBox="0 0 ' + size + ' ' + size + '" fill="currentColor">' + dots +
+      eye(0, 0) + eye(n - 7, 0) + eye(0, n - 7) + fish + '</svg>';
+  } catch (e) {
+    document.getElementById('qr').style.display = 'none';
+  }
+
+  // 3. entrada: os três celulares saem empilhados e abrem em leque
+  requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('ready'); }); });
+
+  // 4. o leque acompanha o ponteiro devagar, sempre partindo do valor atual (interrompível)
+  var fan = document.getElementById('fan');
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var cur = { x: 0, y: 0 }, goal = { x: 0, y: 0 }, raf = 0;
+  function tick() {
+    cur.x += (goal.x - cur.x) * 0.08;
+    cur.y += (goal.y - cur.y) * 0.08;
+    fan.style.setProperty('--tilt-y', cur.x.toFixed(3) + 'deg');
+    fan.style.setProperty('--tilt-x', cur.y.toFixed(3) + 'deg');
+    raf = (Math.abs(goal.x - cur.x) > 0.01 || Math.abs(goal.y - cur.y) > 0.01) ? requestAnimationFrame(tick) : 0;
+  }
+  function aim(x, y) { goal.x = x; goal.y = y; if (!raf) raf = requestAnimationFrame(tick); }
+  window.addEventListener('pointermove', function (e) {
+    if (reduce.matches) return;
+    aim((e.clientX / innerWidth - 0.5) * 10, -(e.clientY / innerHeight - 0.5) * 6);
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', function () { aim(0, 0); });
+})();
+</script>
+</body>
+</html>
