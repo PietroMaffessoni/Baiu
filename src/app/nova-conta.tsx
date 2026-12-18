@@ -14,6 +14,7 @@ import { Plate, Rule } from '@/components/layout';
 import { Mark } from '@/components/mark';
 import { BANKS, bankById, KIND_HINT, KIND_LABEL } from '@/data/banks';
 import type { Account, AccountKind } from '@/data/types';
+import { INVEST_TAB_ENABLED } from '@/lib/features';
 import { computeFolego } from '@/lib/folego';
 import { newId } from '@/lib/ledger';
 import { brlParts } from '@/lib/money';
@@ -349,7 +350,7 @@ export default function NovaConta() {
             </Animated.View>
           </View>
           <View style={{ gap: 6 }}>
-            {kind === 'investimento' && createdId ? (
+            {kind === 'investimento' && createdId && INVEST_TAB_ENABLED ? (
               <>
                 <Button
                   label="Adicionar investimentos"

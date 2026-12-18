@@ -142,6 +142,17 @@ module.exports = async ({ page, step, go, btn, tap, radio, keys, field, text, W,
       await go('/investir');
       await noInvestTab(page);
     }, ['Saldo nas contas'], ['Constância', 'Seus investimentos']);
+    await step('22 corretora sem criar investimento: não haveria onde vê-lo', async () => {
+      await go('/contas');
+      await btn('XP, Investimentos', { wait: 900 });
+      await btn('Abrir conta', { wait: 1300 });
+    }, ['Total na corretora', 'Registrar movimento'], ['Adicionar investimento']);
+    await step('23 cadastrar corretora termina em Concluir', async () => {
+      await go('/nova-conta');
+      await tap('XP Investimentos', { wait: 300 });
+      await tap('Investimentos');
+      await btn('Adicionar conta', { wait: 1300 });
+    }, ['Conta adicionada', 'Concluir'], ['Adicionar investimentos']);
   }
   await step('27 editar movimento (mercado 1.500 → 1.200)', async () => {
     await go('/extrato');
