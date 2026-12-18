@@ -1,7 +1,6 @@
-import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Platform, Pressable, ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -22,6 +21,7 @@ import { CATEGORY, IN_CATEGORIES, METHOD_LABEL, METHODS, OUT_CATEGORIES } from '
 import type { Category, Method, Tx, TxKind } from '@/data/types';
 import { newId, validateTx } from '@/lib/ledger';
 import { close } from '@/lib/nav';
+import { success } from '@/lib/haptics';
 import { useAccountsById, useStore } from '@/store/store';
 import { T } from '@/theme/text';
 import { color, gutter, themed } from '@/theme/tokens';
@@ -118,7 +118,7 @@ export default function NovoMovimento() {
     const problem = validateTx(tx, byId);
     if (problem) return setError(problem);
     dispatch(editing ? { type: 'updateTx', tx } : { type: 'addTx', tx });
-    if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    success();
     close();
   };
 

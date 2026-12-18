@@ -1,8 +1,8 @@
-import * as Haptics from 'expo-haptics';
 import { useRef, useState } from 'react';
 import { Platform, View, type GestureResponderEvent, type ViewInstance } from 'react-native';
 
 import { color, themed } from '@/theme/tokens';
+import { tick } from '@/lib/haptics';
 
 const THUMB = 30;
 
@@ -33,7 +33,7 @@ export function Slider({ value, min, max, step, onChange, label, spoken }: Props
     const next = Math.min(max, Math.max(min, Math.round((v - min) / step) * step + min));
     if (next === last.current) return;
     last.current = next;
-    if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
+    tick();
     onChange(next);
   };
 

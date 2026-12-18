@@ -1,7 +1,7 @@
-import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { View } from 'react-native';
 
+import { close } from '@/lib/nav';
 import { color } from '@/theme/tokens';
 
 /**
@@ -10,9 +10,6 @@ import { color } from '@/theme/tokens';
  * por baixo e confere sozinha a autorização; esta tela só sai do caminho.
  */
 export default function OpenFinanceVolta() {
-  useEffect(() => {
-    if (router.canGoBack()) router.back();
-    else router.replace('/');
-  }, []);
+  useEffect(() => close(), []);
   return <View style={{ flex: 1, backgroundColor: color.bg }} />;
 }

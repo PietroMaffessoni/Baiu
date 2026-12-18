@@ -14,7 +14,7 @@ export function nextSlot(now = new Date()) {
 /** Texto da notificação, sem valores: ela aparece na tela bloqueada. */
 export function digestBody(alerts: Alert[]) {
   const first = alerts[0].push;
-  if (alerts.length === 1) return `${first} Toque para conversar com o Baiu.`;
+  if (alerts.length === 1) return `${first} Toque para ver.`;
   const more = alerts.length - 1;
   return `${first} E mais ${more} ${more === 1 ? 'coisa' : 'coisas'} para ver.`;
 }

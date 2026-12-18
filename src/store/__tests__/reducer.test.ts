@@ -167,47 +167,6 @@ describe('vencimentos', () => {
   });
 });
 
-describe('investimentos', () => {
-  const holding = {
-    id: 'h',
-    accountId: 'i',
-    name: 'CDB',
-    kind: 'CDB' as const,
-    value: 1000,
-    invested: 1000,
-    yields: [],
-    createdAt: iso(),
-  };
-
-  it('aplicar a partir de uma conta vira aporte e não deixa sobra na corretora', () => {
-    let s = reducer(start(), { type: 'addHolding', holding, origin: { type: 'conta', accountId: 'c' } });
-    expect(bal(s, 'c')).toBe(0);
-    expect(bal(s, 'i')).toBe(0);
-    expect(s.holdings[0].value).toBe(1000);
-    expect(s.txs[0].kind).toBe('transferencia');
-    s = reducer(s, { type: 'holdingValue', id: 'h', value: 1012.5, date: iso() });
-    expect(s.holdings[0].yields.at(-1)!.amount).toBe(12.5);
-  });
-
-  it('não aplica mais do que o saldo parado', () => {
-    const s = start();
-    expect(reducer(s, { type: 'addHolding', holding, origin: { type: 'saldo' } })).toBe(s);
-  });
-
-  it('resgate devolve dinheiro e reduz o custo na proporção', () => {
-    let s = reducer(start(), {
-      type: 'addHolding',
-      holding: { ...holding, value: 1200 },
-      origin: { type: 'existente' },
-    });
-    s = reducer(s, { type: 'holdingRedeem', id: 'h', amount: 600, toAccountId: 'c', date: iso() });
-    expect(s.holdings[0].value).toBe(600);
-    expect(s.holdings[0].invested).toBe(500);
-    expect(bal(s, 'c')).toBe(1600);
-    expect(bal(s, 'i')).toBe(0);
-  });
-});
-
 describe('persistência', () => {
   it('migra estados válidos e recusa formatos desconhecidos', () => {
     const demo = createDemo();

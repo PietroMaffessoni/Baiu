@@ -1,7 +1,6 @@
-import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { Platform, Pressable, useWindowDimensions, View } from 'react-native';
+import { Pressable, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -9,9 +8,10 @@ import { createDemo } from '@/data/demo';
 import { computeFolego } from '@/lib/folego';
 import { T } from '@/theme/text';
 import { color, gutter, themed } from '@/theme/tokens';
+import { impact } from '@/lib/haptics';
 import { Baiu } from './baiu/baiu';
 import { VB } from './baiu/geometry';
-import { Button, IconButton } from './button';
+import { Button } from './button';
 import { Icon } from './icon';
 import { Wordmark } from './wordmark';
 
@@ -24,9 +24,6 @@ const BREATH = [8, 34, 64, 34];
  * na conta que já existe ou explorar os dados de exemplo. Ao explorar, o Baiu
  * enche até o fôlego do exemplo antes de o app abrir.
  *
- * Revendo pelos Ajustes (`onClose`), só "Começar" anda; os outros dois botões
- * aparecem como são, sem fazer nada.
- *
  * A tela é fixa, sem rolagem: o Baiu ocupa o espaço que sobra entre o logo e o
  * texto e encolhe em telas baixas para tudo caber.
  */
@@ -34,12 +31,10 @@ export function Welcome({
   onStart,
   onSignIn,
   onExplore,
-  onClose,
 }: {
   onStart: () => void;
-  onSignIn?: () => void;
-  onExplore?: () => void;
-  onClose?: () => void;
+  onSignIn: () => void;
+  onExplore: () => void;
 }) {
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
@@ -62,7 +57,7 @@ export function Welcome({
   }, [reduce, filling]);
 
   const explore = () => {
-    if (filling || !onExplore) return;
+    if (filling) return;
     setFilling(true);
     const target = computeFolego(createDemo()).score;
     const steps = (target > 52 ? [30, 52, target] : [Math.max(12, target - 10), target]).filter((v) => v > 8);
@@ -71,10 +66,7 @@ export function Welcome({
         setTimeout(
           () => {
             setScore(v);
-            if (Platform.OS !== 'web')
-              Haptics.impactAsync(
-                i === steps.length - 1 ? Haptics.ImpactFeedbackStyle.Heavy : Haptics.ImpactFeedbackStyle.Light,
-              ).catch(() => {});
+            impact(i === steps.length - 1 ? 'heavy' : 'light');
           },
           260 + i * 380,
         ),
@@ -94,7 +86,6 @@ export function Welcome({
         <Animated.View entering={FadeIn.duration(500)}>
           <Wordmark width={82} tint={color.onDeep} />
         </Animated.View>
-        {onClose ? <IconButton icon="close" label="Fechar" onPress={onClose} tint={color.onDeep} /> : null}
       </View>
       <View style={styles.fish} onLayout={(e) => setRoom(Math.floor(e.nativeEvent.layout.height))}>
         {fishW >= 60 ? (

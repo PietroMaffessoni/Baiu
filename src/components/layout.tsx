@@ -3,7 +3,6 @@ import { StatusBar } from 'expo-status-bar';
 import { useState, type ReactNode } from 'react';
 import {
   Pressable,
-  ScrollView,
   useWindowDimensions,
   View,
   type ScrollViewProps,
@@ -112,48 +111,6 @@ export function StageScreen({ stage, compactTitle, compactRight, refreshControl,
   );
 }
 
-type ScreenProps = ScrollViewProps & {
-  title?: string;
-  subtitle?: string;
-  right?: ReactNode;
-  children: ReactNode;
-  /** Sem padding de topo (telas com fundo próprio). */
-  bare?: boolean;
-};
-
-/** Tela de aba: título grande da marca, rolagem e respiro para a barra de abas. */
-export function Screen({ title, subtitle, right, children, bare, contentContainerStyle, ...rest }: ScreenProps) {
-  const insets = useSafeAreaInsets();
-  return (
-    <ScrollView
-      style={styles.screen}
-      contentInsetAdjustmentBehavior="never"
-      contentContainerStyle={[
-        { paddingTop: bare ? 0 : insets.top + 12, paddingBottom: insets.bottom + 110 },
-        contentContainerStyle,
-      ]}
-      showsVerticalScrollIndicator={false}
-      {...rest}>
-      {title ? (
-        <View style={styles.titleRow}>
-          <View style={{ flex: 1 }}>
-            <T variant="title1" accessibilityRole="header">
-              {title}
-            </T>
-            {subtitle ? (
-              <T variant="callout" tone="ink2" style={{ marginTop: 2 }}>
-                {subtitle}
-              </T>
-            ) : null}
-          </View>
-          {right}
-        </View>
-      ) : null}
-      {children}
-    </ScrollView>
-  );
-}
-
 export function Section({
   title,
   link,
@@ -239,7 +196,6 @@ export function DemoNote() {
 }
 
 const styles = themed(() => ({
-  screen: { flex: 1, backgroundColor: color.bg },
   stageRoot: { flex: 1, backgroundColor: color.stage },
   stageScroll: { flex: 1, backgroundColor: color.stage },
   sheet: {
@@ -263,13 +219,6 @@ const styles = themed(() => ({
   },
   compactTitle: { textAlign: 'center', flexShrink: 1 },
   compactRight: { position: 'absolute', right: gutter - 8, bottom: 2, flexDirection: 'row', gap: 6 },
-  titleRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-end',
-    paddingHorizontal: gutter,
-    marginBottom: 20,
-    gap: 12,
-  },
   section: { marginTop: 32, paddingHorizontal: gutter },
   sectionHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
   link: { flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 32 },

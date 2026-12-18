@@ -1,6 +1,6 @@
 import { createAssistant, createBank, createDemo, createEmpty } from '@/data/demo';
 import { IN_CATEGORIES } from '@/data/categories';
-import type { Account, Assistant, Bill, Category, ChatMsg, Holding, Settings, State, Tx } from '@/data/types';
+import type { Account, Assistant, Bill, Category, Settings, State, Tx } from '@/data/types';
 import { ruleKey } from '@/lib/bank/categorize';
 import { mergeBankSync } from '@/lib/bank/merge';
 import type { SyncPayload } from '@/lib/bank/types';
@@ -8,14 +8,6 @@ import { computeFolego } from '@/lib/folego';
 import { addMonth } from '@/lib/dates';
 import { applyTx, newId, round2, validateTx } from '@/lib/ledger';
 import { newlyEarned } from '@/lib/seals';
-
-export type HoldingOrigin =
-  /** Já existia antes do Baiu: entra sem movimento. */
-  | { type: 'existente' }
-  /** Dinheiro parado na própria corretora. */
-  | { type: 'saldo' }
-  /** Transferência de outra conta (conta como aporte). */
-  | { type: 'conta'; accountId: string };
 
 export type Action =
   | { type: 'hydrate'; state: State }
@@ -30,15 +22,9 @@ export type Action =
   /** A pessoa corrigiu a categoria: vale para este e, aprendido, para os parecidos. */
   | { type: 'recategorize'; id: string; category: Category }
   | { type: 'confirmTxs'; ids: string[] }
-  | { type: 'chatAdd'; msgs: ChatMsg[] }
-  | { type: 'chatClear' }
-  /** Marca avisos como vistos; `toChat` entra na conversa como fala do Baiu. */
-  | { type: 'alertsSeen'; ids: string[]; toChat?: ChatMsg[] }
+  | { type: 'alertsSeen'; ids: string[] }
   | { type: 'alertsNotified'; ids: string[] }
-  | {
-      type: 'setAssistant';
-      patch: Partial<Pick<Assistant, 'consent' | 'declined' | 'pendingRevoke' | 'shareNumbers' | 'greeted'>>;
-    }
+  | { type: 'setAssistant'; patch: Partial<Pick<Assistant, 'greeted'>> }
   | { type: 'addAccount'; account: Account }
   | { type: 'updateAccount'; id: string; patch: Partial<Pick<Account, 'nickname' | 'balance' | 'dueDay' | 'limit'>> }
   | { type: 'removeAccount'; id: string }
@@ -48,16 +34,8 @@ export type Action =
   | { type: 'addBill'; bill: Bill }
   | { type: 'updateBill'; bill: Bill }
   | { type: 'removeBill'; id: string }
-  | { type: 'payBill'; id: string; accountId: string; date: string }
-  | { type: 'addHolding'; holding: Holding; origin: HoldingOrigin }
-  | { type: 'holdingValue'; id: string; value: number; date: string }
-  | { type: 'holdingApply'; id: string; amount: number; origin: HoldingOrigin; date: string }
-  | { type: 'holdingRedeem'; id: string; amount: number; toAccountId?: string; date: string }
-  | { type: 'renameHolding'; id: string; name: string; kind: Holding['kind'] }
-  | { type: 'removeHolding'; id: string };
+  | { type: 'payBill'; id: string; accountId: string; date: string };
 
-/** Conversa guardada: as últimas falas bastam para o contexto e para rolar a tela. */
-export const CHAT_LIMIT = 80;
 const MARKS_LIMIT = 200;
 
 function mark(marks: Record<string, string>, ids: string[], at: string) {
@@ -71,9 +49,6 @@ function mark(marks: Record<string, string>, ids: string[], at: string) {
   return next;
 }
 
-const validMsg = (m: ChatMsg) =>
-  !!m.id && (m.role === 'user' || m.role === 'baiu') && typeof m.text === 'string' && m.text.trim().length > 0;
-
 const byIdOf = (s: State) => new Map(s.accounts.map((a) => [a.id, a]));
 
 function withTx(s: State, tx: Tx): State {
@@ -85,45 +60,6 @@ function withoutTx(s: State, id: string): State {
   const tx = s.txs.find((t) => t.id === id);
   if (!tx) return s;
   return { ...s, txs: s.txs.filter((t) => t.id !== id), accounts: applyTx(s.accounts, tx, -1) };
-}
-
-/** Transferência para a corretora quando o dinheiro vem de outra conta. */
-function fundFromOrigin(
-  s: State,
-  investAccountId: string,
-  amount: number,
-  origin: HoldingOrigin,
-  date: string,
-  name: string,
-) {
-  if (origin.type !== 'conta') return s;
-  const tx: Tx = {
-    id: newId('t'),
-    kind: 'transferencia',
-    accountId: origin.accountId,
-    toAccountId: investAccountId,
-    amount: round2(amount),
-    description: `Aplicação em ${name}`.slice(0, 80),
-    category: 'transferencia',
-    date,
-    createdAt: new Date().toISOString(),
-  };
-  return withTx(s, tx);
-}
-
-/** O saldo parado na corretora cobre a aplicação? */
-function cashCovers(s: State, accountId: string, amount: number, origin: HoldingOrigin) {
-  if (origin.type !== 'saldo') return true;
-  const a = s.accounts.find((x) => x.id === accountId);
-  return !!a && a.balance + 0.001 >= amount;
-}
-
-function takeCash(s: State, accountId: string, amount: number, origin: HoldingOrigin): State {
-  if (origin.type === 'existente') return s;
-  return {
-    ...s,
-    accounts: s.accounts.map((a) => (a.id === accountId ? { ...a, balance: round2(a.balance - amount) } : a)),
-  };
 }
 
 function core(s: State, action: Action): State {
@@ -203,29 +139,11 @@ function core(s: State, action: Action): State {
       return { ...s, txs: s.txs.map((t) => (ids.has(t.id) && t.review ? { ...t, review: undefined } : t)) };
     }
 
-    case 'chatAdd': {
-      const msgs = action.msgs.filter(validMsg);
-      if (msgs.length === 0) return s;
-      return {
-        ...s,
-        assistant: { ...s.assistant, greeted: true, chat: [...s.assistant.chat, ...msgs].slice(-CHAT_LIMIT) },
-      };
-    }
-    case 'chatClear':
-      return { ...s, assistant: { ...s.assistant, chat: [] } };
     case 'alertsSeen': {
       const at = new Date().toISOString();
       const fresh = action.ids.filter((id) => !s.assistant.seen[id]);
       if (fresh.length === 0) return s;
-      const toChat = (action.toChat ?? []).filter(validMsg);
-      return {
-        ...s,
-        assistant: {
-          ...s.assistant,
-          seen: mark(s.assistant.seen, fresh, at),
-          chat: toChat.length ? [...s.assistant.chat, ...toChat].slice(-CHAT_LIMIT) : s.assistant.chat,
-        },
-      };
+      return { ...s, assistant: { ...s.assistant, seen: mark(s.assistant.seen, fresh, at) } };
     }
     case 'alertsNotified': {
       const fresh = action.ids.filter((id) => !s.assistant.notified[id]);
@@ -236,25 +154,9 @@ function core(s: State, action: Action): State {
       };
     }
     case 'setAssistant': {
-      const p = action.patch;
-      const consent =
-        p.consent === undefined
-          ? s.assistant.consent
-          : p.consent && typeof p.consent.version === 'string' && typeof p.consent.at === 'string'
-            ? { version: p.consent.version, at: p.consent.at }
-            : null;
-      const bool = (v: unknown, fallback: boolean) => (typeof v === 'boolean' ? v : fallback);
-      return {
-        ...s,
-        assistant: {
-          ...s.assistant,
-          consent,
-          declined: bool(p.declined, s.assistant.declined),
-          pendingRevoke: bool(p.pendingRevoke, s.assistant.pendingRevoke),
-          shareNumbers: bool(p.shareNumbers, s.assistant.shareNumbers),
-          greeted: bool(p.greeted, s.assistant.greeted),
-        },
-      };
+      const { greeted } = action.patch;
+      if (typeof greeted !== 'boolean') return s;
+      return { ...s, assistant: { ...s.assistant, greeted } };
     }
 
     case 'addAccount': {
@@ -387,87 +289,6 @@ function core(s: State, action: Action): State {
       }
       return { ...paid, bills };
     }
-
-    case 'addHolding': {
-      const h = action.holding;
-      if (!(h.value >= 0) || !(h.invested >= 0) || !h.name.trim()) return s;
-      if (!s.accounts.some((a) => a.id === h.accountId && a.kind === 'investimento')) return s;
-      if (!cashCovers(s, h.accountId, h.invested, action.origin)) return s;
-      const funded = fundFromOrigin(s, h.accountId, h.invested, action.origin, h.createdAt, h.name);
-      if (action.origin.type === 'conta' && funded === s) return s;
-      const paid = takeCash(funded, h.accountId, h.invested, action.origin);
-      return { ...paid, holdings: [...paid.holdings, { ...h, value: round2(h.value), invested: round2(h.invested) }] };
-    }
-    case 'holdingValue': {
-      return {
-        ...s,
-        holdings: s.holdings.map((h) => {
-          if (h.id !== action.id) return h;
-          const delta = round2(action.value - h.value);
-          return {
-            ...h,
-            value: round2(action.value),
-            yields: delta === 0 ? h.yields : [...h.yields, { date: action.date, amount: delta }],
-          };
-        }),
-      };
-    }
-    case 'holdingApply': {
-      const h = s.holdings.find((x) => x.id === action.id);
-      if (!h || !(action.amount > 0)) return s;
-      if (!cashCovers(s, h.accountId, action.amount, action.origin)) return s;
-      const funded = fundFromOrigin(s, h.accountId, action.amount, action.origin, action.date, h.name);
-      if (action.origin.type === 'conta' && funded === s) return s;
-      const paid = takeCash(funded, h.accountId, action.amount, action.origin);
-      return {
-        ...paid,
-        holdings: paid.holdings.map((x) =>
-          x.id === h.id
-            ? { ...x, value: round2(x.value + action.amount), invested: round2(x.invested + action.amount) }
-            : x,
-        ),
-      };
-    }
-    case 'holdingRedeem': {
-      const h = s.holdings.find((x) => x.id === action.id);
-      if (!h || !(action.amount > 0) || action.amount > h.value + 0.001) return s;
-      const share = h.value > 0 ? action.amount / h.value : 1;
-      let next: State = {
-        ...s,
-        holdings: s.holdings.map((x) =>
-          x.id === h.id
-            ? { ...x, value: round2(x.value - action.amount), invested: round2(x.invested * (1 - share)) }
-            : x,
-        ),
-        accounts: s.accounts.map((a) =>
-          a.id === h.accountId ? { ...a, balance: round2(a.balance + action.amount) } : a,
-        ),
-      };
-      if (action.toAccountId) {
-        next = withTx(next, {
-          id: newId('t'),
-          kind: 'transferencia',
-          accountId: h.accountId,
-          toAccountId: action.toAccountId,
-          amount: round2(action.amount),
-          description: `Resgate de ${h.name}`.slice(0, 80),
-          category: 'transferencia',
-          date: action.date,
-          createdAt: new Date().toISOString(),
-        });
-      }
-      return next;
-    }
-    case 'renameHolding':
-      if (!action.name.trim()) return s;
-      return {
-        ...s,
-        holdings: s.holdings.map((h) =>
-          h.id === action.id ? { ...h, name: action.name.trim().slice(0, 60), kind: action.kind } : h,
-        ),
-      };
-    case 'removeHolding':
-      return { ...s, holdings: s.holdings.filter((h) => h.id !== action.id) };
   }
 }
 

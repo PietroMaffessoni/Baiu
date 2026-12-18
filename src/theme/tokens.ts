@@ -161,18 +161,6 @@ export const font = {
   textSemi: 'RedHatText-SemiBold',
 } as const;
 
-export const space = {
-  xs: 4,
-  sm: 8,
-  md: 12,
-  lg: 16,
-  xl: 20,
-  xxl: 24,
-  x3: 32,
-  x4: 40,
-  x5: 56,
-} as const;
-
 /** Margem lateral de toda tela. */
 export const gutter = 24;
 

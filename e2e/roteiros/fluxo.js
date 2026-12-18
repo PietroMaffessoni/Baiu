@@ -1,12 +1,5 @@
-// Uso do dia a dia com uma conta real: contas, movimentos, vencimentos, investimentos e modo exemplo.
-const fs = require('fs');
-const path = require('path');
-
-// A aba Investir está escondida no lançamento (src/lib/features.ts). Com ela desligada, os passos de
-// investimento viram uma conferência de que a aba não aparece; religada, eles voltam sozinhos.
-const INVEST = /INVEST_TAB_ENABLED\s*=\s*true/.test(
-  fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'lib', 'features.ts'), 'utf8'),
-);
+// Uso do dia a dia com uma conta real: contas, movimentos, vencimentos, corretora e modo exemplo.
+// A aba Investir saiu do lançamento (as telas estão na tag antes-da-limpeza): a corretora aparece em Contas.
 const noInvestTab = async (page) => {
   const n = await page.getByText('Investir', { exact: true }).count();
   if (n) throw new Error('a aba Investir apareceu');
@@ -82,78 +75,21 @@ module.exports = async ({ page, step, go, btn, tap, radio, keys, field, text, W,
     await go('/vencimentos');
   }, ['Pago em']);
   await step('20 pagamento virou saída no extrato', () => go('/extrato'), ['Aluguel']);
-  if (INVEST) {
-    await step('21 investimento CDB R$ 600 do saldo parado', async () => {
-      await go('/investimento/novo');
-      await field('Nome do investimento').fill('CDB Liquidez');
-      await radio('CDB');
-      await radio('Saldo parado');
-      await btn('Continuar');
-      await keys('60000');
-      await btn('Salvar investimento', { wait: 1300 });
-      await go('/investir');
-    }, ['CDB Liquidez']);
-    await step('22 validação: aplicar mais que o saldo parado', async () => {
-      await go('/investimento/novo');
-      await field('Nome do investimento').fill('Tesouro');
-      await radio('Saldo parado');
-      await btn('Continuar');
-      await keys('99999');
-      await btn('Salvar investimento');
-    }, ['O saldo parado na corretora é']);
-    await step('23 investimento de outra conta R$ 1.000 (Reserva)', async () => {
-      await go('/investimento/novo');
-      await field('Nome do investimento').fill('Tesouro Selic');
-      await radio('Tesouro');
-      await radio('De outra conta');
-      await radio('Reserva');
-      await btn('Continuar');
-      await keys('100000');
-      await btn('Salvar investimento', { wait: 1300 });
-      await go('/investir');
-    }, ['Tesouro Selic', 'CDB Liquidez']);
-    await step('24 atualizar valor do CDB para R$ 650', async () => {
-      await go('/investir');
-      await tap('CDB Liquidez', { wait: 800 });
-      await btn('Atualizar valor');
-      await clearAmount();
-      await keys('65000');
-      await btn('Salvar', { wait: 1300 });
-      await go('/investir');
-    }, ['650,00']);
-    await step('25 resgatar R$ 200 do CDB para Principal', async () => {
-      await go('/investir');
-      await tap('CDB Liquidez', { wait: 800 });
-      await btn('Resgatar');
-      await radio('Principal');
-      await keys('20000');
-      await btn('Salvar', { wait: 1300 });
-      await go('/extrato');
-    }, ['Resgate de CDB Liquidez']);
-    await step('26 validação: resgatar mais do que vale', async () => {
-      await go('/investir');
-      await tap('CDB Liquidez', { wait: 800 });
-      await btn('Resgatar');
-      await keys('999999');
-      await btn('Salvar');
-    }, ['O investimento vale']);
-  } else {
-    await step('21 aba Investir escondida: a tela não abre e a barra não mostra a aba', async () => {
-      await go('/investir');
-      await noInvestTab(page);
-    }, ['Saldo nas contas'], ['Constância', 'Seus investimentos']);
-    await step('22 corretora sem criar investimento: não haveria onde vê-lo', async () => {
-      await go('/contas');
-      await btn('XP, Investimentos', { wait: 900 });
-      await btn('Abrir conta', { wait: 1300 });
-    }, ['Total na corretora', 'Registrar movimento'], ['Adicionar investimento']);
-    await step('23 cadastrar corretora termina em Concluir', async () => {
-      await go('/nova-conta');
-      await tap('XP Investimentos', { wait: 300 });
-      await tap('Investimentos');
-      await btn('Adicionar conta', { wait: 1300 });
-    }, ['Conta adicionada', 'Concluir'], ['Adicionar investimentos']);
-  }
+  await step('21 a barra não mostra a aba Investir', async () => {
+    await go('/');
+    await noInvestTab(page);
+  }, ['Saldo nas contas'], ['Constância', 'Seus investimentos']);
+  await step('22 corretora sem criar investimento: não haveria onde vê-lo', async () => {
+    await go('/contas');
+    await btn('XP, Investimentos', { wait: 900 });
+    await btn('Abrir conta', { wait: 1300 });
+  }, ['Total na corretora', 'Registrar movimento'], ['Adicionar investimento']);
+  await step('23 cadastrar corretora termina em Concluir', async () => {
+    await go('/nova-conta');
+    await tap('XP Investimentos', { wait: 300 });
+    await tap('Investimentos');
+    await btn('Adicionar conta', { wait: 1300 });
+  }, ['Conta adicionada', 'Concluir'], ['Adicionar investimentos']);
   await step('27 editar movimento (mercado 1.500 → 1.200)', async () => {
     await go('/extrato');
     await tap('Mercado do mês', { wait: 800 });
@@ -215,6 +151,5 @@ module.exports = async ({ page, step, go, btn, tap, radio, keys, field, text, W,
   await step('37 modo exemplo', () => btn('Explorar com dados de exemplo', { wait: 4500 }), ['Fôlego']);
   await step('38 exemplo: contas', () => tap('Contas', { nth: -1, wait: 900 }), ['Patrimônio líquido']);
   await step('39 exemplo: extrato', () => tap('Extrato', { nth: -1, wait: 900 }), ['Hoje']);
-  if (INVEST) await step('40 exemplo: investir', () => tap('Investir', { nth: -1, wait: 900 }), ['Constância']);
-  else await step('40 exemplo: sem a aba Investir', () => noInvestTab(page));
+  await step('40 exemplo: sem a aba Investir', () => noInvestTab(page));
 };

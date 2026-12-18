@@ -1,8 +1,7 @@
-import { router } from 'expo-router';
-
 import { Comecar } from '@/components/comecar';
+import { close } from '@/lib/nav';
 
 /** Do "Começar" das boas-vindas até o cadastro. */
 export default function ComecarScreen() {
-  return <Comecar mode="novo" onClose={() => (router.canGoBack() ? router.back() : router.replace('/boas-vindas'))} />;
+  return <Comecar onClose={() => close('/boas-vindas')} />;
 }

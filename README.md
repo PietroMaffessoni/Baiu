@@ -8,7 +8,7 @@ Versão 1.0. Para usar com dados reais é preciso criar uma conta e assinar (a p
 
 | Área | O que dá para fazer |
 | --- | --- |
-| Apresentação | No primeiro uso do aparelho, antes das boas-vindas: os números do dinheiro no Brasil (dívidas, nome negativado, reserva, assinaturas), cada um com fonte, a conta "E no seu bolso?" e o que o Baiu faz. Dados e fontes em `src/content/apresentacao.ts` |
+| Começar | Das boas-vindas ao cadastro: para quem é o app, como ele funciona, quanto escapa por mês do bolso do brasileiro, o tamanho disso na vida inteira e uma simulação com o objetivo da pessoa. Dados e fontes em `src/content/comecar.ts` |
 | Conta de usuário | Cadastro com confirmação do e-mail por código, login, recuperação de senha, edição de dados, troca de senha e exclusão da conta |
 | Bancos conectados | Open Finance pela Polp (dados recebidos pela Celcoin): contas, cartões, investimentos e movimentos entram sozinhos, já categorizados; o Baiu junta transferências entre contas próprias, reconhece salário, marca vencimentos pagos e aprende com as correções |
 | Assinatura | Primeira semana grátis e cobrança mensal pela App Store ou pelo Google Play, com o RevenueCat conferindo os recibos; cancelamento em dois toques, aviso antes da primeira cobrança e reembolso pela loja |
@@ -16,10 +16,10 @@ Versão 1.0. Para usar com dados reais é preciso criar uma conta e assinar (a p
 | Movimentos | Entradas, saídas e transferências, com categoria, forma de pagamento e data; editar e apagar |
 | Cartão | Fatura como dívida; transferir para o cartão paga a fatura |
 | Vencimentos | Boletos e contas fixas, recorrência mensal, pagamento que vira saída no extrato |
-| Investimentos | Aplicações, aportes de outra conta, atualização de valor, resgates e constância mensal |
+| Investimentos | Os da corretora conectada entram sozinhos e somam no total da conta e no Início. A aba Investir e o cadastro manual de aplicações ficaram para depois (tag `antes-da-limpeza`) |
 | Fôlego | Nota de 0 a 100 em quatro pilares, com o próximo passo em reais |
 | Selos | Carimbos por hábitos saudáveis |
-| Assistente | Conversa com o Baiu: avisos de gastos fora do normal, contas que se repetem e respostas calculadas no aparelho. A conversa com IA (Anthropic) está pronta no código, mas desligada nesta versão (`AI_ENABLED`) |
+| Avisos | O Baiu avisa no Início, um aviso por vez, quando um gasto foge do normal ou uma conta se repete (com "Criar lembrete"), tudo calculado no aparelho. A conversa com o Baiu saiu do lançamento (tag `antes-da-limpeza`) |
 | Segurança | Dados cifrados, bloqueio por Face ID ou biometria, ocultar valores, cortina no seletor de apps |
 | Lembretes | Notificação local um dia antes e no dia do vencimento, e aviso quando um gasto foge do normal, sem valores no texto |
 | Seus dados | Exportação em CSV e exclusão total |
@@ -63,17 +63,11 @@ A regra está em `src/lib/folego.ts`.
 
 Sem as chaves do RevenueCat no build, a cobrança fica desligada e o app, liberado.
 
-## Como o assistente funciona
+## Como os avisos funcionam
 
-Os avisos e as contas que se repetem são calculados no aparelho (`src/lib/assistant/insights.ts`): o Baiu agrupa gastos parecidos ("Açaí do Zé" e "Açaí Concept" viram açaí; Enel e Cemig viram conta de luz) e compara com o mês passado. Um aviso por vez vira notificação, entre 10h e 20h, sem valores.
+Os avisos e as contas que se repetem são calculados no aparelho (`src/lib/assistant/insights.ts`): o Baiu agrupa gastos parecidos ("Açaí do Zé" e "Açaí Concept" viram açaí; Enel e Cemig viram conta de luz) e compara com o mês passado. No Início aparece um aviso por vez; o que ainda não foi visto vira uma notificação, entre 10h e 20h, sem valores.
 
-A conversa responde de três jeitos:
-
-A conversa com IA está desligada nesta versão: `AI_ENABLED = false` em `src/lib/assistant/remote.ts`. Assim o app só usa o passo 1. Para religar, troque para `true`, publique a função `baiu-chat`, cadastre `ANTHROPIC_API_KEY` e devolva aos textos legais e às lojas as partes da IA.
-
-1. **Modo exemplo, IA desligada ou sem internet:** respostas prontas com os números da pessoa (`src/lib/assistant/local.ts`).
-2. **Conta com IA ligada:** a função `supabase/functions/baiu-chat` confere login, consentimento e limite diário e pergunta à IA. Vão só a pergunta, a conversa recente e o resumo de `src/lib/assistant/context.ts`.
-3. **Se a IA falhar:** volta para a resposta pronta, avisando o motivo.
+A conversa com o Baiu (respostas prontas no aparelho e IA pela função `supabase/functions/baiu-chat`) saiu do lançamento. O código do app está na tag `antes-da-limpeza`; para trazer de volta, recupere de lá as telas `baiu` e `assistente-dados`, `src/components/chat.tsx` e `src/lib/assistant/{context,local,remote,text}.ts`, cadastre `ANTHROPIC_API_KEY` e devolva aos textos legais e às lojas as partes da IA.
 
 ## Rodar no computador
 
@@ -85,7 +79,7 @@ cp .env.example .env.local   # preencha com a URL e a chave pública do Supabase
 npx expo start
 ```
 
-O servidor de contas é configurado uma vez, seguindo `supabase/LEIA-ME.md`. Para testar sem servidor, `EXPO_PUBLIC_AUTH_FAKE=1` liga um servidor falso em desenvolvimento (Expo Go) e na web; o código de confirmação é sempre 246810, a conta de teste fica guardada no aparelho, a IA responde com um texto de teste e a conexão de contas usa um banco de teste com histórico realista e a assinatura usa uma loja de teste.
+O servidor de contas é configurado uma vez, seguindo `supabase/LEIA-ME.md`. Para testar sem servidor, `EXPO_PUBLIC_AUTH_FAKE=1` liga um servidor falso em desenvolvimento (Expo Go) e na web; o código de confirmação é sempre 246810, a conta de teste fica guardada no aparelho, a conexão de contas usa um banco de teste com histórico realista e a assinatura usa uma loja de teste.
 
 O Face ID, as notificações e o cofre no Keychain precisam de um build de desenvolvimento ou de teste. No Expo Go parte disso não funciona.
 
@@ -107,7 +101,7 @@ npm run store:images   # refaz as capturas das lojas e a captura da assinatura p
 node scripts/build-legal-docs.mjs   # gera docs/privacidade.md e docs/termos.md a partir do app
 ```
 
-Os roteiros de navegador geram a versão web com o servidor, o banco, a IA e a loja falsos (`EXPO_PUBLIC_AUTH_FAKE=1`) e usam o Edge ou o Chrome instalados (outro navegador: `BAIU_BROWSER`). `npm run test:e2e -- bancos assinatura` roda só alguns; `--sem-build` reaproveita a última versão web. As falhas ficam com uma captura em `e2e/capturas/`.
+Os roteiros de navegador geram a versão web com o servidor, o banco e a loja falsos (`EXPO_PUBLIC_AUTH_FAKE=1`) e usam o Edge ou o Chrome instalados (outro navegador: `BAIU_BROWSER`). `npm run test:e2e -- bancos assinatura` roda só alguns; `--sem-build` reaproveita a última versão web. As falhas ficam com uma captura em `e2e/capturas/`.
 
 O teste de carga (`carga/`) roda as funções `bank` e `subscription` de verdade num servidor local, com o login, o banco de dados, a Polp e o RevenueCat simulados com tempos realistas, e o k6 fazendo o papel dos celulares: cada pessoa abre o app (que atualiza os bancos), às vezes abre o histórico ou a lista de bancos, e no início uma rajada abre a tela de conectar junto. No fim, mostra os tempos de cada ação e quantas chamadas cada serviço de fora recebeu, que é onde aparece o gargalo. Precisa do k6 (`winget install k6`, ou a variável `K6` com o caminho). Nada vai para a internet; para medir o servidor de verdade, combine antes com o sócio e use o ambiente de teste da Polp. O tempo médio da Polp é um chute de 220 ms até haver credencial (`CARGA_POLP_MS` muda).
 
@@ -119,11 +113,11 @@ Toda resposta das funções acima de 1 segundo vira uma linha `"alerta":"lento"`
 src/
   app/            rotas (Expo Router)
   components/     peças de interface; o mascote fica em components/baiu/
-  content/        política de privacidade e termos mostrados no app
+  content/        textos legais, licenças e os dados do Começar mostrados no app
   data/           tipos, bancos, categorias e dados de exemplo
   lib/            fôlego, saldos, vencimentos, selos, cofre cifrado, lembretes, CSV
   lib/auth/       validação do cadastro, cliente do Supabase e servidor falso para testes
-  lib/assistant/  avisos, respostas prontas, resumo enviado à IA e IA falsa para testes
+  lib/assistant/  avisos do Baiu: o que fugiu do normal, contas que se repetem e a notificação
   lib/bank/       categorias automáticas, junção dos dados do banco e banco de teste
   lib/subscription/ assinatura: lojas pelo RevenueCat, estado, avisos e loja de teste
   store/          estado do app e redutor

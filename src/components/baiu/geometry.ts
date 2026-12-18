@@ -50,9 +50,6 @@ export type Geo = {
   mouthY: number;
   fold: string;
   cheek: string;
-  /** Número na barriga. */
-  numberY: number;
-  numberSize: number;
 };
 
 export function geo(score: number): Geo {
@@ -61,7 +58,8 @@ export function geo(score: number): Geo {
   while (i < K.length - 2 && s > K[i + 1][0]) i++;
   const u = (s - K[i][0]) / (K[i + 1][0] - K[i][0]);
   const v = K[i].map((a, j) => a + (K[i + 1][j] - a) * u);
-  const [, hr, hy, br, by, ex, ey, bl, sag, fr, fy, fk, ny, fs, my] = v;
+  // as colunas 12 e 13 posicionavam o número na barriga (saiu em 18/12); ficam para a tabela seguir igual à do guia
+  const [, hr, hy, br, by, ex, ey, bl, sag, fr, fy, fk, , , my] = v;
 
   const d = by - hy;
   const q = d > Math.abs(br - hr) + 0.01 ? (br - hr) / d : null;
@@ -126,7 +124,5 @@ export function geo(score: number): Geo {
     mouthY: r1(my),
     fold: `M${r1(-half(44) + 1)} 44 q9 1 13 6 M${r1(half(44) - 1)} 44 q-9 1 -13 6 M${r1(-half(56) + 3)} 57 q6 0 9 4 M${r1(half(56) - 3)} 57 q-6 0 -9 4`,
     cheek: `M-13 ${r1(my - 6)} Q-18 ${r1(my)} -13 ${r1(my + 6)} M13 ${r1(my - 6)} Q18 ${r1(my)} 13 ${r1(my + 6)}`,
-    numberY: r1(ny + fs * 0.36),
-    numberSize: r1(fs),
   };
 }

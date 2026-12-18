@@ -111,7 +111,7 @@ Variantes do componente `T`: `display` (saldo), `hero` (título de destaque), `t
 - **Campos**: brancos, borda de linha de 1 px, raio 14, Red Hat Text 16. Ao focar, a borda fica petróleo.
 - **Escolhas** (`Chips`): brancas com borda de linha; a escolhida fica petróleo com texto branco. Sobre o palco (`onDeep`): vidro, e a escolhida branca com texto petróleo.
 - **Segmentado** (`Segmented`): o controle do iOS, trilho `surfaceHi` e a opção escolhida numa placa com sombra fina.
-- **Abas**: no Android, barra branca, e a aba ativa ganha a pílula amarela do guia; no iPhone, a barra é a do sistema (o app não pinta o fundo: no iOS 26 ela é flutuante e translúcida), com ícone e rótulo da aba ativa na cor do texto. No lançamento são três abas: Início, Contas e Extrato (Investir está desligada, ver `src/lib/features.ts`). O guia desenhou três abas diferentes, mas a navegação não mudou.
+- **Abas**: no Android, barra branca, e a aba ativa ganha a pílula amarela do guia; no iPhone, a barra é a do sistema (o app não pinta o fundo: no iOS 26 ela é flutuante e translúcida), com ícone e rótulo da aba ativa na cor do texto. No lançamento são três abas: Início, Contas e Extrato (a aba Investir saiu do lançamento; está na tag `antes-da-limpeza`). O guia desenhou três abas diferentes, mas a navegação não mudou.
 - **Avatar de banco** (`BankMark`): círculo de 40 com as iniciais, na cor de cada banco (`src/data/banks.ts`), para reconhecer a conta de relance. É a única exceção à paleta. Nunca o logo do banco.
 - **Barras**: 8 de altura, raio 4, trilha em linha. No detalhe do fôlego, cada pilar tem uma barra de dez segmentos.
 

@@ -1,4 +1,3 @@
-import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Platform, ScrollView, View } from 'react-native';
@@ -15,6 +14,7 @@ import { dueLabel, paidLabel } from '@/lib/bills';
 import { DIAS, MESES } from '@/lib/dates';
 import { isOverdue } from '@/lib/folego';
 import { close } from '@/lib/nav';
+import { success } from '@/lib/haptics';
 import { useStore } from '@/store/store';
 import { T } from '@/theme/text';
 import { color, gutter, themed } from '@/theme/tokens';
@@ -46,7 +46,7 @@ export default function VencimentoDetalhe() {
   const pay = () => {
     if (!payWith) return;
     dispatch({ type: 'payBill', id: bill.id, accountId: payWith, date: date.toISOString() });
-    if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    success();
     close();
   };
 

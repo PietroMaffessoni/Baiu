@@ -34,7 +34,7 @@ const subscribe = (l: () => void) => {
 };
 
 /** Última busca de cada conexão, para o servidor trazer só o que é novo. */
-export function sinceOf(state: State) {
+function sinceOf(state: State) {
   const since: Record<string, string> = {};
   for (const i of state.bank.items) if (i.syncedAt) since[i.id] = i.syncedAt;
   return since;

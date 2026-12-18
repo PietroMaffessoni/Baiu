@@ -3,7 +3,7 @@ import type { Account, Holding, Tx } from '@/data/types';
 /** Arredonda para centavos, evitando deriva de ponto flutuante. */
 export const round2 = (n: number) => Math.round(n * 100) / 100;
 
-export const MAX_AMOUNT = 99_999_999.99;
+const MAX_AMOUNT = 99_999_999.99;
 
 /**
  * Efeito de um fluxo no saldo guardado da conta.
@@ -31,7 +31,7 @@ export function applyTx(accounts: Account[], tx: Tx, sign: 1 | -1 = 1): Account[
   });
 }
 
-export function holdingsOf(accountId: string, holdings: Holding[]) {
+function holdingsOf(accountId: string, holdings: Holding[]) {
   return holdings.filter((h) => h.accountId === accountId);
 }
 

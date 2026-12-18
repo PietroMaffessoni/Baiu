@@ -18,7 +18,7 @@ export class SubFailure extends Error {
   }
 }
 
-export const SUB_MESSAGES: Record<SubErrorCode, string> = {
+const SUB_MESSAGES: Record<SubErrorCode, string> = {
   cancelled: '',
   pending: 'O pagamento ficou pendente. Assim que a loja confirmar, a assinatura começa.',
   network: 'Sem conexão com a internet. Confira a rede e tente de novo.',

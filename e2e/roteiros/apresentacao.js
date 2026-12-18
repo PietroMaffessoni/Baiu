@@ -78,16 +78,5 @@ module.exports = async ({ page, step, go, btn, radio, W, signup }) => {
     if ((await origem()) !== null) return false;
   });
   await step('22 os Ajustes não têm mais o atalho da apresentação', () => go('/ajustes'), ['Notificações'], ['Rever a apresentação']);
-  await step('23 a tela da apresentação continua no app', () => go('/apresentacao'), [
-    'Cuide do seu dinheiro.', 'Começar', 'Já tem uma conta?', 'Explorar com dados de exemplo',
-  ], ['Para quem é o Baiu?']);
-  await step('24 começar leva às perguntas; voltar devolve às boas-vindas', async () => {
-    await btn('Começar', { wait: 1200 });
-    await btn('Fechar', { wait: 1000 });
-  }, ['Cuide do seu dinheiro.', 'Começar'], ['Para quem é o Baiu?']);
-  await step('25 revendo, o fim só fecha', async () => {
-    await btn('Começar', { wait: 1200 });
-    await btn('Pular', { wait: 1200 });
-  }, ['O Baiu está com você', 'Fechar'], ['Criar minha conta']);
 };
 module.exports.pace = { go: 1500, btn: 700 };

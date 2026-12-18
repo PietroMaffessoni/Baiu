@@ -19,7 +19,7 @@ type FakeDb = {
   offered?: FakeSub['plan'][];
 };
 
-export const FAKE_STORE_KEY = 'baiu:fake-store';
+const FAKE_STORE_KEY = 'baiu:fake-store';
 
 const PLANS = {
   mensal: {

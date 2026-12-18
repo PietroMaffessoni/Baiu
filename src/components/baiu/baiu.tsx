@@ -1,6 +1,5 @@
-import * as Haptics from 'expo-haptics';
 import { useEffect, useId, useMemo, type ReactNode } from 'react';
-import { Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   cancelAnimation,
   Easing,
@@ -13,11 +12,12 @@ import Animated, {
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
-import Svg, { Circle, ClipPath, Defs, Ellipse, G, Path, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, ClipPath, Defs, Ellipse, G, Path } from 'react-native-svg';
 
+import { impact } from '@/lib/haptics';
 import { moodOf, type Mood } from '@/lib/folego';
 import { springs } from '@/theme/motion';
-import { color, font, mascot } from '@/theme/tokens';
+import { color, mascot } from '@/theme/tokens';
 import { baiuHeight, drawScore, FIN_PATH, geo, VB, viewBox } from './geometry';
 
 export { baiuHeight } from './geometry';
@@ -35,13 +35,11 @@ type Props = {
   /** Humor da legenda (a fala para leitores de tela usa este). */
   mood?: Mood;
   interactive?: boolean;
-  /** Mostra a nota na barriga. */
-  showScore?: boolean;
   /** Sobre fundo petróleo: espinhos brancos. */
   onDeep?: boolean;
 };
 
-export function Baiu({ score, width = 180, still, mood: forced, interactive = false, showScore, onDeep }: Props) {
+export function Baiu({ score, width = 180, still, mood: forced, interactive = false, onDeep }: Props) {
   const mood = forced ?? moodOf(score).mood;
   const reduce = useReducedMotion();
   const animate = !still && !reduce;
@@ -137,11 +135,11 @@ export function Baiu({ score, width = 180, still, mood: forced, interactive = fa
 
   const onIn = () => {
     puff.set(withSpring(1, springs.momentum));
-    if (Platform.OS !== 'web') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+    impact('medium');
   };
   const onOut = () => {
     puff.set(withSpring(0, springs.momentum));
-    if (Platform.OS !== 'web') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    impact('light');
   };
 
   const label = `Baiu, ${moodOf(score).label.toLowerCase()}. Fôlego ${score}.`;
@@ -202,17 +200,6 @@ export function Baiu({ score, width = 180, still, mood: forced, interactive = fa
             ) : (
               <Path d={g.mouth} fill="none" stroke={mascot.feature} strokeWidth={4} strokeLinecap="round" />
             )}
-            {showScore ? (
-              <SvgText
-                x={0}
-                y={g.numberY}
-                textAnchor="middle"
-                fontFamily={font.displayBold}
-                fontSize={g.numberSize}
-                fill={mascot.feature}>
-                {String(Math.round(score))}
-              </SvgText>
-            ) : null}
           </>,
         )}
         <Animated.View style={[StyleSheet.absoluteFill, eyeStyle]}>

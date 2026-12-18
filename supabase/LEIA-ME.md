@@ -24,7 +24,7 @@ O que nenhuma das duas enxerga: região, plano, modelos de e-mail, SMTP e os seg
 O Supabase cuida de quatro coisas:
 
 - **Contas.** Cadastro, login, códigos por e-mail, troca de senha e exclusão da conta.
-- **Conversa com IA (adiada).** A função `baiu-chat` leva a pergunta à Anthropic e conta as perguntas de cada pessoa no dia. **A IA está desligada no app desde 27/10/2026, para não ter esse custo no lançamento.** Tudo que fala de IA neste guia (a função `baiu-chat`, `ANTHROPIC_API_KEY`, o teste da IA e o apêndice A) fica para quando ela voltar. A migração do assistente roda do mesmo jeito.
+- **Conversa com IA (adiada).** A função `baiu-chat` leva a pergunta à Anthropic e conta as perguntas de cada pessoa no dia. **A IA está desligada no app desde 27/10/2026, para não ter esse custo no lançamento, e a tela de conversa saiu do app em 18/12/2026 (o código está na tag `antes-da-limpeza`).** Tudo que fala de IA neste guia (a função `baiu-chat`, `ANTHROPIC_API_KEY`, o teste da IA e o apêndice A) fica para quando ela voltar. A migração do assistente roda do mesmo jeito.
 - **Bancos conectados.** A função `bank` faz a ponte com a Polp, que recebe os dados pelo Open Finance por meio da Celcoin.
 - **Assinatura.** As funções conferem no RevenueCat quem assina. A função `subscription` apaga a pessoa do RevenueCat quando ela exclui a conta.
 

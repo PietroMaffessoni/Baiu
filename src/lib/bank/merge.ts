@@ -35,7 +35,7 @@ export function bankIdFor(name: string) {
   return BANK_NAMES.find(([re]) => re.test(n))?.[1] ?? 'outro';
 }
 
-export function itemStatus(s: RemoteItem['status']) {
+function itemStatus(s: RemoteItem['status']) {
   if (s === 'UPDATED') return 'ok' as const;
   if (s === 'UPDATING') return 'atualizando' as const;
   if (s === 'LOGIN_ERROR' || s === 'WAITING_USER_INPUT') return 'reconectar' as const;

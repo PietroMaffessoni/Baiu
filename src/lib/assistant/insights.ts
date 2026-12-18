@@ -10,7 +10,7 @@ import { flowsIn } from '../summary';
  * o que fugiu do normal em relação ao mês passado.
  */
 
-export type RecurringKind = 'conta' | 'fixo' | 'assinatura';
+type RecurringKind = 'conta' | 'fixo' | 'assinatura';
 type Family = { key: string; label: string; kind: RecurringKind; words: string[] };
 
 /** Contas de consumo e gastos fixos comuns no Brasil, pelos nomes que aparecem na descrição. */
@@ -265,7 +265,7 @@ export function recurring(state: State, now = new Date(), groups = expenseGroups
   return out.sort((a, b) => b.avg - a.avg);
 }
 
-export type AlertKind = 'item' | 'categoria' | 'conta' | 'ritmo' | 'recorrente';
+type AlertKind = 'item' | 'categoria' | 'conta' | 'ritmo' | 'recorrente';
 
 export type Alert = {
   /** Estável dentro do mês: o mesmo aviso não volta depois de visto. */
@@ -278,7 +278,6 @@ export type Alert = {
   push: string;
   /** Peso em reais, para ordenar. */
   impact: number;
-  ask?: string;
   bill?: BillSuggestion;
 };
 
@@ -325,7 +324,6 @@ export function buildAlerts(state: State, now = new Date()): Alert[] {
       text: `Este mês você já gastou ${brl(diff)} a mais com ${name} do que no mês passado inteiro: ${brl(thisMonth.total)} até agora, contra ${brl(prev)}.`,
       push: `Você já gastou mais com ${name} do que no mês passado inteiro.`,
       impact: diff,
-      ask: `Como posso gastar menos com ${name}?`,
     });
   }
 
@@ -354,7 +352,6 @@ export function buildAlerts(state: State, now = new Date()): Alert[] {
       text: `Com ${name} você gastou ${brl(diff)} a mais do que até o dia ${day} do mês passado: ${brl(nowSum)} contra ${brl(prevSum)}.`,
       push: `Seus gastos com ${name} estão acima do mês passado.`,
       impact: diff,
-      ask: `Onde posso economizar com ${name}?`,
     });
   }
 
@@ -376,7 +373,6 @@ export function buildAlerts(state: State, now = new Date()): Alert[] {
         text: `${r.label} subiu de ${brl(prev.total)} para ${brl(thisMonth.total)} este mês. Em um ano, são ${brl(diff * 12)} a mais.`,
         push: `${r.label} ficou mais cara este mês.`,
         impact: diff * 12,
-        ask: `Vale a pena manter ${r.label}?`,
       });
       continue;
     }
@@ -392,7 +388,6 @@ export function buildAlerts(state: State, now = new Date()): Alert[] {
       text: `${r.label} deste mês veio ${brl(diff)} acima da média dos meses anteriores: ${brl(thisMonth.total)} contra ${brl(avg)}, ${pctOf(diff / avg)} a mais.`,
       push: `${r.label} deste mês veio acima da média.`,
       impact: diff,
-      ask: `Como posso pagar menos de ${r.label.toLowerCase()}?`,
     });
   }
 
@@ -408,7 +403,6 @@ export function buildAlerts(state: State, now = new Date()): Alert[] {
       text: `Neste mês você já gastou ${pctOf(month.gastos / month.entradas)} do que entrou: ${brl(month.gastos)} de ${brl(month.entradas)}.${left > 0 ? ` Ainda faltam ${days(left)} para o mês acabar.` : ''}`,
       push: 'Seus gastos do mês já chegaram perto do que entrou.',
       impact: month.gastos - month.entradas * 0.8,
-      ask: 'O que eu faço para fechar o mês no azul?',
     });
   } else if (knowsLastMonth && prevMonth.gastos > 0 && month.gastos > prevMonth.gastos && left > 0) {
     const diff = round2(month.gastos - prevMonth.gastos);
@@ -419,7 +413,6 @@ export function buildAlerts(state: State, now = new Date()): Alert[] {
       text: `Você já gastou ${brl(month.gastos)} neste mês, ${brl(diff)} a mais do que no mês passado inteiro, e ainda faltam ${days(left)}.`,
       push: 'Você já gastou mais neste mês do que no mês passado inteiro.',
       impact: diff,
-      ask: 'Onde eu mais gastei este mês?',
     });
   }
 
@@ -438,9 +431,4 @@ export function buildAlerts(state: State, now = new Date()): Alert[] {
   }
 
   return alerts.sort((a, b) => b.impact - a.impact).slice(0, 6);
-}
-
-/** Avisos que a pessoa ainda não viu. */
-export function unseenAlerts(state: State, now = new Date()) {
-  return buildAlerts(state, now).filter((a) => !state.assistant.seen[a.id]);
 }

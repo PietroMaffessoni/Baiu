@@ -1,4 +1,3 @@
-import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
@@ -14,11 +13,11 @@ import { Plate, Rule } from '@/components/layout';
 import { Mark } from '@/components/mark';
 import { BANKS, bankById, KIND_HINT, KIND_LABEL } from '@/data/banks';
 import type { Account, AccountKind } from '@/data/types';
-import { INVEST_TAB_ENABLED } from '@/lib/features';
 import { computeFolego } from '@/lib/folego';
 import { newId } from '@/lib/ledger';
 import { brlParts } from '@/lib/money';
 import { close } from '@/lib/nav';
+import { success, tick } from '@/lib/haptics';
 import { useFolego, useStore } from '@/store/store';
 import { T } from '@/theme/text';
 import { color, currentScheme, font, gutter, radius, themed } from '@/theme/tokens';
@@ -32,10 +31,6 @@ const KINDS: { kind: AccountKind; icon: IconName }[] = [
   { kind: 'cartao', icon: 'card' },
   { kind: 'investimento', icon: 'growth' },
 ];
-
-const tick = () => {
-  if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
-};
 
 export default function NovaConta() {
   const params = useLocalSearchParams<{ kind?: string }>();
@@ -52,7 +47,6 @@ export default function NovaConta() {
   const [nick, setNick] = useState('');
   const [due, setDue] = useState(10);
   const [query, setQuery] = useState('');
-  const [createdId, setCreatedId] = useState<string | null>(null);
   const [result, setResult] = useState<{ before: number; after: number; beforeMood: string; afterMood: string } | null>(
     null,
   );
@@ -82,8 +76,7 @@ export default function NovaConta() {
     const after = computeFolego({ ...state, accounts: [...state.accounts, account] });
     setResult({ before: folego.score, after: after.score, beforeMood: folego.mood.label, afterMood: after.mood.label });
     dispatch({ type: 'addAccount', account });
-    setCreatedId(account.id);
-    if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    success();
     setStep('pronto');
   };
 
@@ -350,20 +343,8 @@ export default function NovaConta() {
             </Animated.View>
           </View>
           <View style={{ gap: 6 }}>
-            {kind === 'investimento' && createdId && INVEST_TAB_ENABLED ? (
-              <>
-                <Button
-                  label="Adicionar investimentos"
-                  onPress={() => router.replace({ pathname: '/investimento/novo', params: { accountId: createdId } })}
-                />
-                <Button label="Depois" kind="quiet" onPress={() => close()} />
-              </>
-            ) : (
-              <>
-                <Button label="Concluir" onPress={() => close()} />
-                <Button label="Adicionar outra conta" kind="quiet" onPress={restart} />
-              </>
-            )}
+            <Button label="Concluir" onPress={() => close()} />
+            <Button label="Adicionar outra conta" kind="quiet" onPress={restart} />
           </View>
         </Animated.View>
       )}

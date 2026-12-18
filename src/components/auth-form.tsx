@@ -1,13 +1,13 @@
-import { router } from 'expo-router';
 import { forwardRef, useState, type ReactNode } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, TextInput, View, type TextInputInstance, type TextInputProps } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { passwordRules, passwordStrength, STRENGTH_LABEL } from '@/lib/auth/validation';
+import { tick } from '@/lib/haptics';
+import { close } from '@/lib/nav';
 import { T } from '@/theme/text';
 import { color, currentScheme, font, gutter, radius, themed } from '@/theme/tokens';
 import { Icon } from './icon';
-import { tick } from './keypad';
 
 /** Tela de formulário de conta: rola, foge do teclado e tem o "Voltar" no topo. */
 export function AuthScreen({
@@ -31,7 +31,7 @@ export function AuthScreen({
         contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: insets.bottom + 32, paddingHorizontal: gutter }}>
         {back ? (
           <Pressable
-            onPress={() => (onBack ? onBack() : router.canGoBack() ? router.back() : router.replace('/boas-vindas'))}
+            onPress={() => (onBack ? onBack() : close('/boas-vindas'))}
             hitSlop={12}
             style={styles.back}
             accessibilityRole="button"

@@ -1,5 +1,5 @@
 import { createAssistant, createBank, DEFAULT_SETTINGS } from '@/data/demo';
-import type { Assistant, Bank, BankItem, ChatMsg, State } from '@/data/types';
+import type { Assistant, Bank, BankItem, State } from '@/data/types';
 
 /**
  * Normaliza o que veio do disco. Campos novos ganham valor padrão; formatos
@@ -28,32 +28,18 @@ export function migrate(raw: unknown): State | null {
   };
 }
 
-const isRecord = (v: unknown): v is Record<string, string> => !!v && typeof v === 'object' && !Array.isArray(v);
+/** Um objeto simples (não lista), como os mapas de id guardados no estado. */
+const isMap = <V>(v: unknown): v is Record<string, V> => !!v && typeof v === 'object' && !Array.isArray(v);
 
 function migrateAssistant(raw: Partial<Assistant> | undefined): Assistant {
-  const base = createAssistant();
-  if (!raw || typeof raw !== 'object') return base;
-  const consent =
-    raw.consent && typeof raw.consent.version === 'string' && typeof raw.consent.at === 'string' ? raw.consent : null;
-  const chat = Array.isArray(raw.chat)
-    ? raw.chat.filter(
-        (m): m is ChatMsg =>
-          !!m && typeof m.id === 'string' && typeof m.text === 'string' && (m.role === 'user' || m.role === 'baiu'),
-      )
-    : [];
+  if (!raw || typeof raw !== 'object') return createAssistant();
+  // campos da conversa com IA, que saiu do app, ficam para trás
   return {
-    consent,
-    declined: !!raw.declined,
-    pendingRevoke: !!raw.pendingRevoke,
-    shareNumbers: typeof raw.shareNumbers === 'boolean' ? raw.shareNumbers : base.shareNumbers,
     greeted: !!raw.greeted,
-    chat,
-    seen: isRecord(raw.seen) ? raw.seen : {},
-    notified: isRecord(raw.notified) ? raw.notified : {},
+    seen: isMap<string>(raw.seen) ? raw.seen : {},
+    notified: isMap<string>(raw.notified) ? raw.notified : {},
   };
 }
-
-const isFlags = (v: unknown): v is Record<string, true> => !!v && typeof v === 'object' && !Array.isArray(v);
 
 function migrateBank(raw: Partial<Bank> | undefined): Bank {
   const base = createBank();
@@ -65,8 +51,8 @@ function migrateBank(raw: Partial<Bank> | undefined): Bank {
     : [];
   return {
     items,
-    ignored: isFlags(raw.ignored) ? raw.ignored : {},
-    hiddenAccounts: isFlags(raw.hiddenAccounts) ? raw.hiddenAccounts : {},
-    rules: isRecord(raw.rules) ? (raw.rules as Bank['rules']) : {},
+    ignored: isMap<true>(raw.ignored) ? raw.ignored : {},
+    hiddenAccounts: isMap<true>(raw.hiddenAccounts) ? raw.hiddenAccounts : {},
+    rules: isMap<Bank['rules'][string]>(raw.rules) ? raw.rules : {},
   };
 }

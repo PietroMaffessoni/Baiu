@@ -1,7 +1,6 @@
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
 import { Platform } from 'react-native';
 
-import { INVEST_TAB_ENABLED } from '@/lib/features';
 import { color, font } from '@/theme/tokens';
 
 /**
@@ -38,10 +37,6 @@ export default function AppTabs() {
           sf={{ default: 'list.bullet.rectangle', selected: 'list.bullet.rectangle.fill' }}
           md="receipt_long"
         />
-      </NativeTabs.Trigger>
-      <NativeTabs.Trigger name="investir" hidden={!INVEST_TAB_ENABLED}>
-        <NativeTabs.Trigger.Label>Investir</NativeTabs.Trigger.Label>
-        <NativeTabs.Trigger.Icon sf="chart.line.uptrend.xyaxis" md="trending_up" />
       </NativeTabs.Trigger>
     </NativeTabs>
   );

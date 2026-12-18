@@ -1,9 +1,9 @@
-import * as Haptics from 'expo-haptics';
 import type { ReactNode } from 'react';
-import { ActivityIndicator, Platform, View, type StyleProp, type ViewStyle } from 'react-native';
+import { ActivityIndicator, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { T } from '@/theme/text';
 import { color, currentScheme, radius, themed } from '@/theme/tokens';
+import { tick } from '@/lib/haptics';
 import { Icon, type IconName } from './icon';
 import { PressableScale } from './pressable-scale';
 
@@ -30,7 +30,7 @@ export function Button({ label, onPress, kind = 'primary', icon, disabled, loadi
       accessibilityState={{ disabled: !!disabled, busy: !!loading }}
       disabled={disabled || loading}
       onPress={() => {
-        if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
+        tick();
         onPress?.();
       }}
       android_ripple={{ color: ripple(kind), borderless: false }}

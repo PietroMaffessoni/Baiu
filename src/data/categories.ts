@@ -1,5 +1,5 @@
 import type { IconName } from '@/components/icon';
-import type { Category, HoldingKind, InCategory, Method, OutCategory } from './types';
+import type { Category, InCategory, Method, OutCategory } from './types';
 
 export const CATEGORY: Record<Category, { label: string; icon: IconName }> = {
   mercado: { label: 'Mercado', icon: 'basket' },
@@ -59,16 +59,3 @@ export const METHOD_LABEL: Record<Method, string> = {
 };
 
 export const METHODS: Method[] = ['pix', 'debito', 'boleto', 'ted', 'dinheiro'];
-
-export const HOLDING_KINDS: HoldingKind[] = [
-  'Tesouro',
-  'CDB',
-  'LCI/LCA',
-  'Fundo',
-  'FII',
-  'ETF',
-  'Ações',
-  'Cripto',
-  'Previdência',
-  'Outro',
-];

@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
@@ -6,6 +6,7 @@ import { AuthScreen, Field, FormError, FormNote, PasswordChecklist, PasswordFiel
 import { Button } from '@/components/button';
 import { AuthFailure, authMessage } from '@/lib/auth';
 import { checkEmail, checkPassword, cleanCode, normalizeEmail, OTP_LENGTH, passwordProblem } from '@/lib/auth/validation';
+import { close } from '@/lib/nav';
 import { useAuth } from '@/store/auth';
 
 const RESEND_AFTER = 60;
@@ -77,8 +78,7 @@ export default function RecuperarSenha() {
 
   const leave = async () => {
     if (recovering) await cancelReset();
-    if (router.canGoBack()) router.back();
-    else router.replace('/entrar');
+    close('/entrar');
   };
 
   if (step === 'email') {

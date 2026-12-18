@@ -33,10 +33,6 @@ export function brlParts(value: number) {
   };
 }
 
-export function pct(value: number, digits = 1) {
-  return `${(value * 100).toFixed(digits).replace('.', ',')}%`;
-}
-
 export const HIDDEN = `R$${NBSP}••••`;
 
 /** O número grande da Palco: reais e centavos em pedaços, para os centavos saírem menores. */
@@ -44,4 +40,9 @@ export function bigMoneyText(value: number, hidden: boolean): { main: string; ce
   if (hidden) return { main: HIDDEN, cents: null };
   const p = brlParts(value);
   return { main: `${p.negative ? MINUS : ''}R$${NBSP}${p.int}`, cents: `,${p.cents}` };
+}
+
+/** Com "Ocultar valores" ligado, esconde os reais que aparecem no meio de um texto. */
+export function maskValues(text: string) {
+  return text.replace(/[−-]?R\$\s?\d[\d.]*(,\d{2})?/g, HIDDEN);
 }

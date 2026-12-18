@@ -1,5 +1,5 @@
-// Os avisos do Baiu no Início, calculados no aparelho. A conversa saiu do app (a tela /baiu fica no
-// código para voltar depois): nenhum convite para conversar pode aparecer, e nada vai para a IA.
+// Os avisos do Baiu no Início, calculados no aparelho. A conversa saiu do app (está na tag
+// antes-da-limpeza): nenhum convite para conversar pode aparecer, e o app não tem mais cliente de IA para a conversa.
 const CHAT = ['Conversar com o Baiu', 'Conversar sobre isso', 'converse com o Baiu'];
 
 module.exports = async ({ page, step, go, btn, text, W, signup }) => {
@@ -36,9 +36,5 @@ module.exports = async ({ page, step, go, btn, text, W, signup }) => {
   await step('09 ajustes: avisos em Notificações, sem assistente', () => go('/ajustes'), [
     'Notificações', 'Avisar vencimentos', 'Avisos de gastos',
   ], ['Assistente', 'Conversa com IA', 'Usar meus números', 'O que o Baiu envia', 'Rever a apresentação', ...CHAT]);
-  await step('10 nada foi para a IA', async () => {
-    const db = await page.evaluate(() => JSON.parse(localStorage.getItem('baiu:fake-ai') || '{"count":0}'));
-    if (db.consented || db.count) throw new Error('a IA foi usada: ' + JSON.stringify(db));
-  });
 };
 module.exports.pace = { go: 1300, btn: 600 };

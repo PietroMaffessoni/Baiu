@@ -45,7 +45,7 @@ export function flowsIn(state: State, period: { start: Date; end: Date }) {
   return { entradas: round2(entradas), gastos: round2(gastos), aportes: round2(aportes), guardado: round2(guardado) };
 }
 
-export function balances(state: State) {
+function balances(state: State) {
   const sum = (kind: Account['kind']) =>
     round2(state.accounts.filter((a) => a.kind === kind).reduce((n, a) => n + accountTotal(a, state.holdings), 0));
   const corrente = sum('corrente');
@@ -104,17 +104,4 @@ export function monthlyAportes(state: State, now = new Date(), months = 12) {
     const p = monthPeriod(i - (months - 1), now);
     return { period: p, value: flowsIn(state, p).aportes };
   });
-}
-
-/** Rendimento registrado nos ativos durante o mês atual. */
-export function monthYield(state: State, now = new Date()) {
-  const p = monthPeriod(0, now);
-  let total = 0;
-  for (const h of state.holdings) {
-    for (const y of h.yields) {
-      const d = new Date(y.date);
-      if (d >= p.start && d < p.end) total += y.amount;
-    }
-  }
-  return round2(total);
 }

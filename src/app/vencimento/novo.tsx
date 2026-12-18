@@ -1,4 +1,3 @@
-import * as Haptics from 'expo-haptics';
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Platform, Pressable, ScrollView, Switch, View } from 'react-native';
@@ -8,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/components/button';
 import { AccountChips, CategoryGrid, DateField, FieldLabel, ModalHeader, TextField } from '@/components/form';
 import { AmountDisplay, Keypad, useCents } from '@/components/keypad';
+import { success } from '@/lib/haptics';
 import { withoutCurtain } from '@/components/lock-gate';
 import { OUT_CATEGORIES } from '@/data/categories';
 import type { Bill, OutCategory } from '@/data/types';
@@ -66,7 +66,7 @@ export default function NovoVencimento() {
       createdAt: existing?.createdAt ?? new Date().toISOString(),
     };
     dispatch(editing ? { type: 'updateBill', bill } : { type: 'addBill', bill });
-    if (Platform.OS !== 'web') Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    success();
     // o pedido de permissão aparece na hora em que faz sentido: ao criar o primeiro lembrete
     if (!editing && state.settings.reminders) await withoutCurtain(() => remindersAllowed(true)).catch(() => false);
     close();

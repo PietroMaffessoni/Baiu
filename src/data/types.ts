@@ -20,7 +20,7 @@ export type Account = {
   createdAt: string;
 };
 
-export type AccountLink = {
+type AccountLink = {
   /** Conexão (item) no provedor. */
   item: string;
   /** Conta no provedor. Para a carteira de investimentos: `inv:<item>`. */
@@ -97,6 +97,11 @@ export type Bill = {
 export type HoldingKind =
   'Tesouro' | 'CDB' | 'LCI/LCA' | 'Fundo' | 'FII' | 'ETF' | 'Ações' | 'Cripto' | 'Previdência' | 'Outro';
 
+/**
+ * Um investimento da corretora conectada. Hoje só o valor aparece (no total da conta); o resto
+ * fica guardado a cada atualização para a aba Investir, que volta depois: o histórico de
+ * rendimentos não pode ser buscado de novo no banco.
+ */
 export type Holding = {
   id: string;
   accountId: string;
@@ -113,7 +118,7 @@ export type Holding = {
   createdAt: string;
 };
 
-export type BankItemStatus = 'ok' | 'atualizando' | 'reconectar' | 'erro';
+type BankItemStatus = 'ok' | 'atualizando' | 'reconectar' | 'erro';
 
 /** Uma conexão com um banco ou corretora. */
 export type BankItem = {
@@ -155,33 +160,10 @@ export type Settings = {
 /** Sugestão de vencimento que o Baiu tira de uma conta que se repete. */
 export type BillSuggestion = { title: string; amount: number; category: OutCategory; day: number };
 
-export type ChatMsg = {
-  id: string;
-  role: 'user' | 'baiu';
-  text: string;
-  at: string;
-  /**
-   * De onde veio a fala do Baiu: 'ia' (inteligência artificial), 'pronta'
-   * (respondida no aparelho), 'aviso' (algo que o Baiu notou nos gastos).
-   */
-  source?: 'ia' | 'pronta' | 'aviso';
-  /** Pergunta sugerida para continuar a conversa. */
-  ask?: string;
-  bill?: BillSuggestion;
-};
-
+/** Os avisos do Baiu no Início. */
 export type Assistant = {
-  /** Consentimento para a conversa com IA (LGPD): versão do texto aceito e data. */
-  consent: { version: string; at: string } | null;
-  /** A pessoa disse "agora não" para a IA; o convite fica discreto. */
-  declined: boolean;
-  /** Revogação feita sem internet, ainda não registrada no servidor. */
-  pendingRevoke: boolean;
-  /** Manda o resumo dos números junto com a pergunta. */
-  shareNumbers: boolean;
   /** Já viu a apresentação do Baiu no início. */
   greeted: boolean;
-  chat: ChatMsg[];
   /** Avisos já vistos no app: id -> data. */
   seen: Record<string, string>;
   /** Avisos já mandados por notificação: id -> data. */
@@ -200,7 +182,7 @@ export type State = {
   holdings: Holding[];
   /** Bancos conectados pelo Open Finance e o que o Baiu aprendeu com eles. */
   bank: Bank;
-  /** O Baiu assistente: conversa, avisos e consentimento da IA. */
+  /** Os avisos do Baiu: apresentação, vistos e já notificados. */
   assistant: Assistant;
   /** Selos conquistados: id -> data ISO. Selo carimbado não some. */
   seals: Record<string, string>;

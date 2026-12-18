@@ -1,7 +1,6 @@
-import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Platform, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
+import { Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, FadeInDown, useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -23,11 +22,11 @@ import { ESCAPE_MEDIO, JUROS_POR_SEGUNDO, projection, saveOrigin, savingsValue }
 import { brl } from '@/lib/money';
 import { T } from '@/theme/text';
 import { color, gutter, radius, themed } from '@/theme/tokens';
+import { impact, tick } from '@/lib/haptics';
 import { Baiu, baiuHeight } from './baiu/baiu';
 import { BankMark } from './bank-mark';
 import { Button, IconButton } from './button';
 import { Icon, type IconName } from './icon';
-import { tick } from './keypad';
 import { Slider } from './slider';
 
 type StepId =
@@ -102,19 +101,8 @@ const count = (n: number) => n.toLocaleString('pt-BR');
  * bolso do adulto brasileiro, diz a idade e vê o tamanho disso na vida inteira, em
  * coisas e na poupança. Aí vêm os dados de que ela não está sozinha e de que
  * não é culpa dela, e uma simulação com o objetivo dela. No fim, o Baiu enche.
- *
- * `rever`: aberto pelos Ajustes, termina fechando e não guarda nada.
- * `onBack`: para onde volta o primeiro passo (sem ele, fecha).
  */
-export function Comecar({
-  mode,
-  onClose,
-  onBack,
-}: {
-  mode: 'novo' | 'rever';
-  onClose: () => void;
-  onBack?: () => void;
-}) {
+export function Comecar({ onClose }: { onClose: () => void }) {
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const [index, setIndex] = useState(0);
@@ -134,21 +122,20 @@ export function Comecar({
   const score = SCORE[step];
 
   useEffect(() => {
-    if (final && Platform.OS !== 'web') Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {});
+    if (final) impact('heavy');
   }, [final]);
 
   const ready = step === 'para' ? !!para : step === 'origem' ? !!origem : step === 'objetivo' ? !!objetivo : true;
 
   const next = () => {
-    if (step === 'origem' && origem && mode === 'novo') saveOrigin(origem);
+    if (step === 'origem' && origem) saveOrigin(origem);
     if (final) {
-      if (mode === 'rever') onClose();
-      else router.push('/cadastro');
+      router.push('/cadastro');
       return;
     }
     setIndex((i) => i + 1);
   };
-  const back = () => (index === 0 ? (onBack ?? onClose)() : setIndex((i) => i - 1));
+  const back = () => (index === 0 ? onClose() : setIndex((i) => i - 1));
 
   // em telas baixas o Baiu encolhe para o texto caber
   const avail = height - insets.top - insets.bottom;
@@ -385,40 +372,29 @@ export function Comecar({
           ) : null}
 
           {step === 'fim' ? (
-            mode === 'novo' ? (
-              <>
-                <T variant="title1" accessibilityRole="header">
-                  Comece hoje a ver para onde vai o seu dinheiro
-                </T>
-                <T variant="body" tone="ink2">
-                  Crie sua conta e use o Baiu por uma semana, de graça. Depois, a assinatura é cobrada pela loja do seu
-                  celular, e você cancela quando quiser.
-                </T>
-                <T variant="callout" tone="action">
-                  {`Em média, escapam ${reais(escape)} por mês ${quem}. Com o Baiu, você vê para onde vai ${casa ? 'o da sua' : 'o seu'}.`}
-                </T>
-              </>
-            ) : (
-              <>
-                <T variant="title1" accessibilityRole="header">
-                  O Baiu está com você
-                </T>
-                <T variant="body" tone="ink2">
-                  Cada movimento que você vê é dinheiro que para de escapar sem você saber.
-                </T>
-              </>
-            )
+            <>
+              <T variant="title1" accessibilityRole="header">
+                Comece hoje a ver para onde vai o seu dinheiro
+              </T>
+              <T variant="body" tone="ink2">
+                Crie sua conta e use o Baiu por uma semana, de graça. Depois, a assinatura é cobrada pela loja do seu
+                celular, e você cancela quando quiser.
+              </T>
+              <T variant="callout" tone="action">
+                {`Em média, escapam ${reais(escape)} por mês ${quem}. Com o Baiu, você vê para onde vai ${casa ? 'o da sua' : 'o seu'}.`}
+              </T>
+            </>
           ) : null}
         </Animated.View>
 
         <View style={{ flex: 1, minHeight: 24 }} />
         <View style={{ gap: 8 }}>
           <Button
-            label={final ? (mode === 'novo' ? 'Criar minha conta' : 'Fechar') : 'Continuar'}
+            label={final ? 'Criar minha conta' : 'Continuar'}
             onPress={next}
             disabled={!ready}
           />
-          {final && mode === 'novo' ? (
+          {final ? (
             <Button label="Já tenho conta" kind="quiet" onPress={() => router.push('/entrar')} />
           ) : null}
         </View>

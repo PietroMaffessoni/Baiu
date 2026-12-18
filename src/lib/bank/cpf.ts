@@ -1,5 +1,5 @@
 /** Só os números do CPF. */
-export const cpfDigits = (raw: string) => raw.replace(/\D/g, '').slice(0, 11);
+const cpfDigits = (raw: string) => raw.replace(/\D/g, '').slice(0, 11);
 
 /** 000.000.000-00, conforme a pessoa digita. */
 export function formatCpf(raw: string) {

@@ -60,8 +60,7 @@
     "conferir": "node scripts/conferir-servidor.mjs",
     "test:carga": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON carga/rodar.mjs",
     "test:e2e": "node e2e/run.js",
-    "store:images": "node e2e/capturas-lojas.js",
-    "capturas:palco": "node e2e/capturas-palco.js"
+    "store:images": "node e2e/capturas-lojas.js"
   },
   "private": true,
   "jest": {

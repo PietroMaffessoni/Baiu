@@ -20,7 +20,7 @@ export function moodOf(score: number): (typeof MOODS)[number] {
 
 export type PillarKey = 'fluxo' | 'reserva' | 'emdia' | 'constancia';
 
-export type Pillar = {
+type Pillar = {
   key: PillarKey;
   title: string;
   rule: string;

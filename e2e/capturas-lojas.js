@@ -6,14 +6,10 @@
 // As telas usam os dados de exemplo do app; bancos conectados e assinatura usam o banco e a loja de teste.
 // Saída: store/imagens/app-store (1320 × 2868), store/imagens/google-play (1080 × 1920, banner e ícone)
 // e store/imagens/revisao-assinatura.png, a captura da tela de assinatura que a Apple pede na revisão.
-const { spawnSync } = require('child_process');
 const fs = require('fs');
-const http = require('http');
 const path = require('path');
-const { BASE, PORT, launch, newPhone, tools } = require('./lib');
+const { BASE, ROOT, launch, newPhone, prepareWeb, serveWeb, tools } = require('./lib');
 
-const ROOT = path.resolve(__dirname, '..');
-const WEB = path.join(__dirname, '.web');
 const RAW = path.join(__dirname, 'capturas', 'lojas');
 // Data fixa: as imagens não mudam com o dia.
 const DIA = new Date('2026-11-10T12:00:00-03:00');
@@ -31,30 +27,6 @@ const SHOTS = [
   ['extrato', 'Veja para onde foi', 'O extrato do mês, dia a dia.'],
   ['vencimentos', 'Nenhum vencimento esquecido', 'Lembrete um dia antes e no dia.'],
 ];
-
-function build() {
-  console.log('Gerando a versão web de teste...');
-  const r = spawnSync(`npx expo export --platform web --output-dir "${WEB}" --clear`, {
-    cwd: ROOT,
-    stdio: ['ignore', 'ignore', 'inherit'],
-    shell: true,
-    env: { ...process.env, EXPO_PUBLIC_AUTH_FAKE: '1', CI: '1' },
-  });
-  if (r.status !== 0) throw new Error('expo export falhou');
-}
-
-function serve(root) {
-  const types = { '.js': 'application/javascript', '.html': 'text/html', '.css': 'text/css', '.png': 'image/png', '.ttf': 'font/ttf', '.json': 'application/json' };
-  return new Promise((resolve) => {
-    const server = http.createServer((req, res) => {
-      let f = path.join(root, decodeURIComponent(req.url.split('?')[0]));
-      if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(root, 'index.html');
-      res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream' });
-      fs.createReadStream(f).pipe(res);
-    });
-    server.listen(PORT, () => resolve(server));
-  });
-}
 
 /** Captura as telas cruas, no tamanho de um iPhone (393 × 852 pontos, 3x). */
 async function captureRaw(browser) {
@@ -223,8 +195,8 @@ async function compose(browser) {
 
 (async () => {
   const args = process.argv.slice(2);
-  if (!args.includes('--sem-build') || !fs.existsSync(path.join(WEB, 'index.html'))) build();
-  const server = await serve(WEB);
+  prepareWeb(args);
+  const server = await serveWeb();
   const browser = await launch();
   try {
     if (!args.includes('--so-montar')) await captureRaw(browser);

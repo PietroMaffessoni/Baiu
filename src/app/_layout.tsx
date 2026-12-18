@@ -166,8 +166,6 @@ function Screens({
               <Stack.Screen name="vencimentos" options={{ ...pushedHeader, title: 'Vencimentos' }} />
               <Stack.Screen name="selos" options={{ ...pushedHeader, title: 'Selos' }} />
               <Stack.Screen name="ajustes" options={{ ...pushedHeader, title: 'Ajustes' }} />
-              <Stack.Screen name="baiu" />
-              <Stack.Screen name="assistente-dados" options={sheet} />
               <Stack.Screen name="conectar" options={modal} />
               <Stack.Screen name="bancos" options={{ ...pushedHeader, title: 'Bancos conectados' }} />
               <Stack.Screen name="autorizacao/[id]" options={{ ...pushedHeader, title: 'Autorização' }} />
@@ -177,13 +175,9 @@ function Screens({
               <Stack.Screen name="conta-editar" options={modal} />
               <Stack.Screen name="movimento/novo" options={modal} />
               <Stack.Screen name="vencimento/novo" options={modal} />
-              <Stack.Screen name="investimento/novo" options={modal} />
-              <Stack.Screen name="investimento/operacao" options={modal} />
               <Stack.Screen name="movimento/[id]" options={sheet} />
               <Stack.Screen name="vencimento/[id]" options={sheet} />
-              <Stack.Screen name="investimento/[id]" options={sheet} />
               <Stack.Screen name="folego" options={sheet} />
-              <Stack.Screen name="apresentacao" options={{ animation: 'fade' }} />
             </Stack.Protected>
             <Stack.Protected guard={outdated} redirectTo={inApp ? '/' : '/boas-vindas'}>
               <Stack.Screen name="novos-termos" options={{ animation: 'fade' }} />

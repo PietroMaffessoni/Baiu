@@ -1,6 +1,8 @@
-// Peças comuns dos roteiros de navegador: abre o navegador, navega e confere o texto da tela.
+// Peças comuns dos roteiros de navegador: gera e serve a versão web, abre o navegador, navega e confere o texto da tela.
+const { spawnSync } = require('child_process');
 const { chromium } = require('playwright-core');
 const fs = require('fs');
+const http = require('http');
 const path = require('path');
 
 const PORT = Number(process.env.BAIU_E2E_PORT || 8099);
@@ -26,6 +28,40 @@ function browserPath() {
   const found = candidates.find((p) => fs.existsSync(p));
   if (!found) throw new Error('Nenhum Chrome ou Edge encontrado. Indique o caminho em BAIU_BROWSER.');
   return found;
+}
+
+const ROOT = path.resolve(__dirname, '..');
+const WEB = path.join(__dirname, '.web');
+
+/**
+ * Gera a versão web com os serviços falsos (EXPO_PUBLIC_AUTH_FAKE=1). Com `--sem-build` nos argumentos,
+ * reaproveita a última versão gerada, se houver.
+ */
+function prepareWeb(args) {
+  if (args.includes('--sem-build') && fs.existsSync(path.join(WEB, 'index.html'))) return;
+  console.log('Gerando a versão web de teste...');
+  const r = spawnSync(`npx expo export --platform web --output-dir "${WEB}" --clear`, {
+    cwd: ROOT,
+    stdio: ['ignore', 'ignore', 'inherit'],
+    shell: true,
+    env: { ...process.env, EXPO_PUBLIC_AUTH_FAKE: '1', CI: '1' },
+  });
+  if (r.status !== 0) throw new Error('expo export falhou');
+}
+
+const TYPES = { '.js': 'application/javascript', '.html': 'text/html', '.css': 'text/css', '.png': 'image/png', '.ttf': 'font/ttf', '.ico': 'image/x-icon', '.json': 'application/json' };
+
+/** Serve a versão web; rotas desconhecidas devolvem o index.html, como no app de página única. */
+function serveWeb() {
+  return new Promise((resolve) => {
+    const server = http.createServer((req, res) => {
+      let f = path.join(WEB, decodeURIComponent(req.url.split('?')[0]));
+      if (!f.startsWith(WEB) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(WEB, 'index.html');
+      res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
+      fs.createReadStream(f).pipe(res);
+    });
+    server.listen(PORT, () => resolve(server));
+  });
 }
 
 const launch = () => chromium.launch({ executablePath: browserPath(), headless: !process.env.BAIU_E2E_HEADED });
@@ -155,4 +191,4 @@ async function newPhone(browser, extra = {}) {
   return { ctx, page, errors };
 }
 
-module.exports = { BASE, PORT, CODE, PASSWORD, launch, newPhone, tools, plain, phone };
+module.exports = { BASE, PORT, ROOT, prepareWeb, serveWeb, launch, newPhone, tools };

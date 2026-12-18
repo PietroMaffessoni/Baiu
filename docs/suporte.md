@@ -44,13 +44,13 @@ Você continua usando tudo até o fim do período pago. Sete dias depois que a a
 **Como desconecto um banco?**
 Em Contas, Bancos conectados, toque em "Desconectar", ou toque na autorização em "Suas autorizações" e em "Cancelar autorização". Você escolhe entre manter no aparelho o que já veio, como contas manuais, ou apagar tudo daquele banco. A autorização também pode ser cancelada no app do seu banco, na área de Open Finance. O histórico das autorizações, inclusive as canceladas, fica em Bancos conectados.
 
-### Conversa com o Baiu
+### Avisos do Baiu
 
-**O que é a conversa com o Baiu?**
-Na tela inicial, toque em "Conversar com o Baiu". Ele avisa quando um gasto foge do normal, reconhece as contas que se repetem e responde dúvidas comuns sobre os seus números, como onde economizar e como montar a reserva. Tudo é calculado no próprio aparelho, sem enviar seus dados para fora. Na conversa, "Apagar conversa" apaga as mensagens do aparelho.
+**O que são os avisos do Baiu?**
+Na tela inicial, logo abaixo do Baiu, ele avisa quando um gasto foge do normal e reconhece as contas que se repetem, um aviso por vez. Numa conta que se repete, "Criar lembrete" abre o vencimento já preenchido; "Dispensar" mostra o próximo aviso. Tudo é calculado no próprio aparelho, sem enviar seus dados para fora.
 
 **Os avisos de gastos não chegam.**
-Confira se as notificações do Baiu estão permitidas nos ajustes do aparelho e se "Avisos de gastos" está ligado em Ajustes, Assistente. O Baiu manda no máximo um aviso por vez, entre 10h e 20h, sem valores no texto.
+Confira se as notificações do Baiu estão permitidas nos ajustes do aparelho e se "Avisos de gastos" está ligado em Ajustes, Notificações. O Baiu manda no máximo um aviso por vez, entre 10h e 20h, sem valores no texto.
 
 ### Assinatura
 

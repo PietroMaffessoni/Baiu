@@ -8,11 +8,11 @@ import { bankById } from '@/data/banks';
 import { CATEGORY } from '@/data/categories';
 import type { Account, Category } from '@/data/types';
 import { addDays, daysBetween, MESES_CURTOS, startOfDay } from '@/lib/dates';
+import { tick } from '@/lib/haptics';
 import { T } from '@/theme/text';
 import { color, currentScheme, font, gutter, radius, themed } from '@/theme/tokens';
 import { BankMark } from './bank-mark';
 import { Icon, type IconName } from './icon';
-import { tick } from './keypad';
 import { PressableScale } from './pressable-scale';
 
 /** Cabeçalho de modal: ação à esquerda, progresso ou título no meio, ação opcional à direita. */

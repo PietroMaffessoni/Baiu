@@ -3,7 +3,7 @@
  * montar contas, movimentos e investimentos no aparelho. Sem CPF, nome do
  * titular ou número completo de conta.
  */
-export type RemoteItemStatus = 'UPDATED' | 'UPDATING' | 'LOGIN_ERROR' | 'OUTDATED' | 'WAITING_USER_INPUT' | string;
+type RemoteItemStatus = 'UPDATED' | 'UPDATING' | 'LOGIN_ERROR' | 'OUTDATED' | 'WAITING_USER_INPUT' | string;
 
 export type RemoteItem = {
   id: string;
@@ -85,7 +85,7 @@ export type ConnectStart = {
   sandbox: boolean;
 };
 
-export type ConsentState = 'autorizada' | 'pendente' | 'recusada' | 'vencida' | 'cancelada';
+type ConsentState = 'autorizada' | 'pendente' | 'recusada' | 'vencida' | 'cancelada';
 
 /** Uma autorização do histórico, inclusive as canceladas (exigência do Open Finance). */
 export type ConsentRecord = {

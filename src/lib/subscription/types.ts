@@ -9,7 +9,7 @@ export const ENTITLEMENT = 'assinatura';
  * - expirada: já assinou e o período acabou;
  * - nenhuma: nunca assinou.
  */
-export type SubStatus = 'teste' | 'ativa' | 'cancelada' | 'pagamento' | 'expirada' | 'nenhuma';
+type SubStatus = 'teste' | 'ativa' | 'cancelada' | 'pagamento' | 'expirada' | 'nenhuma';
 
 export type SubStore = 'app_store' | 'play_store' | 'teste' | 'outra';
 

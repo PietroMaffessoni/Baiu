@@ -8,16 +8,7 @@ export function createBank(): Bank {
 }
 
 export function createAssistant(): Assistant {
-  return {
-    consent: null,
-    declined: false,
-    pendingRevoke: false,
-    shareNumbers: true,
-    greeted: false,
-    chat: [],
-    seen: {},
-    notified: {},
-  };
+  return { greeted: false, seen: {}, notified: {} };
 }
 
 /** Estado de quem acabou de instalar: nada cadastrado. */

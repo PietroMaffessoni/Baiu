@@ -13,7 +13,6 @@ import { TxRow } from '@/components/tx-row';
 import { bankById, KIND_LABEL } from '@/data/banks';
 import { useBank, useBankStatus } from '@/lib/bank/use-bank';
 import { dueLabel, nextCardDue } from '@/lib/bills';
-import { INVEST_TAB_ENABLED } from '@/lib/features';
 import { agoLabel } from '@/lib/dates';
 import { accountTotal } from '@/lib/ledger';
 import { brl } from '@/lib/money';
@@ -48,8 +47,6 @@ export default function ContaDetalhe() {
   const bank = bankById(account.bankId);
   const card = account.kind === 'cartao';
   const invest = account.kind === 'investimento';
-  // com a aba Investir desligada, não há onde ver o investimento depois: nada de criar
-  const addInvest = invest && INVEST_TAB_ENABLED;
   const used = card && account.limit ? Math.min(1, Math.max(0, account.balance) / account.limit) : 0;
   const hide = state.settings.hideValues;
   const item = account.link ? state.bank.items.find((i) => i.id === account.link!.item) : undefined;
@@ -162,16 +159,9 @@ export default function ContaDetalhe() {
               }
             />
           ) : null}
-          {addInvest ? (
-            <Button
-              label="Adicionar investimento"
-              icon="plus"
-              onPress={() => router.push({ pathname: '/investimento/novo', params: { accountId: account.id } })}
-            />
-          ) : null}
           <Button
             label={card ? 'Registrar compra' : 'Registrar movimento'}
-            kind={(card && account.balance > 0) || addInvest ? 'secondary' : 'primary'}
+            kind={card && account.balance > 0 ? 'secondary' : 'primary'}
             icon="plus"
             onPress={() =>
               router.push({ pathname: '/movimento/novo', params: { accountId: account.id, kind: card ? 'saida' : '' } })

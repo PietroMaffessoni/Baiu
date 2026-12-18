@@ -1,4 +1,4 @@
-// Roda os roteiros de navegador contra a versão web do app, com servidor, banco, IA e loja falsos.
+// Roda os roteiros de navegador contra a versão web do app, com servidor, banco e loja falsos.
 //
 //   npm run test:e2e                       gera a versão web e roda todos os roteiros
 //   npm run test:e2e -- bancos assinatura  roda só esses
@@ -6,42 +6,9 @@
 //
 // BAIU_E2E_SHOTS=1 guarda uma captura de cada passo em e2e/capturas/ (as falhas são guardadas sempre).
 // BAIU_E2E_HEADED=1 mostra o navegador.
-const { spawnSync } = require('child_process');
-const fs = require('fs');
-const http = require('http');
-const path = require('path');
-const { PORT, launch, newPhone, tools } = require('./lib');
+const { launch, newPhone, prepareWeb, serveWeb, tools } = require('./lib');
 
-const ROOT = path.resolve(__dirname, '..');
-const WEB = path.join(__dirname, '.web');
 const SUITES = ['apresentacao', 'fluxo', 'cadastro', 'bancos', 'assistente', 'assinatura', 'telas-pequenas'];
-
-/** Gera a versão web com os serviços falsos (EXPO_PUBLIC_AUTH_FAKE=1). */
-function build() {
-  console.log('Gerando a versão web de teste...');
-  const r = spawnSync(`npx expo export --platform web --output-dir "${WEB}" --clear`, {
-    cwd: ROOT,
-    stdio: ['ignore', 'ignore', 'inherit'],
-    shell: true,
-    env: { ...process.env, EXPO_PUBLIC_AUTH_FAKE: '1', CI: '1' },
-  });
-  if (r.status !== 0) throw new Error('expo export falhou');
-}
-
-const TYPES = { '.js': 'application/javascript', '.html': 'text/html', '.css': 'text/css', '.png': 'image/png', '.ttf': 'font/ttf', '.ico': 'image/x-icon', '.json': 'application/json' };
-
-/** Servidor estático; rotas desconhecidas devolvem o index.html, como no app de página única. */
-function serve(root) {
-  return new Promise((resolve) => {
-    const server = http.createServer((req, res) => {
-      let f = path.join(root, decodeURIComponent(req.url.split('?')[0]));
-      if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(root, 'index.html');
-      res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
-      fs.createReadStream(f).pipe(res);
-    });
-    server.listen(PORT, () => resolve(server));
-  });
-}
 
 (async () => {
   const args = process.argv.slice(2);
@@ -51,9 +18,9 @@ function serve(root) {
     console.error(`Roteiro desconhecido: ${unknown.join(', ')}. Existem: ${SUITES.join(', ')}.`);
     process.exit(2);
   }
-  if (!args.includes('--sem-build') || !fs.existsSync(path.join(WEB, 'index.html'))) build();
+  prepareWeb(args);
 
-  const server = await serve(WEB);
+  const server = await serveWeb();
   const browser = await launch();
   let failed = 0;
   let total = 0;

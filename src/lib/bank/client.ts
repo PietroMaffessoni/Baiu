@@ -11,7 +11,7 @@ import type { ConnectStart, ConsentRecord, Institution, RemoteItem, SyncPayload 
 export const MAX_BANKS = 3;
 
 /** Versão do texto de autorização da conexão de contas. Mudou o texto, muda a versão. */
-export const BANK_CONSENT_VERSION = '2026-12-18';
+const BANK_CONSENT_VERSION = '2026-12-18';
 
 export type BankErrorCode =
   | 'not_configured'
@@ -95,7 +95,7 @@ async function failure(e: unknown): Promise<BankFailure> {
   return new BankFailure('unknown');
 }
 
-export function createSupabaseBank(): BankBackend {
+function createSupabaseBank(): BankBackend {
   const call = async <T>(action: string, body: Record<string, unknown> = {}): Promise<T> => {
     const client = getSupabaseClient();
     if (!client) throw new BankFailure('not_configured');

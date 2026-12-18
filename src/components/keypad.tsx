@@ -1,16 +1,13 @@
-import * as Haptics from 'expo-haptics';
 import { useState } from 'react';
-import { Platform, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { brlParts } from '@/lib/money';
 import { color, font, gutter, themed } from '@/theme/tokens';
+import { tick } from '@/lib/haptics';
 import { Icon } from './icon';
 
 export const MAX_CENTS = 9_999_999_999; // R$ 99.999.999,99
 
-export const tick = () => {
-  if (Platform.OS !== 'web') Haptics.selectionAsync().catch(() => {});
-};
 
 /** Valor digitado em centavos, como nos apps de banco: os dígitos entram pela direita. */
 export function useCents(initial = 0) {

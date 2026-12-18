@@ -158,7 +158,6 @@ export default function Home() {
       }>
       {/* o Baiu fala: o que notou nos gastos ou a apresentação */}
       <BaiuSays
-        inSheet
         alerts={unseen}
         greeted={state.assistant.greeted}
         firstName={profile?.fullName.split(' ')[0]}
