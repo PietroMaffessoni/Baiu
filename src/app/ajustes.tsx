@@ -9,7 +9,6 @@ import { ListRow } from '@/components/form';
 import { Plate, Rule } from '@/components/layout';
 import { withoutCurtain } from '@/components/lock-gate';
 import { Wordmark } from '@/components/wordmark';
-import { useAssistant } from '@/lib/assistant/use-assistant';
 import { accountsCsv, transactionsCsv } from '@/lib/csv';
 import { authenticate, lockInfo, type LockInfo } from '@/lib/lock';
 import { remindersAllowed } from '@/lib/reminders';
@@ -28,7 +27,6 @@ export default function Ajustes() {
   const { profile, exitDemo } = useAuth();
   const insets = useSafeAreaInsets();
   const [lock, setLock] = useState<LockInfo | null>(null);
-  const ai = useAssistant();
   const sub = useSubscription();
   const s = state.settings;
 
@@ -69,23 +67,6 @@ export default function Ajustes() {
     // o aviso chega por notificação: pede a permissão na hora de ligar
     if (on && Platform.OS !== 'web') await withoutCurtain(() => remindersAllowed(true)).catch(() => false);
     dispatch({ type: 'setSetting', key: 'alerts', value: on });
-  };
-
-  const toggleAi = (on: boolean) => {
-    if (on) {
-      // o aceite acontece na conversa, com o texto completo à vista
-      dispatch({ type: 'setAssistant', patch: { declined: false } });
-      router.push('/baiu');
-      return;
-    }
-    confirm(
-      'Desligar a conversa com IA?',
-      'O Baiu para de enviar perguntas e números para a inteligência artificial e passa a usar só as respostas prontas. Dá para ligar de novo quando quiser.',
-      'Desligar',
-      () => {
-        ai.disableAi();
-      },
-    );
   };
 
   const exportTx = () =>
@@ -196,12 +177,16 @@ export default function Ajustes() {
         </ListRow>
       </Group>
 
-      <Group title="Lembretes">
+      <Group title="Notificações">
         <ListRow
           icon="bell"
           label="Avisar vencimentos"
           hint="Um dia antes e no dia, às 9h. Sem valores na notificação.">
           <Toggle value={s.reminders} onChange={toggleReminders} label="Avisar vencimentos" />
+        </ListRow>
+        <Rule inset={33} />
+        <ListRow icon="bell" label="Avisos de gastos" hint="Quando um gasto foge do normal. Sem valores na notificação.">
+          <Toggle value={s.alerts} onChange={toggleAlerts} label="Avisos de gastos" />
         </ListRow>
         <Rule inset={33} />
         <ListRow icon="calendar" label="Vencimentos" onPress={() => router.push('/vencimentos')} chevron />
@@ -227,61 +212,14 @@ export default function Ajustes() {
         <ListRow
           icon="lock"
           label="Onde ficam"
-          hint={
-            ai.mode === 'ligada'
-              ? 'Seus registros ficam só neste aparelho, criptografados. Bancos conectados mandam os dados direto para cá. Com a conversa com IA ligada, cada pergunta leva um resumo dos números, sem dados pessoais.'
-              : 'Seus registros financeiros ficam só neste aparelho, criptografados. Bancos conectados mandam os dados direto para cá; no servidor ficam só seus dados de cadastro.'
-          }
+          hint="Seus registros financeiros ficam só neste aparelho, criptografados. Bancos conectados mandam os dados direto para cá; no servidor ficam só seus dados de cadastro."
         />
-      </Group>
-
-      <Group title="Assistente">
-        <ListRow icon="chat" label="Conversar com o Baiu" onPress={() => router.push('/baiu')} chevron />
-        <Rule inset={33} />
-        <ListRow icon="bell" label="Avisos de gastos" hint="Quando um gasto foge do normal. Sem valores na notificação.">
-          <Toggle value={s.alerts} onChange={toggleAlerts} label="Avisos de gastos" />
-        </ListRow>
-        {ai.mode === 'ligada' || ai.mode === 'desligada' ? (
-          <>
-            <Rule inset={33} />
-            <ListRow
-              icon="sparkle"
-              label="Conversa com IA"
-              hint="Respostas da inteligência artificial da Anthropic. Desligado, o Baiu usa respostas prontas.">
-              <Toggle value={ai.mode === 'ligada'} onChange={toggleAi} label="Conversa com IA" />
-            </ListRow>
-            {ai.mode === 'ligada' ? (
-              <>
-                <Rule inset={33} />
-                <ListRow
-                  icon="wallet"
-                  label="Usar meus números"
-                  hint="Envia o resumo dos números com a pergunta. Desligado, vai só a pergunta e as respostas ficam genéricas.">
-                  <Toggle
-                    value={state.assistant.shareNumbers}
-                    onChange={(v) => dispatch({ type: 'setAssistant', patch: { shareNumbers: v } })}
-                    label="Usar meus números"
-                  />
-                </ListRow>
-              </>
-            ) : null}
-            <Rule inset={33} />
-            <ListRow
-              icon="privacy"
-              label="O que o Baiu envia"
-              onPress={() => router.push('/assistente-dados')}
-              chevron
-            />
-          </>
-        ) : null}
       </Group>
 
       <Group title="Baiu">
         <ListRow icon="info" label="Como o fôlego funciona" onPress={() => router.push('/folego')} chevron />
         <Rule inset={33} />
         <ListRow icon="seal" label="Selos" onPress={() => router.push('/selos')} chevron />
-        <Rule inset={33} />
-        <ListRow icon="sparkle" label="Rever a apresentação" onPress={() => router.push('/apresentacao')} chevron />
       </Group>
 
       <Group title="Sobre">
