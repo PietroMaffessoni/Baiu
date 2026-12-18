@@ -3,7 +3,7 @@
  * quem já tem conta aceita de novo antes de continuar (tela /novos-termos).
  */
 export const TERMS_VERSION = '2026-12-18.2';
-export const PRIVACY_VERSION = '2026-12-18.2';
+export const PRIVACY_VERSION = '2026-12-18.3';
 
 export type Profile = {
   id: string;

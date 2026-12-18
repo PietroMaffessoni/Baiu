@@ -105,7 +105,16 @@ Os roteiros de navegador geram a versão web com o servidor, o banco e a loja fa
 
 O teste de carga (`carga/`) roda as funções `bank` e `subscription` de verdade num servidor local, com o login, o banco de dados, a Polp e o RevenueCat simulados com tempos realistas, e o k6 fazendo o papel dos celulares: cada pessoa abre o app (que atualiza os bancos), às vezes abre o histórico ou a lista de bancos, e no início uma rajada abre a tela de conectar junto. No fim, mostra os tempos de cada ação e quantas chamadas cada serviço de fora recebeu, que é onde aparece o gargalo. Precisa do k6 (`winget install k6`, ou a variável `K6` com o caminho). Nada vai para a internet; para medir o servidor de verdade, combine antes com o sócio e use o ambiente de teste da Polp. O tempo médio da Polp é um chute de 220 ms até haver credencial (`CARGA_POLP_MS` muda).
 
-Toda resposta das funções acima de 1 segundo vira uma linha `"alerta":"lento"` nos logs do Supabase, com quanto cada serviço de fora levou, e, com o segredo `BAIU_ALERTA_URL`, um aviso no Slack ou no Discord (no máximo um por ação a cada 5 minutos). As respostas também levam o cabeçalho `Server-Timing`. Na conversa com IA, o tempo da própria IA não conta.
+Toda resposta das funções acima de 1 segundo vira uma linha `"alerta":"lento"` nos logs do Supabase, com quanto cada serviço de fora levou, e, com o segredo `BAIU_ALERTA_URL`, um aviso no Slack ou no Discord (no máximo um por ação a cada 5 minutos). As respostas também levam o cabeçalho `Server-Timing`.
+
+No aparelho, o app foi medido com até 10 mil movimentos (anos de bancos conectados) e segue quatro regras para continuar fluido:
+
+- o cofre é cifrado pela AES-256-GCM nativa do iPhone e do Android (`src/lib/vault.ts`), fora da linha do JavaScript; o formato antigo, em XChaCha20 no JavaScript, só é lido e fica como plano B;
+- cada ação percorre os movimentos poucas vezes: fôlego, selos e avisos fazem uma passada só, e fôlego e avisos são calculados uma vez para todas as telas abertas;
+- listas que só mostram os primeiros (Início, contas) não ordenam tudo (`latestTxs`), e datas ISO são comparadas direto, sem `localeCompare`, que no Hermes é lento;
+- listas longas (Extrato, conta, Confira) desenham 60 linhas e o resto em lotes conforme a rolagem (`src/lib/use-gradual.ts`).
+
+`src/lib/__tests__/summary.test.ts` confere que as versões rápidas dão o mesmo resultado das diretas.
 
 ## Estrutura
 

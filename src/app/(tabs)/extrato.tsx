@@ -12,6 +12,7 @@ import type { Tx } from '@/data/types';
 import { dayLabel, MESES_CURTOS } from '@/lib/dates';
 import { signedAmount } from '@/lib/ledger';
 import { dailySpending, flowsIn, periodsFor, sortedTxs } from '@/lib/summary';
+import { useGradual } from '@/lib/use-gradual';
 import { useAccountsById, useStore } from '@/store/store';
 import { T } from '@/theme/text';
 import { gutter, themed } from '@/theme/tokens';
@@ -36,9 +37,7 @@ export default function Extrato() {
   const bars = useMemo(() => dailySpending(state, period), [state, period]);
 
   const days = useMemo(() => {
-    const list = sortedTxs(state).filter((t) => {
-      const d = new Date(t.date);
-      if (d < period.start || d >= period.end) return false;
+    const list = sortedTxs(state, undefined, period).filter((t) => {
       if (filter === 'entradas') return t.kind === 'entrada';
       if (filter === 'saidas') return t.kind === 'saida';
       return true;
@@ -54,6 +53,15 @@ export default function Extrato() {
     }
     return groups;
   }, [state, filter, period]);
+
+  // dias inteiros até completar as linhas liberadas; o resto entra rolando
+  const total = days.reduce((n, d) => n + d.txs.length, 0);
+  const { count, more } = useGradual(total, `${periodKey}:${filter}`);
+  const shownDays: typeof days = [];
+  for (let n = 0, i = 0; i < days.length && n < count; i++) {
+    shownDays.push(days[i]);
+    n += days[i].txs.length;
+  }
 
   const chipLabel = (i: number) => {
     if (i === 0) return '30 dias';
@@ -122,12 +130,12 @@ export default function Extrato() {
   );
 
   return (
-    <StageScreen stage={stage} compactTitle="Extrato">
+    <StageScreen stage={stage} compactTitle="Extrato" onNearEnd={more}>
       <View style={styles.pad}>
         <Segmented options={FILTERS.map((f) => ({ value: f.key, label: f.label }))} value={filter} onChange={setFilter} />
       </View>
 
-      {days.map((d) => (
+      {shownDays.map((d) => (
         <View key={d.label} style={styles.day}>
           <View style={styles.dayHead}>
             <T variant="captionStrong" tone="ink2" accessibilityRole="header">

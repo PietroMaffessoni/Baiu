@@ -11,7 +11,8 @@ import { Money } from '@/components/money';
 import { bankById } from '@/data/banks';
 import { CATEGORY, IN_CATEGORIES, OUT_CATEGORIES } from '@/data/categories';
 import type { Tx } from '@/data/types';
-import { shortDate } from '@/lib/dates';
+import { newerFirst, shortDate } from '@/lib/dates';
+import { nearEnd, useGradual } from '@/lib/use-gradual';
 import { useAccountsById, useFolego, useStore } from '@/store/store';
 import { T } from '@/theme/text';
 import { color, gutter, radius, themed } from '@/theme/tokens';
@@ -27,9 +28,10 @@ export default function Revisar() {
   const insets = useSafeAreaInsets();
   const [open, setOpen] = useState<string | null>(null);
   const list = useMemo(
-    () => state.txs.filter((t) => t.review).sort((a, b) => b.date.localeCompare(a.date)),
+    () => state.txs.filter((t) => t.review).sort((a, b) => newerFirst(a.date, b.date)),
     [state.txs],
   );
+  const { count, more } = useGradual(list.length, 'confira');
 
   if (list.length === 0) {
     return (
@@ -49,7 +51,9 @@ export default function Revisar() {
     <ScrollView
       style={styles.screen}
       contentInsetAdjustmentBehavior="automatic"
-      contentContainerStyle={{ padding: gutter, paddingBottom: insets.bottom + 40, gap: 14 }}>
+      contentContainerStyle={{ padding: gutter, paddingBottom: insets.bottom + 40, gap: 14 }}
+      onScroll={(e) => nearEnd(e) && more()}
+      scrollEventThrottle={100}>
       <T variant="callout" tone="ink2">
         O Baiu não teve certeza destes {list.length === 1 ? 'movimento' : `${list.length} movimentos`}. Toque para
         trocar a categoria; ele aprende e os próximos parecidos já chegam certos.
@@ -61,7 +65,7 @@ export default function Revisar() {
         onPress={() => dispatch({ type: 'confirmTxs', ids: list.map((t) => t.id) })}
       />
       <Plate style={{ paddingHorizontal: 14 }}>
-        {list.map((t, i) => (
+        {list.slice(0, count).map((t, i) => (
           <View key={t.id}>
             {i > 0 ? <Rule /> : null}
             <Row tx={t} open={open === t.id} onToggle={() => setOpen(open === t.id ? null : t.id)} />

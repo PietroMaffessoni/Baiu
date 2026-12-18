@@ -34,7 +34,7 @@ Dados técnicos de segurança: data, hora e endereço IP dos acessos à conta, r
 
 As contas, saldos, movimentos, vencimentos, investimentos e preferências, digitados por você ou trazidos dos seus bancos, ficam guardados apenas no seu aparelho. Nada disso fica no servidor.
 
-Esses dados são cifrados com XChaCha20-Poly1305. A chave fica no Keychain do iPhone ou no Keystore do Android, presa a este aparelho e separada por conta: quem entra com outra conta no mesmo aparelho não consegue ler os seus registros.
+Esses dados são cifrados com AES-256-GCM, pela criptografia do próprio aparelho, ou com XChaCha20-Poly1305 onde ela não estiver disponível. A chave fica no Keychain do iPhone ou no Keystore do Android, presa a este aparelho e separada por conta: quem entra com outra conta no mesmo aparelho não consegue ler os seus registros.
 
 A categoria de cada movimento (mercado, salário, transporte...) é escolhida no próprio aparelho. Nos movimentos que vêm dos bancos, o app também considera a categoria sugerida pela Polp (veja Bancos conectados). Quando você corrige uma categoria, o Baiu aprende e guarda essa regra só no seu aparelho.
 

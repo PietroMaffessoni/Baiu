@@ -29,9 +29,23 @@ export function decryptString(payload: string, key: Uint8Array): string {
   return utf8Decode(xchacha20poly1305(key, nonce).decrypt(body));
 }
 
-// UTF-8 próprio: o Hermes não garante TextDecoder.
+// UTF-8 e base64 próprios: o Hermes não garante TextDecoder. Escritos sobre
+// listas de bytes de tamanho fixo e convertidos em texto em blocos, porque
+// juntar texto letra a letra fica lento com o cofre grande no Hermes.
+const CHUNK = 0x2000;
+
+/** Junta códigos de caractere (UTF-16) num texto, em blocos que cabem numa chamada. */
+function fromCodes(codes: Uint16Array | Uint8Array, length: number): string {
+  let s = '';
+  for (let i = 0; i < length; i += CHUNK) {
+    s += String.fromCharCode.apply(null, codes.subarray(i, Math.min(length, i + CHUNK)) as unknown as number[]);
+  }
+  return s;
+}
+
 export function utf8Encode(s: string): Uint8Array {
-  const out: number[] = [];
+  const out = new Uint8Array(s.length * 3);
+  let j = 0;
   for (let i = 0; i < s.length; i++) {
     let c = s.charCodeAt(i);
     if (c >= 0xd800 && c <= 0xdbff && i + 1 < s.length) {
@@ -41,16 +55,28 @@ export function utf8Encode(s: string): Uint8Array {
         i++;
       }
     }
-    if (c < 0x80) out.push(c);
-    else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
-    else if (c < 0x10000) out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
-    else out.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 63), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    if (c < 0x80) out[j++] = c;
+    else if (c < 0x800) {
+      out[j++] = 0xc0 | (c >> 6);
+      out[j++] = 0x80 | (c & 63);
+    } else if (c < 0x10000) {
+      out[j++] = 0xe0 | (c >> 12);
+      out[j++] = 0x80 | ((c >> 6) & 63);
+      out[j++] = 0x80 | (c & 63);
+    } else {
+      out[j++] = 0xf0 | (c >> 18);
+      out[j++] = 0x80 | ((c >> 12) & 63);
+      out[j++] = 0x80 | ((c >> 6) & 63);
+      out[j++] = 0x80 | (c & 63);
+    }
   }
-  return Uint8Array.from(out);
+  return out.slice(0, j);
 }
 
 export function utf8Decode(b: Uint8Array): string {
-  let s = '';
+  // cada byte vira no máximo um código UTF-16 (4 bytes viram 2 códigos)
+  const codes = new Uint16Array(b.length);
+  let j = 0;
   for (let i = 0; i < b.length;) {
     const c = b[i++];
     let cp: number;
@@ -60,38 +86,44 @@ export function utf8Decode(b: Uint8Array): string {
     else cp = ((c & 7) << 18) | ((b[i++] & 63) << 12) | ((b[i++] & 63) << 6) | (b[i++] & 63);
     if (cp >= 0x10000) {
       cp -= 0x10000;
-      s += String.fromCharCode(0xd800 + (cp >> 10), 0xdc00 + (cp & 1023));
-    } else s += String.fromCharCode(cp);
+      codes[j++] = 0xd800 + (cp >> 10);
+      codes[j++] = 0xdc00 + (cp & 1023);
+    } else codes[j++] = cp;
   }
-  return s;
+  return fromCodes(codes, j);
 }
 
 const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+const B64_CODES = Uint8Array.from(B64, (ch) => ch.charCodeAt(0));
 const B64_INDEX = (() => {
   const t = new Int16Array(128).fill(-1);
   for (let i = 0; i < B64.length; i++) t[B64.charCodeAt(i)] = i;
   return t;
 })();
+const PAD = 61; // '='
 
 export function toBase64(b: Uint8Array): string {
-  let s = '';
+  const out = new Uint8Array(Math.ceil(b.length / 3) * 4);
+  let j = 0;
   for (let i = 0; i < b.length; i += 3) {
     const n = (b[i] << 16) | ((b[i + 1] ?? 0) << 8) | (b[i + 2] ?? 0);
-    s += B64[(n >> 18) & 63] + B64[(n >> 12) & 63];
-    s += i + 1 < b.length ? B64[(n >> 6) & 63] : '=';
-    s += i + 2 < b.length ? B64[n & 63] : '=';
+    out[j++] = B64_CODES[(n >> 18) & 63];
+    out[j++] = B64_CODES[(n >> 12) & 63];
+    out[j++] = i + 1 < b.length ? B64_CODES[(n >> 6) & 63] : PAD;
+    out[j++] = i + 2 < b.length ? B64_CODES[n & 63] : PAD;
   }
-  return s;
+  return fromCodes(out, j);
 }
 
 export function fromBase64(s: string): Uint8Array {
-  const clean = s.replace(/=+$/, '');
-  const out = new Uint8Array(Math.floor((clean.length * 3) / 4));
+  let len = s.length;
+  while (len > 0 && s.charCodeAt(len - 1) === PAD) len--;
+  const out = new Uint8Array(Math.floor((len * 3) / 4));
   let bits = 0;
   let acc = 0;
   let j = 0;
-  for (let i = 0; i < clean.length; i++) {
-    const v = B64_INDEX[clean.charCodeAt(i)];
+  for (let i = 0; i < len; i++) {
+    const v = B64_INDEX[s.charCodeAt(i)];
     if (v === undefined || v < 0) throw new Error('base64 inválido');
     acc = (acc << 6) | v;
     bits += 6;

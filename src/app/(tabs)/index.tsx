@@ -27,7 +27,7 @@ import { brl, HIDDEN } from '@/lib/money';
 import { sealsFor } from '@/lib/seals';
 import { trialDaysLeft } from '@/lib/subscription/status';
 import { useSubscriptionState } from '@/lib/subscription/use-subscription';
-import { dailySpending, last30, sortedTxs } from '@/lib/summary';
+import { dailySpending, last30, latestTxs } from '@/lib/summary';
 import { useAuth } from '@/store/auth';
 import { useAccountsById, useFolego, useStore } from '@/store/store';
 import { depth } from '@/theme/motion';
@@ -43,7 +43,7 @@ export default function Home() {
 
   const s = folego.summary;
   const bars = useMemo(() => dailySpending(state, last30()), [state]);
-  const recent = useMemo(() => sortedTxs(state).slice(0, 4), [state]);
+  const recent = useMemo(() => latestTxs(state, 4), [state]);
   const dues = useMemo(() => dueItems(state).slice(0, 3), [state]);
   const allSeals = useMemo(() => sealsFor(state), [state]);
   const earned = allSeals.filter((x) => x.earned);

@@ -13,7 +13,7 @@ import { AppState } from 'react-native';
 
 import { createDemo, createEmpty } from '@/data/demo';
 import type { State } from '@/data/types';
-import { computeFolego } from '@/lib/folego';
+import { computeFolego, type Folego } from '@/lib/folego';
 import { clearReminders, syncReminders } from '@/lib/reminders';
 import { loadState, saveState, wipeVault } from '@/lib/vault';
 import { reducer, type Action } from './reducer';
@@ -139,9 +139,26 @@ export function useStore() {
   return ctx;
 }
 
+/**
+ * Último fôlego calculado. Várias telas montadas ao mesmo tempo (Início, cadeado,
+ * conta) pedem o fôlego dos mesmos dados; ele só muda com os dados ou com a hora
+ * (as contas do fôlego viram à meia-noite: últimos 30 dias, vencimento até o fim
+ * do dia; a hora cobre também o dia em que o relógio muda).
+ */
+let lastFolego: { state: State; hour: string; value: Folego } | null = null;
+
+function folegoOf(state: State) {
+  const now = new Date();
+  const hour = `${now.toDateString()} ${now.getHours()}`;
+  if (lastFolego && lastFolego.state === state && lastFolego.hour === hour) return lastFolego.value;
+  const value = computeFolego(state, now);
+  lastFolego = { state, hour, value };
+  return value;
+}
+
 export function useFolego() {
   const { state } = useStore();
-  return useMemo(() => computeFolego(state), [state]);
+  return useMemo(() => folegoOf(state), [state]);
 }
 
 export function useAccountsById() {

@@ -14,7 +14,7 @@ import { bankById, KIND_LABEL } from '@/data/banks';
 import type { Account, AccountKind } from '@/data/types';
 import { accountTotal } from '@/lib/ledger';
 import { brl } from '@/lib/money';
-import { sortedTxs, summarize } from '@/lib/summary';
+import { latestTxs, summarize } from '@/lib/summary';
 import { useAccountsById, useStore } from '@/store/store';
 import { T } from '@/theme/text';
 import { color, gutter, themed } from '@/theme/tokens';
@@ -168,7 +168,7 @@ function AccountRow({
   const accountsById = useAccountsById();
   const bank = bankById(account.bankId);
   const card = account.kind === 'cartao';
-  const txs = useMemo(() => (focused ? sortedTxs(state, account.id).slice(0, 3) : []), [focused, state, account.id]);
+  const txs = useMemo(() => (focused ? latestTxs(state, 3, account.id) : []), [focused, state, account.id]);
 
   return (
     <Animated.View layout={LinearTransition.duration(220)} style={{ opacity: dimmed ? 0.38 : 1 }}>

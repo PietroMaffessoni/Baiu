@@ -17,6 +17,13 @@ export const MESES_CURTOS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'a
 
 const DAY = 86_400_000;
 
+/**
+ * Ordena datas ISO (toISOString) da mais nova para a mais antiga. Mesma ordem que
+ * `b.localeCompare(a)` para esse formato, sem o custo do localeCompare, que no
+ * Hermes passa pelo Intl a cada comparação e pesa em listas grandes.
+ */
+export const newerFirst = (a: string, b: string) => (a < b ? 1 : a > b ? -1 : 0);
+
 export function startOfDay(d: Date) {
   const c = new Date(d);
   c.setHours(0, 0, 0, 0);

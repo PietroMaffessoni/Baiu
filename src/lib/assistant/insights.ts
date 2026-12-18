@@ -1,5 +1,6 @@
 import { CATEGORY, OUT_CATEGORIES } from '@/data/categories';
 import type { BillSuggestion, OutCategory, State, Tx } from '@/data/types';
+import { newerFirst } from '../dates';
 import { round2 } from '../ledger';
 import { brl } from '../money';
 import { flowsIn } from '../summary';
@@ -122,13 +123,30 @@ function familyOf(tokens: string[]): Family | undefined {
   return FAMILIES.find((f) => f.words.some((w) => (w.includes(' ') ? joined.includes(` ${w} `) : tokens.includes(w))));
 }
 
+type GroupKey = { key: string; family: Family | undefined } | null;
+
+/**
+ * Chaves já calculadas: a mesma descrição se repete muito (o mesmo mercado, o
+ * mesmo app) e tirar acentos e procurar a família é o que mais pesa nos avisos.
+ */
+const keyCache = new Map<string, GroupKey>();
+const KEY_CACHE_MAX = 5000;
+
 /** Chave do grupo: a família (luz, água...) ou a categoria com a primeira palavra útil. */
-export function groupKey(description: string, category: string) {
+export function groupKey(description: string, category: string): GroupKey {
+  const id = `${category}\u0000${description}`;
+  const hit = keyCache.get(id);
+  if (hit !== undefined) return hit;
   const tokens = tokensOf(description);
   const family = familyOf(tokens);
-  if (family) return { key: `f:${family.key}`, family };
-  if (tokens.length === 0) return null;
-  return { key: `${category}:${tokens[0]}`, family: undefined };
+  const out: GroupKey = family
+    ? { key: `f:${family.key}`, family }
+    : tokens.length === 0
+      ? null
+      : { key: `${category}:${tokens[0]}`, family: undefined };
+  if (keyCache.size >= KEY_CACHE_MAX) keyCache.clear();
+  keyCache.set(id, out);
+  return out;
 }
 
 const monthIndex = (d: Date) => d.getFullYear() * 12 + d.getMonth();
@@ -182,7 +200,7 @@ export function expenseGroups(state: State, now = new Date()): Group[] {
     group.months.set(monthIndex(d), m);
   }
   for (const g of groups.values()) {
-    g.txs.sort((a, b) => b.date.localeCompare(a.date));
+    g.txs.sort((a, b) => newerFirst(a.date, b.date));
     if (g.label) continue;
     const latest = g.txs[0].description.trim();
     const distinct = new Set(g.txs.map((t) => normalize(t.description)));
@@ -328,8 +346,9 @@ export function buildAlerts(state: State, now = new Date()): Alert[] {
   }
 
   // 2. uma categoria acelerou em relação ao mesmo ponto do mês passado
+  // (só este mês e o anterior entram nas contas abaixo)
   const variable = state.txs.filter((t) => {
-    if (!isExpense(t) || t.billId) return false;
+    if (!isExpense(t) || t.billId || !inRange(t, prevStart, next)) return false;
     const k = groupKey(t.description, t.category);
     return !k || (!k.family && !recKeys.has(k.key));
   });

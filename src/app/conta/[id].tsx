@@ -17,6 +17,7 @@ import { agoLabel } from '@/lib/dates';
 import { accountTotal } from '@/lib/ledger';
 import { brl } from '@/lib/money';
 import { dailySpending, last30, sortedTxs } from '@/lib/summary';
+import { nearEnd, useGradual } from '@/lib/use-gradual';
 import { close } from '@/lib/nav';
 import { useAccountsById, useStore } from '@/store/store';
 import { T } from '@/theme/text';
@@ -30,6 +31,7 @@ export default function ContaDetalhe() {
   const account = state.accounts.find((a) => a.id === id);
   const txs = useMemo(() => sortedTxs(state, id), [state, id]);
   const bars = useMemo(() => dailySpending(state, last30(), new Date(), id), [state, id]);
+  const { count, more } = useGradual(txs.length, id);
   const { syncNow } = useBank();
   const bankStatus = useBankStatus();
 
@@ -70,7 +72,9 @@ export default function ContaDetalhe() {
     <ScrollView
       style={styles.screen}
       contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}
-      contentInsetAdjustmentBehavior="automatic">
+      contentInsetAdjustmentBehavior="automatic"
+      onScroll={(e) => nearEnd(e) && more()}
+      scrollEventThrottle={100}>
       <Stack.Screen
         options={{
           title: account.nickname ?? bank.name,
@@ -187,7 +191,7 @@ export default function ContaDetalhe() {
           <EmptyPlate text="Nenhum movimento nesta conta ainda. Cada Pix, compra e boleto que você registrar aparece aqui." />
         ) : (
           <Plate style={{ paddingHorizontal: 14 }}>
-            {txs.map((tx, i) => (
+            {txs.slice(0, count).map((tx, i) => (
               <View key={tx.id}>
                 {i > 0 && <Rule inset={50} />}
                 <TxRow

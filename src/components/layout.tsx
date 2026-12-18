@@ -33,6 +33,8 @@ type StageScreenProps = {
   /** Ações à direita da barra compacta. */
   compactRight?: ReactNode;
   refreshControl?: ScrollViewProps['refreshControl'];
+  /** A rolagem chegou perto do fim: hora de desenhar mais linhas de uma lista longa. */
+  onNearEnd?: () => void;
   /** Conteúdo da folha. */
   children: ReactNode;
 };
@@ -42,7 +44,7 @@ type StageScreenProps = {
  * Ao rolar, o palco anda na metade da velocidade e esmaece; quando a folha chega ao topo,
  * uma barra compacta petróleo assume com um título curto. Tudo segue a rolagem quadro a quadro.
  */
-export function StageScreen({ stage, compactTitle, compactRight, refreshControl, children }: StageScreenProps) {
+export function StageScreen({ stage, compactTitle, compactRight, refreshControl, onNearEnd, children }: StageScreenProps) {
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
   const reduce = useReducedMotion();
@@ -52,8 +54,18 @@ export function StageScreen({ stage, compactTitle, compactRight, refreshControl,
   const [compact, setCompact] = useState(false);
 
   const barH = insets.top + 48;
+  /** Altura do conteúdo no último aviso de fim: só avisa de novo depois que ele crescer. */
+  const askedAt = useSharedValue(0);
   const onScroll = useAnimatedScrollHandler((e) => {
     y.set(e.contentOffset.y);
+    if (!onNearEnd || !e.contentSize || !e.layoutMeasurement) return;
+    const h = e.contentSize.height;
+    // a lista recomeçou (outro período ou filtro) e ficou mais curta
+    if (h < askedAt.get()) askedAt.set(0);
+    if (h > askedAt.get() && e.contentOffset.y + e.layoutMeasurement.height * 3 >= h) {
+      askedAt.set(h);
+      scheduleOnRN(onNearEnd);
+    }
   });
 
   useAnimatedReaction(

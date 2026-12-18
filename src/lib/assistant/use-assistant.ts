@@ -1,13 +1,30 @@
 import { useEffect, useMemo } from 'react';
 
+import type { State } from '@/data/types';
 import { useStore } from '@/store/store';
-import { buildAlerts } from './insights';
+import { buildAlerts, type Alert } from './insights';
 import { cancelDigest, scheduleDigest } from './notify';
+
+/**
+ * Último cálculo: o Início e a manutenção em segundo plano pedem os avisos dos
+ * mesmos dados, e eles só mudam com os dados ou com o dia (todas as contas dos
+ * avisos são por dia e por mês).
+ */
+let last: { state: State; day: string; alerts: Alert[] } | null = null;
+
+function alertsOf(state: State) {
+  const now = new Date();
+  const day = now.toDateString();
+  if (last && last.state === state && last.day === day) return last.alerts;
+  const alerts = buildAlerts(state, now);
+  last = { state, day, alerts };
+  return alerts;
+}
 
 /** Avisos do mês, recalculados quando os dados mudam. */
 export function useAlerts() {
   const { state } = useStore();
-  return useMemo(() => buildAlerts(state), [state]);
+  return useMemo(() => alertsOf(state), [state]);
 }
 
 /**
