@@ -392,8 +392,8 @@ Quem não consegue abrir o app pode pedir a exclusão por e-mail (`docs/excluir-
 Os produtos das lojas são configurados antes. Veja a seção Assinatura de `store/app-store.md` e de `store/google-play.md`.
 
 1. Em app.revenuecat.com, crie um projeto chamado **Baiu**.
-2. Adicione o app da **App Store** (bundle `com.pitroibas.baiu`), com a chave de compra dentro do app gerada no App Store Connect.
-3. Adicione o app do **Google Play** (pacote `com.pitroibas.baiu`), com a conta de serviço. Os arquivos das duas lojas vão direto para o painel, nunca por mensagem.
+2. Adicione o app da **App Store** (bundle `br.com.usebaiu`), com a chave de compra dentro do app gerada no App Store Connect.
+3. Adicione o app do **Google Play** (pacote `br.com.usebaiu`), com a conta de serviço. Os arquivos das duas lojas vão direto para o painel, nunca por mensagem.
 4. Em **Product catalog, Entitlements**, crie o direito de uso com o identificador exato `assinatura`. Ligue a ele os produtos `baiu_mensal` e `baiu_anual` (App Store) e `baiu_mensal:mensal` e `baiu_anual:anual` (Google Play).
 5. Em **Offerings**, deixe a oferta `default` como atual, com dois pacotes: **Monthly** (`baiu_mensal` e `baiu_mensal:mensal`) e **Annual** (`baiu_anual` e `baiu_anual:anual`). O app mostra só esses dois tipos de pacote.
 6. Em **Project settings**, confira que **Restore behavior** está em "Transfer to new App User ID".

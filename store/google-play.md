@@ -7,7 +7,7 @@ Ficha pronta para copiar no Play Console e o passo a passo da publicação. As i
 | Campo | Valor |
 | --- | --- |
 | Nome do app | Baiu: Finanças Pessoais |
-| Nome do pacote | com.pitroibas.baiu |
+| Nome do pacote | br.com.usebaiu |
 | Idioma padrão | Português (Brasil) – pt-BR |
 | App ou jogo | App |
 | Gratuito ou pago | Gratuito, com compras no app (assinatura mensal com primeira semana grátis) |

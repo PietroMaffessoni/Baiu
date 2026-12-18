@@ -9,7 +9,7 @@ Ficha pronta para copiar no App Store Connect, e o passo a passo do que precisa 
 | Nome | Baiu: Finanças Pessoais |
 | Subtítulo | Seu dinheiro com fôlego |
 | Idioma principal | Português (Brasil) |
-| Bundle ID | com.pitroibas.baiu |
+| Bundle ID | br.com.usebaiu |
 | SKU | baiu-ios |
 | Categoria principal | Finanças |
 | Categoria secundária | Produtividade |

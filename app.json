@@ -9,7 +9,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.pitroibas.baiu",
+      "bundleIdentifier": "br.com.usebaiu",
       "config": {
         "usesNonExemptEncryption": false
       },
@@ -112,7 +112,7 @@
       }
     },
     "android": {
-      "package": "com.pitroibas.baiu",
+      "package": "br.com.usebaiu",
       "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#0F3238",

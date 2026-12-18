@@ -5,7 +5,7 @@ import { SubFailure, type SubErrorCode, type SubscriptionBackend } from './backe
 import { entitlementFrom, sortPlans, trialOf } from './status';
 import { NO_SUBSCRIPTION, type Entitlement, type Plan } from './types';
 
-const ANDROID_PACKAGE = 'com.pitroibas.baiu';
+const ANDROID_PACKAGE = 'br.com.usebaiu';
 
 const map = (info: CustomerInfo): Entitlement => entitlementFrom(info);
 
