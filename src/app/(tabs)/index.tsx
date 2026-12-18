@@ -120,7 +120,7 @@ export default function Home() {
 
       {/* o Baiu, com o fôlego na barriga */}
       <View style={styles.stageFish}>
-        <Baiu score={folego.score} width={fishW} interactive showScore onDeep />
+        <Baiu score={folego.score} width={fishW} interactive onDeep />
         <View style={styles.moodRow}>
           <T variant="title2" tone="onDeep" align="center">
             {folego.mood.line}

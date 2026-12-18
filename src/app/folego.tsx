@@ -29,7 +29,7 @@ export default function FolegoSheet() {
   return (
     <ScrollView style={styles.screen} contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}>
       <View style={styles.top}>
-        <Baiu score={folego.score} width={220} showScore />
+        <Baiu score={folego.score} width={220} />
         <T variant="title2" align="center" style={{ marginTop: 4 }}>
           {folego.mood.line}
         </T>
