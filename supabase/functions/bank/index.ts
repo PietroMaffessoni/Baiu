@@ -174,7 +174,7 @@ function limiter(n: number) {
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-// ---------- alerta de lentidão (igual em bank, subscription e baiu-chat) ----------
+// ---------- alerta de lentidão (igual em bank e subscription) ----------
 
 /** Resposta mais demorada que isto vira alerta. BAIU_ALERTA_MS muda o limite. */
 const SLOW_MS = 1_000;

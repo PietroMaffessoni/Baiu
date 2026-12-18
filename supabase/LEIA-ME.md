@@ -24,7 +24,7 @@ O que nenhuma das duas enxerga: região, plano, modelos de e-mail, SMTP e os seg
 O Supabase cuida de quatro coisas:
 
 - **Contas.** Cadastro, login, códigos por e-mail, troca de senha e exclusão da conta.
-- **Conversa com IA (adiada).** A função `baiu-chat` leva a pergunta à Anthropic e conta as perguntas de cada pessoa no dia. **A IA está desligada no app desde 27/10/2026, para não ter esse custo no lançamento, e a tela de conversa saiu do app em 18/12/2026 (o código está na tag `antes-da-limpeza`).** Tudo que fala de IA neste guia (a função `baiu-chat`, `ANTHROPIC_API_KEY`, o teste da IA e o apêndice A) fica para quando ela voltar. A migração do assistente roda do mesmo jeito.
+- **Conversa com IA (fora do lançamento).** A IA foi desligada no app em 27/10/2026, para não ter esse custo no lançamento. Em 18/12/2026 a conversa saiu do app e a função `baiu-chat` saiu do servidor e do repositório; tudo está na tag git `antes-da-limpeza`. O que este guia ainda fala de IA (`ANTHROPIC_API_KEY`, o teste da IA e o apêndice A) vale só se ela voltar. A migração do assistente continua: as tabelas dela seguem no banco, sem uso.
 - **Bancos conectados.** A função `bank` faz a ponte com a Polp, que recebe os dados pelo Open Finance por meio da Celcoin.
 - **Assinatura.** As funções conferem no RevenueCat quem assina. A função `subscription` apaga a pessoa do RevenueCat quando ela exclui a conta.
 
@@ -49,7 +49,6 @@ Os registros financeiros ficam só no celular da pessoa. Saldos e movimentos dos
 | `migrations/20261105120000_config.sql` | Tabela `baiu_config` (versões dos termos e limite de perguntas por dia) e funções que só aceitam a versão atual do termo |
 | `migrations/20261106120000_aceites_e_registros.sql` | Registra o aceite de versões novas dos Termos e da Política, e apaga os registros de acesso com mais de 6 meses |
 | `conferencia.sql` | Consulta que confere o banco de dados inteiro (veja "Conferência rápida") |
-| `functions/baiu-chat/index.ts` | Função da conversa com IA |
 | `functions/bank/index.ts` | Função dos bancos conectados |
 | `functions/subscription/index.ts` | Função que apaga a pessoa do RevenueCat |
 | `templates/*.html` | Modelos dos e-mails de código e de senha alterada |
@@ -147,11 +146,10 @@ O envio padrão do Supabase serve só para testes: manda poucos e-mails por hora
 
 ## 6. Funções (Edge Functions)
 
-São três funções, cada uma num arquivo só, sem dependências. Por enquanto, publique só `bank` e `subscription`: a `baiu-chat` é da IA, que está desligada.
+São duas funções, cada uma num arquivo só, sem dependências.
 
 | Nome da função | Arquivo |
 | --- | --- |
-| `baiu-chat` (adiada) | `supabase/functions/baiu-chat/index.ts` |
 | `bank` | `supabase/functions/bank/index.ts` |
 | `subscription` | `supabase/functions/subscription/index.ts` |
 
@@ -374,7 +372,6 @@ Quem não consegue abrir o app pode pedir a exclusão por e-mail (`docs/excluir-
 | O e-mail chega com um link em vez do código | Passo 4: o modelo não foi trocado |
 | O cadastro falha com "dados inválidos" | O gatilho `baiu_check_user` recusou o nome ou o celular. Veja **Logs, Postgres** |
 | Toda chamada de função dá 401 | **Enforce JWT verification** ligado (passo 6) |
-| "A conversa com IA ainda não está disponível" | Falta `ANTHROPIC_API_KEY`, a função `baiu-chat` não foi publicada ou a migração do assistente não rodou. O log da função diz qual |
 | "Conectar banco" diz que não está disponível | Faltam as chaves da Polp, o plano da Polp está inativo ou com fatura atrasada, ou falta a migração dos bancos. O log da função `bank` diz qual |
 | Assinante recebe o pedido para assinar | `REVENUECAT_SECRET_KEY` errada, ou direito de uso com nome diferente de `assinatura` (apêndice B) |
 | Log com "aplique a migração..." | Passo 2 |

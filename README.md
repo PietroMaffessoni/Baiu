@@ -57,7 +57,7 @@ A regra está em `src/lib/folego.ts`.
 
 1. **Assinar:** depois do cadastro, a tela `src/app/assinatura.tsx` mostra o que está incluso, o preço e as condições. A compra acontece na loja do celular; o Baiu nunca vê dados de pagamento.
 2. **Conferir:** o RevenueCat (`src/lib/subscription/revenuecat.ts`) confere os recibos e conhece a pessoa só pelo id da conta. Sem assinatura ativa, o app só abre a tela de assinatura, Minha conta e os textos legais, e deixa exportar os registros.
-3. **No servidor:** a função `bank` (e a `baiu-chat`, quando a IA voltar) pergunta ao RevenueCat se a pessoa assina antes de gastar com a Polp. Desconectar bancos e excluir a conta funcionam sempre. Uma tarefa diária (pg_cron chamando a função `bank`) cancela na Polp as autorizações de quem está sem assinatura há mais de 7 dias, para o Baiu não pagar por bancos que ninguém usa.
+3. **No servidor:** a função `bank` pergunta ao RevenueCat se a pessoa assina antes de gastar com a Polp. Desconectar bancos e excluir a conta funcionam sempre. Uma tarefa diária (pg_cron chamando a função `bank`) cancela na Polp as autorizações de quem está sem assinatura há mais de 7 dias, para o Baiu não pagar por bancos que ninguém usa.
 4. **Cancelar:** em Ajustes, Assinatura, o app explica e abre a página da loja. Dois dias antes do fim da semana grátis, uma notificação avisa.
 5. **Excluir a conta:** a função `supabase/functions/subscription` apaga o cadastro no RevenueCat.
 
@@ -67,7 +67,7 @@ Sem as chaves do RevenueCat no build, a cobrança fica desligada e o app, libera
 
 Os avisos e as contas que se repetem são calculados no aparelho (`src/lib/assistant/insights.ts`): o Baiu agrupa gastos parecidos ("Açaí do Zé" e "Açaí Concept" viram açaí; Enel e Cemig viram conta de luz) e compara com o mês passado. No Início aparece um aviso por vez; o que ainda não foi visto vira uma notificação, entre 10h e 20h, sem valores.
 
-A conversa com o Baiu (respostas prontas no aparelho e IA pela função `supabase/functions/baiu-chat`) saiu do lançamento. O código do app está na tag `antes-da-limpeza`; para trazer de volta, recupere de lá as telas `baiu` e `assistente-dados`, `src/components/chat.tsx` e `src/lib/assistant/{context,local,remote,text}.ts`, cadastre `ANTHROPIC_API_KEY` e devolva aos textos legais e às lojas as partes da IA.
+A conversa com o Baiu (respostas prontas no aparelho e IA pela função `baiu-chat`) saiu do lançamento, do app e do servidor. O código está na tag `antes-da-limpeza`; para trazer de volta, recupere de lá as telas `baiu` e `assistente-dados`, `src/components/chat.tsx`, `src/lib/assistant/{context,local,remote,text}.ts` e `supabase/functions/baiu-chat`, publique a função, cadastre `ANTHROPIC_API_KEY` e devolva aos textos legais e às lojas as partes da IA.
 
 ## Rodar no computador
 
@@ -92,7 +92,7 @@ npx eas-cli build --platform ios --profile preview       # pede o login da Apple
 
 ```bash
 npm test            # testes de lógica (saldos, fôlego, vencimentos, investimentos, cripto, CSV, contas)
-npm run test:sql    # testa o SQL do servidor num Postgres embutido e as funções da IA, dos bancos e da assinatura, sem internet
+npm run test:sql    # testa o SQL do servidor num Postgres embutido e as funções dos bancos e da assinatura, sem internet
 npm run typecheck   # TypeScript
 npm run lint        # ESLint
 npm run test:carga  # 100 e depois 1000 pessoas ao mesmo tempo nos bancos conectados (k6), sem internet
@@ -125,7 +125,7 @@ src/
 docs/             privacidade, termos, suporte e exclusão de conta, publicados pelo GitHub
 e2e/              roteiros de navegador (e2e/roteiros) e o gerador das imagens das lojas
 carga/            teste de carga com o k6: servidor local com as funções e os serviços de fora simulados
-supabase/         SQL do servidor, funções da IA, dos bancos e da assinatura, modelos de e-mail e guia de configuração
+supabase/         SQL do servidor, funções dos bancos e da assinatura, modelos de e-mail e guia de configuração
 store/            fichas da App Store e do Google Play e imagens das lojas
 ```
 

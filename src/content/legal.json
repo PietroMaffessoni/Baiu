@@ -32,7 +32,6 @@
           "As contas, saldos, movimentos, vencimentos, investimentos e preferências, digitados por você ou trazidos dos seus bancos, ficam guardados apenas no seu aparelho. Nada disso fica no servidor.",
           "Esses dados são cifrados com XChaCha20-Poly1305. A chave fica no Keychain do iPhone ou no Keystore do Android, presa a este aparelho e separada por conta: quem entra com outra conta no mesmo aparelho não consegue ler os seus registros.",
           "A categoria de cada movimento (mercado, salário, transporte...) é escolhida no próprio aparelho. Nos movimentos que vêm dos bancos, o app também considera a categoria sugerida pela Polp (veja Bancos conectados). Quando você corrige uma categoria, o Baiu aprende e guarda essa regra só no seu aparelho.",
-          "A conversa com o Baiu também fica só no aparelho, cifrada junto com os seus registros. Você pode apagá-la a qualquer momento na própria conversa.",
           "No começo do app, você pode dizer para quem é o Baiu, a sua idade e o que faria com o dinheiro, para ver a conta do quanto escapa na vida inteira. Essas respostas ficam só na tela: não são guardadas nem enviadas."
         ]
       },
@@ -170,7 +169,7 @@
       {
         "heading": "O que é o Baiu",
         "body": [
-          "O Baiu é uma ferramenta para você organizar suas finanças pessoais: registrar contas, movimentos, vencimentos e investimentos, acompanhar um indicador de saúde financeira, o fôlego, e conversar com o Baiu, um assistente que avisa sobre gastos fora do normal e tira dúvidas sobre dinheiro.",
+          "O Baiu é uma ferramenta para você organizar suas finanças pessoais: registrar contas, movimentos e vencimentos, ver seus saldos e investimentos, acompanhar um indicador de saúde financeira, o fôlego, e receber os avisos do Baiu quando um gasto foge do normal.",
           "O Baiu não é banco, instituição de pagamento nem corretora. Ele não movimenta dinheiro e não faz pagamentos. Se você quiser, ele se conecta aos seus bancos pelo Open Finance, só para leitura."
         ]
       },
@@ -195,9 +194,9 @@
         ]
       },
       {
-        "heading": "Sugestões e conversas não são recomendação",
+        "heading": "Sugestões não são recomendação",
         "body": [
-          "O fôlego, os selos, os próximos passos, os avisos e as respostas do Baiu são sugestões educativas e gerais, calculadas a partir do que você registra. Eles não são recomendação de investimento, consultoria financeira, contábil, tributária ou jurídica, e não consideram seu perfil completo.",
+          "O fôlego, os selos, os próximos passos e os avisos do Baiu são sugestões educativas e gerais, calculadas a partir do que você registra. Eles não são recomendação de investimento, consultoria financeira, contábil, tributária ou jurídica, e não consideram seu perfil completo.",
           "O Baiu não indica ativos específicos, como ações, fundos ou criptomoedas, e não promete rentabilidade. Confira números e condições antes de decidir.",
           "Antes de decisões financeiras importantes, procure um profissional habilitado."
         ]
@@ -249,6 +248,7 @@
   "changes": [
     "A Polp, empresa que conecta seus bancos, envia a descrição dos movimentos e o nome dos estabelecimentos à OpenAI, nos Estados Unidos, para sugerir a categoria de cada um. Esses dados não são usados para treinar modelos, e o Baiu pede sua autorização antes de conectar um banco.",
     "Os termos agora trazem o CPF e o endereço de quem oferece o Baiu, como pede a lei do comércio eletrônico.",
+    "A conversa com o Baiu saiu do app: a política não fala mais dela, e os termos descrevem o Baiu como ele é hoje, com os avisos de gastos.",
     "Quando os textos mudarem, você vê o resumo e aceita de novo, como agora."
   ]
 }

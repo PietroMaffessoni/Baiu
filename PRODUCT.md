@@ -32,7 +32,7 @@ Uso no celular, em sessões curtas: conferir saldo consolidado, ver um gasto que
 
 - Versão 1.0: conta de usuário (Supabase, código por e-mail), registros financeiros só no aparelho e cifrados, modo exemplo sem conta.
 - Conexão real com bancos pelo Open Finance, via Polp (plano de produção pendente). Contas manuais continuam possíveis.
-- Avisos do Baiu: calculados no aparelho, um por vez no Início. A conversa com o Baiu (respostas prontas e IA da Anthropic) saiu do lançamento (IA desligada em 27/10/2026, conversa removida em 18/12/2026); o código está na tag `antes-da-limpeza`. A função `baiu-chat` do servidor continua publicada, sem uso pelo app.
+- Avisos do Baiu: calculados no aparelho, um por vez no Início. A conversa com o Baiu (respostas prontas e IA da Anthropic) saiu do lançamento (IA desligada em 27/10/2026, conversa removida em 18/12/2026); o código está na tag `antes-da-limpeza`. A função `baiu-chat` também saiu do servidor (18/12/2026).
 - Investimentos: só os que vêm da corretora conectada, somados em Contas e no Início. A aba Investir e o cadastro manual de aplicações saíram do lançamento (16/12/2026) e estão na mesma tag.
 - Monetização: assinatura mensal com a primeira semana grátis, pelas lojas, conferida pelo RevenueCat. R$ 24,90 por mês, decidido em 27/10/2026 para cobrir as lojas e a Polp (plano Pro e R$ 3,60 por banco conectado). Plano anual: R$ 229,90 (decidido em 27/10/2026), cerca de R$ 19,16 por mês.
 - Indefinido: fórmula final do índice de saúde financeira (a regra atual é simples e explicável, em `src/lib/folego.ts`).

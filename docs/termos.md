@@ -6,7 +6,7 @@ Ao criar uma conta ou usar o Baiu, você concorda com estes termos. Eles são cu
 
 ## O que é o Baiu
 
-O Baiu é uma ferramenta para você organizar suas finanças pessoais: registrar contas, movimentos, vencimentos e investimentos, acompanhar um indicador de saúde financeira, o fôlego, e conversar com o Baiu, um assistente que avisa sobre gastos fora do normal e tira dúvidas sobre dinheiro.
+O Baiu é uma ferramenta para você organizar suas finanças pessoais: registrar contas, movimentos e vencimentos, ver seus saldos e investimentos, acompanhar um indicador de saúde financeira, o fôlego, e receber os avisos do Baiu quando um gasto foge do normal.
 
 O Baiu não é banco, instituição de pagamento nem corretora. Ele não movimenta dinheiro e não faz pagamentos. Se você quiser, ele se conecta aos seus bancos pelo Open Finance, só para leitura.
 
@@ -34,9 +34,9 @@ Arrependimento e reembolso: você pode desistir em até 7 dias depois de uma cob
 
 Sem assinatura ativa, seus registros continuam guardados no aparelho: você pode exportá-los, sair ou excluir a conta a qualquer momento. Excluir a conta não cancela a assinatura na loja; cancele antes. Os bancos conectados fazem parte da assinatura: 7 dias depois que ela termina, o Baiu cancela as autorizações do Open Finance. O que já tinha vindo dos bancos continua no aparelho, como contas manuais, e você pode conectar de novo se voltar a assinar.
 
-## Sugestões e conversas não são recomendação
+## Sugestões não são recomendação
 
-O fôlego, os selos, os próximos passos, os avisos e as respostas do Baiu são sugestões educativas e gerais, calculadas a partir do que você registra. Eles não são recomendação de investimento, consultoria financeira, contábil, tributária ou jurídica, e não consideram seu perfil completo.
+O fôlego, os selos, os próximos passos e os avisos do Baiu são sugestões educativas e gerais, calculadas a partir do que você registra. Eles não são recomendação de investimento, consultoria financeira, contábil, tributária ou jurídica, e não consideram seu perfil completo.
 
 O Baiu não indica ativos específicos, como ações, fundos ou criptomoedas, e não promete rentabilidade. Confira números e condições antes de decidir.
 

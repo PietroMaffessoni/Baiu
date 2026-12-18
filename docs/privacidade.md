@@ -38,8 +38,6 @@ Esses dados são cifrados com XChaCha20-Poly1305. A chave fica no Keychain do iP
 
 A categoria de cada movimento (mercado, salário, transporte...) é escolhida no próprio aparelho. Nos movimentos que vêm dos bancos, o app também considera a categoria sugerida pela Polp (veja Bancos conectados). Quando você corrige uma categoria, o Baiu aprende e guarda essa regra só no seu aparelho.
 
-A conversa com o Baiu também fica só no aparelho, cifrada junto com os seus registros. Você pode apagá-la a qualquer momento na própria conversa.
-
 No começo do app, você pode dizer para quem é o Baiu, a sua idade e o que faria com o dinheiro, para ver a conta do quanto escapa na vida inteira. Essas respostas ficam só na tela: não são guardadas nem enviadas.
 
 ## Bancos conectados (Open Finance)

@@ -4,7 +4,7 @@
 // e sabe quem tem a assinatura ativa, conhecendo a pessoa só pelo id da conta.
 // Esta função apaga esse cadastro no RevenueCat quando a pessoa exclui a conta
 // (LGPD: a eliminação chega aos operadores). A conferência da assinatura fica
-// nas funções que custam dinheiro (bank e baiu-chat).
+// na função que custa dinheiro (bank).
 //
 // Segredos (Edge Functions, Secrets):
 //   REVENUECAT_SECRET_KEY   obrigatório (chave secreta da API v1 do RevenueCat)
@@ -34,7 +34,7 @@ function background(p: Promise<unknown>) {
   (globalThis as { EdgeRuntime?: { waitUntil(p: Promise<unknown>): void } }).EdgeRuntime?.waitUntil(p);
 }
 
-// ---------- alerta de lentidão (igual em bank, subscription e baiu-chat) ----------
+// ---------- alerta de lentidão (igual em bank e subscription) ----------
 
 /** Resposta mais demorada que isto vira alerta. BAIU_ALERTA_MS muda o limite. */
 const SLOW_MS = 1_000;

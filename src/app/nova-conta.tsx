@@ -259,7 +259,7 @@ export default function NovaConta() {
               </T>
               {kind === 'investimento' && (
                 <T variant="caption" tone="ink3" style={{ marginTop: 6 }}>
-                  Só o dinheiro fora das aplicações. Cada investimento você cadastra em seguida.
+                  Só o dinheiro fora das aplicações. Para ver os investimentos, conecte a corretora pelo Open Finance.
                 </T>
               )}
               <Amount cents={cents} />

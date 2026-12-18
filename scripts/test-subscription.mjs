@@ -1,10 +1,9 @@
-// Testa a assinatura no servidor, em Node, com Supabase, RevenueCat, Polp e
-// IA simulados. Nada vai para a internet.
+// Testa a assinatura no servidor, em Node, com Supabase, RevenueCat e Polp
+// simulados. Nada vai para a internet.
 // - supabase/functions/subscription: apaga o cadastro no RevenueCat na exclusão da conta;
-// - bank e baiu-chat: só quem assina usa o que custa dinheiro.
+// - bank: só quem assina usa o que custa dinheiro.
 // Rodar: npm run test:sql
 import { handle as bank, _resetCache, _resetSubscriptions as resetBank } from '../supabase/functions/bank/index.ts';
-import { handle as chat, _resetSubscriptions as resetChat } from '../supabase/functions/baiu-chat/index.ts';
 import { handle as subscription } from '../supabase/functions/subscription/index.ts';
 
 const results = [];
@@ -58,7 +57,6 @@ function world({
       if (u.pathname === '/auth/v1/user') return user ? res(200, { id: user }) : res(401, {});
       if (u.pathname === '/rest/v1/bank_connections')
         return res(200, [{ item_id: 'item-1', institution: 'Nubank', created_at: '2026-10-15T10:00:00Z', revoked_at: null, products: [] }]);
-      if (u.pathname === '/rest/v1/rpc/assistant_take') return res(200, { ok: true, remaining: 5 });
       if (u.pathname.startsWith('/rest/v1/rpc/')) return res(200, null);
       return res(404, {});
     }
@@ -69,8 +67,6 @@ function world({
       }
       return res(200, { data: [], meta: { next_cursor: null } });
     }
-    if (u.pathname === '/v1/messages')
-      return res(200, { content: [{ type: 'text', text: 'Guarde 10%.' }], stop_reason: 'end_turn' });
     return res(404, {});
   };
   return { http, calls };
@@ -99,11 +95,6 @@ const callBank = (body, w = world(), e) => {
   _resetCache();
   resetBank();
   return run(bank, 'bank', body, w, e);
-};
-const question = { messages: [{ role: 'user', content: 'Onde economizar?' }], consentVersion: '2026-10-15' };
-const callChat = (w = world(), e) => {
-  resetChat();
-  return run(chat, 'baiu-chat', question, w, e);
 };
 const rcCalls = (calls) => calls.filter((c) => c.url.startsWith('https://api.revenuecat.com'));
 
@@ -214,44 +205,6 @@ ok(
   ok('bancos: guarda a conferência por alguns minutos', rcCalls(w.calls).length === 1);
 }
 
-// ---------- conversa com IA ----------
-{
-  const r = await callChat();
-  ok('IA: quem assina conversa', r.status === 200 && r.body.text === 'Guarde 10%.', JSON.stringify(r.body));
-}
-{
-  const r = await callChat(world({ ent: null }));
-  ok(
-    'IA: sem assinatura, 402 antes de gastar a cota ou chamar a IA',
-    r.status === 402 &&
-      r.body.error === 'subscription' &&
-      !r.calls.some((c) => c.url.includes('assistant_take') || c.url.includes('/v1/messages')),
-  );
-}
-ok('IA: login vencido, 401', (await callChat(world({ user: null }))).status === 401);
-{
-  const r = await callChat(world({ ent: null }), env({ REVENUECAT_SECRET_KEY: undefined }));
-  ok(
-    'IA: sem a chave do RevenueCat, indisponível e não gasta cota nem IA',
-    r.status === 503 &&
-      r.body.error === 'not_configured' &&
-      !r.calls.some((c) => c.url.includes('assistant_take') || c.url.includes('/v1/messages')),
-  );
-}
-{
-  const r = await callChat(world({ ent: null }), env({ REVENUECAT_SECRET_KEY: undefined, BAIU_SUBSCRIPTION_OFF: '1' }));
-  ok('IA: BAIU_SUBSCRIPTION_OFF=1 libera sem conferir (só testes)', r.status === 200 && rcCalls(r.calls).length === 0);
-}
-{
-  const r = await callChat(world({ rc: 'cai' }));
-  ok(
-    'IA: RevenueCat fora do ar não libera, pede para tentar de novo',
-    r.status === 503 && r.body.error === 'busy' && !r.calls.some((c) => c.url.includes('/v1/messages')),
-  );
-}
-ok('IA: RevenueCat com erro 500 não libera', (await callChat(world({ rc: 500 }))).body.error === 'busy');
-ok('IA: chave do RevenueCat recusada, indisponível', (await callChat(world({ rc: 401 }))).body.error === 'not_configured');
-
 // ---------- exclusão da conta ----------
 const forget = (w = world(), e = env(), headers = {}, body = { action: 'forget' }) =>
   run(subscription, 'subscription', body, w, e, headers);
@@ -320,12 +273,6 @@ ok(
     await forget(slow('revenuecat.com', 60), e);
     await tick();
     ok('alerta: exclusão lenta avisa e aponta o RevenueCat', hooks.length === 1 && hooks[0].text.includes('subscription/forget') && hooks[0].text.includes('assinatura (RevenueCat)'));
-    await callChat(slow('/v1/messages', 80), e);
-    await tick();
-    ok('alerta: a IA demorar para escrever não conta', hooks.length === 1);
-    await callChat(slow('/rpc/assistant_take', 60), e);
-    await tick();
-    ok('alerta: na conversa, demora fora da IA avisa', hooks.length === 2 && hooks[1].text.includes('baiu-chat/pergunta') && hooks[1].text.includes('banco de dados'));
   } finally {
     console.warn = warn;
   }
