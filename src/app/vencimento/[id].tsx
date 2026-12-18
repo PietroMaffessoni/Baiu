@@ -78,7 +78,7 @@ export default function VencimentoDetalhe() {
         <T variant="title2" style={{ marginTop: 10 }}>
           {bill.title}
         </T>
-        <View style={{ marginTop: -10 }}>
+        <View style={{ marginTop: 4 }}>
           <BigMoney value={-bill.amount} size={38} />
         </View>
 

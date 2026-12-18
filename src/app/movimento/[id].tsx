@@ -75,7 +75,7 @@ export default function MovimentoDetalhe() {
         <T variant="title2" style={{ marginTop: 14 }}>
           {tx.description || cat.label}
         </T>
-        <View style={{ marginTop: -10 }}>
+        <View style={{ marginTop: 4 }}>
           <BigMoney value={signed === 0 ? tx.amount : signed} size={38} />
         </View>
 
