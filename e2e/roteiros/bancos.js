@@ -2,7 +2,13 @@
 // confirmação), categorias, atualização, histórico de autorizações e cancelamento.
 module.exports = async ({ page, step, go, btn, tap, field, text, W, signup, PASSWORD }) => {
   const CPF = '52998224725';
+  // a autorização do envio à OpenAI (pela Polp) vem antes de tudo e libera o Continuar
+  const authorize = async () => {
+    await page.getByRole('checkbox', { name: 'Autorizo esse envio à OpenAI, nos Estados Unidos' }).first().click();
+    await W(300);
+  };
   const connect = async (bank = 'Banco Exemplo') => {
+    await authorize();
     await btn('Continuar', { wait: 1200 });
     await btn(bank, { wait: 700 });
     await field('CPF do titular da conta').fill(CPF);
@@ -25,8 +31,13 @@ module.exports = async ({ page, step, go, btn, tap, field, text, W, signup, PASS
   await step('03 explica e mostra os termos da Celcoin (Disclaimer #1)', () => btn('Conecte seu banco', { wait: 1200 }), [
     'Conectar seu banco', 'O Baiu nunca vê sua senha', 'só para leitura', 'Celcoin', 'Polp', 'não guarda seus movimentos no servidor',
     'Ao continuar, você declara que concorda com os Termos de Uso', 'Norma de Privacidade Externa', 'Compliance e Regulatório', 'Continuar',
+    'Inteligência artificial nas categorias', 'a Polp envia à OpenAI', 'Autorizo esse envio à OpenAI',
   ], ['Pluggy']);
+  await step('03b sem autorizar o envio à OpenAI, continuar fica desligado', async () => {
+    if (!(await page.getByRole('button', { name: 'Continuar', exact: true }).first().isDisabled())) throw new Error('continuar liberado sem autorização');
+  });
   await step('04 escolhe o banco, com busca sem acento', async () => {
+    await authorize();
     await btn('Continuar', { wait: 1500 });
     await field('Buscar banco').fill('exemplo');
     await W(400);

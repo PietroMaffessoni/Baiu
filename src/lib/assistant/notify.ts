@@ -18,7 +18,7 @@ export async function scheduleDigest(alerts: Alert[], now = new Date()): Promise
   await Notifications.cancelScheduledNotificationAsync(ALERTS_ID).catch(() => {});
   await Notifications.scheduleNotificationAsync({
     identifier: ALERTS_ID,
-    content: { title: 'O Baiu notou uma coisa', body: digestBody(alerts), data: { url: '/baiu' } },
+    content: { title: 'O Baiu notou uma coisa', body: digestBody(alerts), data: { url: '/' } },
     trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: nextSlot(now), channelId: ALERTS_CHANNEL },
   });
   return true;

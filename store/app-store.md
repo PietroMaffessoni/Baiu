@@ -40,8 +40,8 @@ Conecte ou cadastre conta corrente, reserva, cartão de crédito e corretora. O 
 REGISTRE O QUE ENTRA E O QUE SAI
 Com os bancos conectados, tudo chega sozinho. Nas contas manuais, entradas, gastos e transferências em poucos toques. O extrato mostra cada dia do mês e quanto você guardou.
 
-CONVERSE COM O BAIU
-O Baiu fica de olho nos seus gastos e avisa quando algo foge do normal, como um mês com mais açaí do que o anterior ou uma conta de luz acima da média. Ele reconhece as contas que se repetem e responde suas dúvidas: onde economizar, como montar a reserva, por onde começar a investir. Tudo calculado no seu celular.
+RECEBA OS AVISOS DO BAIU
+O Baiu fica de olho nos seus gastos e avisa quando algo foge do normal, como um mês com mais açaí do que o anterior ou uma conta de luz acima da média. Tudo calculado no seu celular.
 
 ENTENDA SEU FÔLEGO
 O fôlego vai de 0 a 100 e soma quatro pilares: gastar menos do que entrou, ter reserva de emergência, manter os vencimentos em dia e investir com constância. O app mostra a conta de cada pilar e o próximo passo para o Baiu encher.
@@ -78,7 +78,7 @@ Em App Store Connect, Privacidade do app, declare que o app **coleta dados**, co
 
 Todos os outros tipos: não coletados. "Outras informações financeiras" cobre os bancos conectados pelo Open Finance (opcional): os dados vêm do banco pela Celcoin e pela Polp, que mantêm a autorização ligada à conta da pessoa, e passam pelo nosso servidor até o aparelho. Por isso ficam vinculados. "Histórico de compras" e "ID do usuário" vêm da assinatura: o RevenueCat recebe o id da conta (um código aleatório) e os recibos da App Store para saber se a assinatura está ativa. "Outros tipos de dados" é a resposta opcional de como a pessoa conheceu o Baiu (Instagram, indicação...), guardada com o cadastro para saber quais canais trazem gente. O manifesto de privacidade do app já declara esses sete tipos.
 
-A conversa com IA está desligada nesta versão (`AI_ENABLED` em `src/lib/assistant/remote.ts`): o Baiu responde só com respostas calculadas no aparelho. Quando ela voltar, a diretriz 5.1.2(i) da Apple pede que o app diga claramente quando dados pessoais vão para uma IA de terceiros e peça permissão antes (o app já tem essa tela), e é preciso voltar a declarar "Outro conteúdo do usuário" aqui e no manifesto.
+A conversa com o Baiu saiu desta versão: nada no app abre a tela `/baiu`, e a IA da Anthropic continua desligada (`AI_ENABLED` em `src/lib/assistant/remote.ts`). Se ela voltar, a diretriz 5.1.2(i) da Apple pede que o app diga claramente quando dados pessoais vão para uma IA de terceiros e peça permissão antes (o app já tem essa tela), e é preciso voltar a declarar "Outro conteúdo do usuário" aqui e no manifesto.
 
 ## Criptografia (conformidade de exportação)
 
@@ -89,7 +89,7 @@ O app já declara `ITSAppUsesNonExemptEncryption = false`, então o App Store Co
 - Login: necessário. Crie pelo app uma conta só para a revisão e informe e-mail e senha nos campos de login de demonstração.
 - Notas para o revisor:
 
-> Para ver o app com dados prontos, toque em "Explorar com dados de exemplo" na primeira tela; essa é a única parte sem conta. Para o uso real, entre com a conta de demonstração informada acima. Em Contas, "Conectar banco" abre a conexão pelo Open Finance (Polp e Celcoin). Ela pede o CPF do titular e a autorização no app do banco. Também dá para cadastrar uma conta à mão e registrar um movimento pelo botão + na tela inicial. O app tem assinatura com a primeira semana grátis (assinatura com renovação automática, grupo "Baiu"). A conta de demonstração não tem assinatura: depois do login aparece a tela de assinatura, onde dá para começar a semana grátis com uma conta Sandbox. Cancelar fica em Ajustes, Assinatura. Os registros financeiros ficam só no aparelho, criptografados; o servidor guarda apenas nome, e-mail e celular. A conta pode ser excluída em Ajustes, Minha conta, Excluir conta. O bloqueio por Face ID é opcional e fica em Ajustes. As notificações locais lembram vencimentos cadastrados e avisam gastos fora do normal. O assistente abre pelo balão "Conversar com o Baiu" na tela inicial; no exemplo ele usa respostas prontas, e com a conta a conversa com inteligência artificial (Anthropic) é opcional e pede consentimento explícito antes do primeiro envio, mostrando o que será enviado.
+> Para ver o app com dados prontos, toque em "Explorar com dados de exemplo" na primeira tela; essa é a única parte sem conta. Para o uso real, entre com a conta de demonstração informada acima. Em Contas, "Conectar banco" abre a conexão pelo Open Finance (Polp e Celcoin). Ela pede o CPF do titular e a autorização no app do banco. Também dá para cadastrar uma conta à mão e registrar um movimento pelo botão + na tela inicial. O app tem assinatura com a primeira semana grátis (assinatura com renovação automática, grupo "Baiu"). A conta de demonstração não tem assinatura: depois do login aparece a tela de assinatura, onde dá para começar a semana grátis com uma conta Sandbox. Cancelar fica em Ajustes, Assinatura. Os registros financeiros ficam só no aparelho, criptografados; o servidor guarda apenas nome, e-mail e celular. A conta pode ser excluída em Ajustes, Minha conta, Excluir conta. O bloqueio por Face ID é opcional e fica em Ajustes. As notificações locais lembram vencimentos cadastrados e avisam gastos fora do normal. Os avisos de gastos aparecem num balão na tela inicial e são calculados no aparelho. Antes de conectar um banco, o app explica que a Polp envia à OpenAI a descrição dos movimentos para sugerir categorias e pede autorização explícita para esse envio; sem ela, não dá para conectar.
 
 - Contato da revisão: seu nome, telefone e e-mail.
 
@@ -107,7 +107,7 @@ A Apple só libera assinaturas depois do contrato de apps pagos. Faça na ordem:
 | Duração | 1 mês |
 | Preço | o valor escolhido (R$ 24,90 por mês) |
 | Nome exibido (pt-BR) | Baiu mensal |
-| Descrição (pt-BR) | Bancos conectados, avisos de gastos e o Baiu assistente |
+| Descrição (pt-BR) | Bancos conectados, avisos de gastos, fôlego e vencimentos |
 
 3. Em **Ofertas introdutórias**, crie um **Teste gratuito de 1 semana**, para todos os países e para novos assinantes.
 4. Em **Informações de revisão**, envie a captura `store/imagens/revisao-assinatura.png` e cole as notas para o revisor. A primeira assinatura vai para revisão junto com uma versão do app.
@@ -124,10 +124,9 @@ As capturas já estão prontas em `store/imagens/app-store/`, no tamanho de iPho
 | --- | --- | --- |
 | 1 | `01-inicio.jpg` | Seu dinheiro com fôlego |
 | 2 | `02-bancos.jpg` | Conecte seus bancos |
-| 3 | `03-assistente.jpg` | O Baiu do seu lado |
-| 4 | `04-folego.jpg` | Entenda sua nota |
-| 5 | `05-extrato.jpg` | Veja para onde foi |
-| 6 | `06-vencimentos.jpg` | Nenhum vencimento esquecido |
+| 3 | `03-folego.jpg` | Entenda sua nota |
+| 4 | `04-extrato.jpg` | Veja para onde foi |
+| 5 | `05-vencimentos.jpg` | Nenhum vencimento esquecido |
 
 Elas usam os dados de exemplo do próprio app; a de bancos usa o banco de teste. Para refazer todas, por exemplo depois de mudar uma tela: `npm run store:images`.
 

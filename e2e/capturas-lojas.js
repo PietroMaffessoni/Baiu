@@ -24,7 +24,6 @@ const url = (p) => 'file:///' + p.replace(/\\/g, '/');
 const SHOTS = [
   ['inicio', 'Seu dinheiro com fôlego', 'O Baiu enche a cada bom hábito.'],
   ['bancos', 'Conecte seus bancos', 'Pelo Open Finance, tudo chega sozinho.'],
-  ['assistente', 'O Baiu do seu lado', 'Tire dúvidas e veja onde economizar.'],
   ['folego', 'Entenda sua nota', 'Quatro pilares e o próximo passo, em reais.'],
   ['extrato', 'Veja para onde foi', 'O extrato do mês, dia a dia.'],
   ['vencimentos', 'Nenhum vencimento esquecido', 'Lembrete um dia antes e no dia.'],
@@ -75,11 +74,7 @@ async function captureRaw(browser) {
     };
     await t.go('/');
     await t.btn('Explorar com dados de exemplo', { wait: 4500 });
-    // a conversa abre pelo aviso do Baiu, que some da tela inicial depois de visto
-    await t.btn('Conversar sobre isso', { wait: 1500 });
-    await t.btn('Onde posso economizar?', { wait: 2000 });
-    await shot('assistente');
-    await back();
+    // o Início com o aviso do Baiu
     await shot('inicio');
     // o Baiu sozinho, para o banner do Google Play
     const baiu = page.getByRole('button', { name: /^Baiu, / }).first();
@@ -109,6 +104,8 @@ async function captureRaw(browser) {
     const t = tools(page, 'lojas');
     await t.signup('Helena Prado', 'helena.prado@gmail.com', '11996421873');
     await t.btn('Conecte seu banco', { wait: 1200 });
+    await page.getByRole('checkbox', { name: 'Autorizo esse envio à OpenAI, nos Estados Unidos' }).first().click();
+    await t.W(300);
     await t.btn('Continuar', { wait: 1500 });
     await t.btn('Banco Exemplo', { wait: 700 });
     await t.field('CPF do titular da conta').fill('52998224725');

@@ -42,8 +42,8 @@ Conecte ou cadastre conta corrente, reserva, cartão de crédito e corretora. O 
 REGISTRE O QUE ENTRA E O QUE SAI
 Com os bancos conectados, tudo chega sozinho. Nas contas manuais, entradas, gastos e transferências em poucos toques. O extrato mostra cada dia do mês e quanto você guardou.
 
-CONVERSE COM O BAIU
-O Baiu fica de olho nos seus gastos e avisa quando algo foge do normal, como um mês com mais açaí do que o anterior ou uma conta de luz acima da média. Ele reconhece as contas que se repetem e responde suas dúvidas: onde economizar, como montar a reserva, por onde começar a investir. Tudo calculado no seu celular.
+RECEBA OS AVISOS DO BAIU
+O Baiu fica de olho nos seus gastos e avisa quando algo foge do normal, como um mês com mais açaí do que o anterior ou uma conta de luz acima da média. Tudo calculado no seu celular.
 
 ENTENDA SEU FÔLEGO
 O fôlego vai de 0 a 100 e soma quatro pilares: gastar menos do que entrou, ter reserva de emergência, manter os vencimentos em dia e investir com constância. O app mostra a conta de cada pilar e o próximo passo para o Baiu encher.
@@ -71,9 +71,9 @@ O Baiu é uma ferramenta de organização. Ele não movimenta dinheiro e não in
 | --- | --- | --- |
 | Ícone | `icone-512.png` | 512 × 512, PNG |
 | Gráfico de destaque | `banner-1024x500.jpg` | 1024 × 500, JPEG ou PNG sem transparência |
-| Capturas de celular | `01-inicio.jpg` a `06-vencimentos.jpg` | de 2 a 8, proporção 9:16 |
+| Capturas de celular | `01-inicio.jpg` a `05-vencimentos.jpg` | de 2 a 8, proporção 9:16 |
 
-Ordem e legendas: início ("Seu dinheiro com fôlego"), bancos conectados, o Baiu assistente, fôlego, extrato e vencimentos. As capturas usam os dados de exemplo do próprio app; a de bancos usa o banco de teste. Para refazer: `npm run store:images`.
+Ordem e legendas: início ("Seu dinheiro com fôlego"), bancos conectados, fôlego, extrato e vencimentos. As capturas usam os dados de exemplo do próprio app; a de bancos usa o banco de teste. Para refazer: `npm run store:images`.
 
 ## Conteúdo do app
 

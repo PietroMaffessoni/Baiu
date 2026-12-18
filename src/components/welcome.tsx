@@ -111,7 +111,7 @@ export function Welcome({
           </T>
           {avail >= 680 ? (
             <T variant="body" tone="onDeep2" style={{ marginTop: 12, maxWidth: 360 }}>
-              Reúna suas contas, converse com o Baiu sobre seu dinheiro e veja ele ganhar fôlego a cada bom hábito.
+              Reúna suas contas, saiba quando um gasto foge do normal e veja o Baiu ganhar fôlego a cada bom hábito.
             </T>
           ) : null}
         </Animated.View>

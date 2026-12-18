@@ -131,7 +131,7 @@ export function useReminderRouting(enabled: boolean) {
     let alive = true;
     const go = (n: Notifications.Notification) => {
       const url = n.request.content.data?.url;
-      if (typeof url === 'string' && url.startsWith('/')) router.push(url as '/vencimentos' | '/baiu' | '/assinatura');
+      if (typeof url === 'string' && url.startsWith('/')) router.push(url as '/' | '/vencimentos' | '/assinatura');
     };
     Notifications.getLastNotificationResponseAsync().then((r) => {
       if (alive && r?.notification) go(r.notification);

@@ -144,13 +144,20 @@ export default function Home() {
         </Link>
       </View>
 
-      {/* o Baiu fala: o que notou nos gastos ou o convite para conversar */}
+      {/* o Baiu fala: o que notou nos gastos ou a apresentação */}
       <BaiuSays
         alerts={unseen}
         greeted={state.assistant.greeted}
         firstName={profile?.fullName.split(' ')[0]}
         hide={hide}
-        onOpen={() => router.push('/baiu')}
+        onGreeted={() => dispatch({ type: 'setAssistant', patch: { greeted: true } })}
+        onBill={(b, id) => {
+          dispatch({ type: 'alertsSeen', ids: [id] });
+          router.push({
+            pathname: '/vencimento/novo',
+            params: { title: b.title, amount: String(Math.round(b.amount * 100)), category: b.category, day: String(b.day) },
+          });
+        }}
         onDismiss={(ids) => dispatch({ type: 'alertsSeen', ids })}
       />
 

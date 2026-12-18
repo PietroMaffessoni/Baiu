@@ -179,9 +179,9 @@ function Paywall({ ent, locked }: { ent: Entitlement | null; locked: boolean }) 
           text="Cada entrada e saída chega sozinha, já separada por categoria."
         />
         <Point
-          icon="chat"
-          title="O Baiu do seu lado"
-          text="Avisa quando um gasto foge do normal e tira dúvidas sobre o seu dinheiro."
+          icon="bell"
+          title="Avisos de gastos"
+          text="O Baiu avisa quando um gasto foge do normal."
         />
         <Point
           icon="calendar"
