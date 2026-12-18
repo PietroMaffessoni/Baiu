@@ -1,5 +1,5 @@
 {
-  "updated": "6 de novembro de 2026",
+  "updated": "18 de dezembro de 2026",
   "contact": "mailto:suporte.baiu@gmail.com",
   "privacy": {
     "title": "Política de Privacidade",
@@ -8,7 +8,7 @@
       {
         "heading": "Resumo",
         "body": [
-          "Seus registros financeiros ficam no seu aparelho, criptografados. Se você conectar seus bancos pelo Open Finance, os dados vêm do banco e passam pelo nosso servidor só para chegar ao seu celular: não guardamos seus saldos nem seus movimentos.",
+          "Seus registros financeiros ficam no seu aparelho, criptografados. Se você conectar seus bancos pelo Open Finance, os dados vêm do banco e passam pelo nosso servidor só para chegar ao seu celular: não guardamos seus saldos nem seus movimentos. A Polp, empresa que faz a ponte com os bancos, envia a descrição dos movimentos à OpenAI, nos Estados Unidos, para sugerir a categoria de cada um.",
           "O Baiu avisa quando um gasto foge do normal e reconhece contas que se repetem. Esses avisos são calculados no próprio aparelho, sem internet e sem inteligência artificial.",
           "Para criar sua conta, guardamos no nosso servidor apenas nome, e-mail, celular, a senha protegida e o registro de quando você aceitou estes termos e, se você responder, como conheceu o Baiu.",
           "O Baiu é uma assinatura, com a primeira semana grátis. Quem cobra é a App Store ou o Google Play: não recebemos o número do seu cartão nem seus dados de pagamento.",
@@ -31,7 +31,7 @@
         "body": [
           "As contas, saldos, movimentos, vencimentos, investimentos e preferências, digitados por você ou trazidos dos seus bancos, ficam guardados apenas no seu aparelho. Nada disso fica no servidor.",
           "Esses dados são cifrados com XChaCha20-Poly1305. A chave fica no Keychain do iPhone ou no Keystore do Android, presa a este aparelho e separada por conta: quem entra com outra conta no mesmo aparelho não consegue ler os seus registros.",
-          "A categoria de cada movimento (mercado, salário, transporte...) é escolhida no próprio aparelho. Quando você corrige uma categoria, o Baiu aprende e guarda essa regra só no seu aparelho.",
+          "A categoria de cada movimento (mercado, salário, transporte...) é escolhida no próprio aparelho. Nos movimentos que vêm dos bancos, o app também considera a categoria sugerida pela Polp (veja Bancos conectados). Quando você corrige uma categoria, o Baiu aprende e guarda essa regra só no seu aparelho.",
           "A conversa com o Baiu também fica só no aparelho, cifrada junto com os seus registros. Você pode apagá-la a qualquer momento na própria conversa.",
           "No começo do app, você pode dizer para quem é o Baiu, a sua idade e o que faria com o dinheiro, para ver a conta do quanto escapa na vida inteira. Essas respostas ficam só na tela: não são guardadas nem enviadas."
         ]
@@ -41,6 +41,7 @@
         "body": [
           "Conectar bancos é opcional. Você autoriza no Baiu e depois no app do seu banco, pelo Open Finance, o sistema regulado pelo Banco Central. O Baiu nunca vê sua senha do banco e não consegue movimentar dinheiro: o acesso é só para leitura.",
           "Os dados vêm do seu banco para a Celcoin Instituição de Pagamento, autorizada pelo Banco Central e participante do Open Finance, que os recebe conforme os Termos de Uso e a Norma de Privacidade Externa dela, apresentados quando você conecta. A Polp, empresa brasileira de tecnologia, faz a ponte entre a Celcoin e o Baiu, como operadora a pedido do Baiu. Elas recebem os dados que você autorizar: contas e saldos, cartões e faturas, movimentos (valor, data e descrição) e investimentos, com o histórico que cada banco disponibiliza.",
+          "Para sugerir a categoria de cada movimento e padronizar o nome dos estabelecimentos, a Polp envia à OpenAI, empresa dos Estados Unidos, a descrição dos movimentos e o nome dos estabelecimentos, como suboperadora. Isso faz parte do serviço da Polp e acontece em toda conexão. A descrição pode trazer o nome de quem enviou ou recebeu um Pix ou uma transferência, quando o banco o inclui. A Polp informa que esses dados não são usados para treinar modelos de inteligência artificial.",
           "Para criar a autorização, você informa o seu CPF. Ele vai para a Polp e a Celcoin, e o banco confere se é o titular da conta. O Baiu não guarda o seu CPF.",
           "Para o seu aparelho mandamos só o necessário para organizar suas finanças. Não repassamos ao app seu CPF, o nome do titular, o número completo das contas nem o nome ou o documento de quem enviou ou recebeu um Pix; do outro lado de um Pix ou TED, o app só sabe se é pessoa ou empresa.",
           "Os dados passam pelo nosso servidor apenas para chegar ao seu celular. Não ficam guardados no servidor e não são registrados em logs.",
@@ -64,6 +65,7 @@
           "Registrar acessos e bloquear tentativas suspeitas, como muitas senhas erradas seguidas: legítimo interesse em manter sua conta segura (art. 7º, IX) e a guarda de registros de acesso prevista no Marco Civil da Internet (art. 7º, II).",
           "Saber como você conheceu o Baiu, se você responder: legítimo interesse em entender quais canais trazem gente (art. 7º, IX).",
           "Conectar seus bancos, buscar e organizar seus dados financeiros: seu consentimento (art. 7º, I), dado no Baiu e confirmado no seu banco pelo Open Finance. Você pode revogar quando quiser.",
+          "Sugestão de categorias pela Polp, com envio da descrição dos movimentos à OpenAI, nos Estados Unidos: faz parte da conexão que você autorizou (art. 7º, I). A transferência internacional segue os mecanismos do art. 33 da LGPD adotados pela Polp no contrato dela com a OpenAI. Os detalhes podem ser pedidos pelo canal do encarregado.",
           "Assinatura: conferir se ela está ativa, liberar as funções que dependem dela e avisar antes do fim da semana grátis: execução do contrato (art. 7º, V). O envio ao RevenueCat, nos Estados Unidos, é necessário para executar esse contrato (art. 33, IX).",
           "O e-mail e o celular só são usados para assuntos da sua conta: códigos de confirmação, recuperação de senha, avisos de segurança e respostas ao suporte. Não enviamos propaganda nem novidades.",
           "Se um dia quisermos mandar novidades, vamos pedir uma autorização à parte, desmarcada, que você pode recusar sem perder nada do app e retirar quando quiser. Todo e-mail desse tipo terá um link para sair da lista."
@@ -73,8 +75,9 @@
         "heading": "Com quem os dados são compartilhados",
         "body": [
           "Supabase: provedor que hospeda o servidor de contas, faz a autenticação e roda a função que encaminha os dados dos bancos conectados, como operador dos dados. Os dados ficam em servidores na região de São Paulo, no Brasil. Como o Supabase é uma empresa dos Estados Unidos, pode haver transferência internacional nos termos do art. 33 da LGPD, com as garantias contratuais do provedor.",
-          "Polp: faz a ponte com o Open Finance, como operadora, só se você conectar algum banco. Recebe e guarda os dados que você autorizou no banco, com criptografia e controle de acesso, para entregá-los ao Baiu. Se o contrato entre o Baiu e a Polp terminar, ela apaga ou anonimiza os dados em até 60 dias, e as cópias de segurança em até 90 dias, salvo obrigação legal.",
+          "Polp: faz a ponte com o Open Finance, como operadora, só se você conectar algum banco. Recebe e guarda os dados que você autorizou no banco, em servidores no Brasil, com criptografia e controle de acesso, para entregá-los ao Baiu. Se o contrato entre o Baiu e a Polp terminar, ela apaga ou anonimiza os dados em até 60 dias, e as cópias de segurança em até 90 dias, salvo obrigação legal.",
           "Celcoin Instituição de Pagamento: instituição autorizada pelo Banco Central que recebe os dados dos bancos pelo Open Finance, só se você conectar algum banco, conforme os Termos de Uso e a Norma de Privacidade Externa dela.",
+          "OpenAI: contratada pela Polp, como suboperadora, só se você conectar algum banco. Recebe a descrição dos movimentos e o nome dos estabelecimentos para sugerir categorias, sem usá-los para treinar modelos. Fica nos Estados Unidos, o que configura transferência internacional, feita com os mecanismos do art. 33 da LGPD adotados pela Polp.",
           "Provedor de envio de e-mails: recebe apenas o seu e-mail para entregar os códigos de confirmação e de recuperação de senha, como operador.",
           "Apple e Google: as lojas processam a compra e a cobrança da assinatura, conforme as políticas delas. O Baiu recebe delas apenas o recibo da compra, sem dados de pagamento.",
           "RevenueCat: confere os recibos das lojas e informa se a assinatura está ativa, como operador. Fica nos Estados Unidos, o que configura transferência internacional, necessária para executar o contrato de assinatura (art. 33, IX), com as garantias contratuais do provedor.",
@@ -91,6 +94,7 @@
           "Registros de acesso (data, hora e endereço IP de cada login): 6 meses, como prevê o Marco Civil da Internet (Lei 12.965/2014, art. 15). Depois disso são apagados automaticamente, mesmo que você tenha excluído a conta antes. Só são entregues a autoridades com ordem judicial.",
           "Conexões com bancos: enquanto estiverem ativas. Ao cancelar uma autorização, ou ao excluir sua conta, o Baiu a encerra no Open Finance. O histórico das autorizações (banco, categorias de dados e datas) fica guardado enquanto sua conta existir, como prova do consentimento e para você consultar em Bancos conectados.",
           "Dados dos bancos na Polp: guardados por ela só para entregar ao Baiu, conforme o contrato entre os dois. Se o contrato entre o Baiu e a Polp terminar, ela apaga ou anonimiza os dados em até 60 dias, e as cópias de segurança em até 90 dias.",
+          "Descrições enviadas à OpenAI pela Polp: até 30 dias, o prazo máximo que a OpenAI guarda os dados recebidos pela API para prevenir abuso.",
           "Cadastro da assinatura no RevenueCat: enquanto sua conta existir. É apagado quando você exclui a conta. As lojas guardam o registro das compras pelos prazos delas e da lei fiscal.",
           "Registros de envio dos e-mails da conta, no provedor de envio: até 30 dias.",
           "Mensagens trocadas com o suporte: até 5 anos depois do atendimento, o prazo para reclamar de um serviço no Código de Defesa do Consumidor (art. 27). Se você pedir, apagamos antes, a não ser que a lei mande guardar.",
@@ -209,7 +213,7 @@
         "heading": "Bancos conectados",
         "body": [
           "A conexão com bancos é opcional e depende da sua autorização no Baiu e no seu banco. Os dados chegam com o atraso e na forma em que os bancos, a Celcoin e a Polp os disponibilizam; podem faltar movimentos ou haver diferenças em relação ao extrato do banco.",
-          "As categorias são escolhidas automaticamente e podem errar: confira e corrija quando precisar. Para valores oficiais, vale o extrato do seu banco.",
+          "As categorias são escolhidas automaticamente, em parte a partir de sugestões que a Polp gera com inteligência artificial, e podem errar: confira e corrija quando precisar. Para valores oficiais, vale o extrato do seu banco.",
           "A conexão pode ficar indisponível por falhas, manutenção ou mudanças nos bancos, no Open Finance, na Celcoin ou na Polp. Você pode desconectar quando quiser."
         ]
       },
@@ -237,17 +241,14 @@
         "heading": "Lei aplicável e contato",
         "body": [
           "Estes termos seguem as leis do Brasil.",
-          "O Baiu é oferecido por Pietro Maffessoni. Dúvidas, reclamações e pedidos: suporte.baiu@gmail.com. Respondemos em até 5 dias."
+          "O Baiu é oferecido por Pietro Maffessoni, pessoa física, CPF 489.114.448-39, com endereço na Rua Vinte e Oito de Julho, 77, apto. 66B, Fundação, São Caetano do Sul/SP, CEP 09520-610. Dúvidas, reclamações e pedidos: suporte.baiu@gmail.com. Respondemos em até 5 dias."
         ]
       }
     ]
   },
   "changes": [
-    "Prazos claros para cada dado. Os registros de acesso (data, hora e IP) ficam 6 meses e depois são apagados.",
-    "O encarregado de dados agora tem nome: Pietro Maffessoni, pelo suporte.baiu@gmail.com.",
-    "Se houver um vazamento com risco para você, avisamos você e a ANPD em até 3 dias úteis.",
-    "O Baiu não usa cookies, rastreamento nem propaganda. Se um dia houver novidades por e-mail, vamos pedir sua autorização à parte.",
-    "Arrependimento: se a loja não devolver o valor de uma cobrança feita há até 7 dias, nós devolvemos.",
+    "A Polp, empresa que conecta seus bancos, envia a descrição dos movimentos e o nome dos estabelecimentos à OpenAI, nos Estados Unidos, para sugerir a categoria de cada um. Esses dados não são usados para treinar modelos.",
+    "Os termos agora trazem o CPF e o endereço de quem oferece o Baiu, como pede a lei do comércio eletrônico.",
     "Quando os textos mudarem, você vê o resumo e aceita de novo, como agora."
   ]
 }

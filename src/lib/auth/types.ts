@@ -2,8 +2,8 @@
  * Versões dos documentos aceitos no cadastro. Mudou o texto, muda a versão, e
  * quem já tem conta aceita de novo antes de continuar (tela /novos-termos).
  */
-export const TERMS_VERSION = '2026-11-06';
-export const PRIVACY_VERSION = '2026-11-06.2';
+export const TERMS_VERSION = '2026-12-18';
+export const PRIVACY_VERSION = '2026-12-18';
 
 export type Profile = {
   id: string;

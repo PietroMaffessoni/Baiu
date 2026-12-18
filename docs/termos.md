@@ -1,6 +1,6 @@
 # Termos de Uso do Baiu
 
-Atualizada em 6 de novembro de 2026.
+Atualizada em 18 de dezembro de 2026.
 
 Ao criar uma conta ou usar o Baiu, você concorda com estes termos. Eles são curtos de propósito.
 
@@ -52,7 +52,7 @@ Os registros digitados à mão ficam só no aparelho onde foram criados. Exporte
 
 A conexão com bancos é opcional e depende da sua autorização no Baiu e no seu banco. Os dados chegam com o atraso e na forma em que os bancos, a Celcoin e a Polp os disponibilizam; podem faltar movimentos ou haver diferenças em relação ao extrato do banco.
 
-As categorias são escolhidas automaticamente e podem errar: confira e corrija quando precisar. Para valores oficiais, vale o extrato do seu banco.
+As categorias são escolhidas automaticamente, em parte a partir de sugestões que a Polp gera com inteligência artificial, e podem errar: confira e corrija quando precisar. Para valores oficiais, vale o extrato do seu banco.
 
 A conexão pode ficar indisponível por falhas, manutenção ou mudanças nos bancos, no Open Finance, na Celcoin ou na Polp. Você pode desconectar quando quiser.
 
@@ -76,4 +76,4 @@ Se não concordar, você pode cancelar a assinatura, exportar seus registros e e
 
 Estes termos seguem as leis do Brasil.
 
-O Baiu é oferecido por Pietro Maffessoni. Dúvidas, reclamações e pedidos: suporte.baiu@gmail.com. Respondemos em até 5 dias.
+O Baiu é oferecido por Pietro Maffessoni, pessoa física, CPF 489.114.448-39, com endereço na Rua Vinte e Oito de Julho, 77, apto. 66B, Fundação, São Caetano do Sul/SP, CEP 09520-610. Dúvidas, reclamações e pedidos: suporte.baiu@gmail.com. Respondemos em até 5 dias.
