@@ -47,6 +47,15 @@ const light = {
   onDeep2: '#B9CBCA',
   deepTrack: '#2F5358',
   deepLine: 'rgba(255, 255, 255, 0.16)',
+  /** Segmentado do iOS: trilho e a opção escolhida (sempre mais clara que o trilho). */
+  segTrack: '#DCE5E4',
+  segThumb: '#FFFFFF',
+  /** Palco: o topo petróleo das abas, onde ficam o Baiu e o número principal. */
+  stage: '#0F3238',
+  /** Botões e chips de vidro sobre o palco. */
+  onStageGlass: 'rgba(255, 255, 255, 0.12)',
+  /** Entradas sobre o palco (o verde da névoa não lê sobre petróleo). */
+  positiveOnDeep: '#6CC5A0',
   /** Espinhos abertos e fechados do mascote. */
   spine: '#0F3238',
   spineOff: '#A9BBBA',
@@ -82,6 +91,12 @@ const dark: Palette = {
   onDeep2: '#A3BCBD',
   deepTrack: '#2C5960',
   deepLine: 'rgba(255, 255, 255, 0.16)',
+  segTrack: '#143A41',
+  segThumb: '#3F6266',
+  /** O palco no escuro é a superfície do designer, para se separar da folha (#0B2328). */
+  stage: '#143A41',
+  onStageGlass: 'rgba(255, 255, 255, 0.10)',
+  positiveOnDeep: '#6CC5A0',
   spine: '#FFFFFF',
   spineOff: '#3F6266',
   spineOffDeep: '#3F6266',
@@ -163,6 +178,8 @@ export const gutter = 24;
 
 export const radius = {
   tile: 10,
-  plate: 16,
+  plate: 22,
+  /** A folha que sobe por cima do palco. */
+  sheet: 32,
   pill: 999,
 } as const;

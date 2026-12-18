@@ -15,6 +15,10 @@ colors:
   trilha-escura: "#2F5358"
   baiacu-sombra: "#C18A22"
   entrada: "#1F6B52"
+  palco: "#0F3238"
+  palco-escuro: "#143A41"
+  vidro-no-palco: "rgba(255,255,255,0.12)"
+  entrada-no-palco: "#6CC5A0"
 typography:
   saldo: { fontFamily: "Red Hat Display", fontWeight: 700, fontSize: "48px", lineHeight: 1.1, letterSpacing: "-0.03em" }
   titulo-destaque: { fontFamily: "Red Hat Display", fontWeight: 600, fontSize: "34px", lineHeight: 1.15, letterSpacing: "-0.02em" }
@@ -34,6 +38,8 @@ measures:
   avatar: "40px"
   altura-barra-progresso: "8px"
   raio-barra-progresso: "4px"
+  raio-placa: "22px"
+  raio-folha: "32px"
 ---
 
 # Design System: Baiu
@@ -51,6 +57,16 @@ O app segue o modo do aparelho: abre escuro se o celular está no escuro, claro 
 - Não vieram do designer, escolhidos para o escuro: `positive` #6CC5A0, `lineStrong` #3F6266 e `ink3` igual ao apoio. Confirmar com ele.
 - O mascote não muda de cor (`mascot` em `tokens.ts`); só os espinhos: abertos brancos e fechados #3F6266.
 - Teclado, calendário, barra de status, abertura (splash #0B2328) e fundo da janela acompanham o modo.
+
+## Palco (identidade de dezembro de 2026, branch `ui-apple-v2`)
+
+Início, Extrato e Contas usam o **palco**: o topo da aba em petróleo (`stage`), com o número principal e, no Início, o Baiu, e embaixo uma **folha** névoa (raio 32, sombra para cima) que sobe por cima do palco ao rolar. O palco anda na metade da velocidade e esmaece; quando a folha chega ao topo, uma barra compacta petróleo mostra um título curto (o saldo no Início). Componente: `StageScreen` em `src/components/layout.tsx`. Projeto e decisões: `docs/superpowers/specs/2026-12-17-palco-design.md`.
+
+- Sobre o palco: texto `onDeep`/`onDeep2`, botões de ícone de vidro (`IconButton variant="glass"`), chips `onDeep`, barras `DayBars onDeep`, entradas em `positiveOnDeep` (#6CC5A0) e o amarelo pode ser texto (Guardou), porque está sobre petróleo.
+- No escuro o palco é #143A41 (a superfície do designer), para se separar da folha (#0B2328).
+- O Baiu fica direto sobre o palco, sem brilho atrás (o halo do primeiro desenho saiu a pedido do dono).
+- Toque: tudo que é tocável encolhe na hora em que o dedo encosta (botão 0,97; placa 0,98; ícone 0,92) e volta numa mola sem quique (`PressableScale`, molas em `src/theme/motion.ts`). Linhas de lista não encolhem: destacam. Com Reduzir Movimento, escurece em vez de encolher e o palco não anda.
+- Números grandes: `BigMoney` com reais apertados (−0,04em) e centavos a 60% do tamanho, na cor de apoio. Títulos apertam por tamanho (`trackingFor`).
 
 ## Ideia
 
@@ -77,7 +93,7 @@ Algumas telas de abertura usam petróleo de ponta a ponta: as boas-vindas e a pr
 Regras do guia:
 - Nunca use amarelo em texto sobre fundo claro (contraste 1,7:1).
 - O vermelho não decora. Os selos conquistados são carimbos em petróleo.
-- Profundidade vem de tom (névoa contra barriga), nunca de sombra.
+- ~~Profundidade vem de tom, nunca de sombra.~~ **Mudou com a Palco (a confirmar com o designer):** a folha e as placas têm uma sombra suave. Placa no claro: `0 1px 2px rgba(15,50,56,.06), 0 12px 28px -14px rgba(15,50,56,.28)`; no escuro, só uma borda de luz em cima (`inset 0 1px 0 rgba(255,255,255,.05)`). Folha: `0 -12px 40px -10px rgba(0,0,0,.45)`. Valores em `depth` (`src/theme/motion.ts`). Nada além disso tem sombra.
 
 ## Tipografia
 
@@ -91,10 +107,11 @@ Variantes do componente `T`: `display` (saldo), `hero` (título de destaque), `t
 
 - **Botão** (`Button`): 56 de altura, pílula. `primary` é petróleo com texto branco. `accent` é amarelo com texto petróleo, só sobre petróleo. `secondary` é branco com borda de linha. `quiet` e `onDeep` são só texto. `danger` tem borda e texto em alerta.
 - **Botão de ícone** (`IconButton`): só o ícone, área de 44.
-- **Placa** (`Plate`): branca, raio 16, sem borda nem sombra.
+- **Placa** (`Plate`): branca, raio 22 contínuo, sem borda, com o relevo da Palco. Com `onPress`, vira tocável e encolhe ao toque.
 - **Campos**: brancos, borda de linha de 1 px, raio 14, Red Hat Text 16. Ao focar, a borda fica petróleo.
-- **Escolhas** (`Chips`, segmentos): brancas com borda de linha; a escolhida fica petróleo com texto branco.
-- **Abas**: barra branca. No Android, a aba ativa ganha a pílula amarela do guia; no iPhone, a barra é a do sistema, com ícone e rótulo em petróleo. No lançamento são três abas: Início, Contas e Extrato (Investir está desligada, ver `src/lib/features.ts`). O guia desenhou três abas diferentes, mas a navegação não mudou.
+- **Escolhas** (`Chips`): brancas com borda de linha; a escolhida fica petróleo com texto branco. Sobre o palco (`onDeep`): vidro, e a escolhida branca com texto petróleo.
+- **Segmentado** (`Segmented`): o controle do iOS, trilho `surfaceHi` e a opção escolhida numa placa com sombra fina.
+- **Abas**: no Android, barra branca, e a aba ativa ganha a pílula amarela do guia; no iPhone, a barra é a do sistema (o app não pinta o fundo: no iOS 26 ela é flutuante e translúcida), com ícone e rótulo da aba ativa na cor do texto. No lançamento são três abas: Início, Contas e Extrato (Investir está desligada, ver `src/lib/features.ts`). O guia desenhou três abas diferentes, mas a navegação não mudou.
 - **Avatar de banco** (`BankMark`): círculo de 40 com as iniciais, na cor de cada banco (`src/data/banks.ts`), para reconhecer a conta de relance. É a única exceção à paleta. Nunca o logo do banco.
 - **Barras**: 8 de altura, raio 4, trilha em linha. No detalhe do fôlego, cada pilar tem uma barra de dez segmentos.
 

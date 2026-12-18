@@ -3,6 +3,7 @@ import { Pressable, View } from 'react-native';
 import type { BillSuggestion } from '@/data/types';
 import type { Alert } from '@/lib/assistant/insights';
 import { maskValues } from '@/lib/assistant/text';
+import { depth } from '@/theme/motion';
 import { T } from '@/theme/text';
 import { color, gutter, radius, themed } from '@/theme/tokens';
 
@@ -20,7 +21,10 @@ export function BaiuSays({
   onGreeted,
   onBill,
   onDismiss,
+  inSheet,
 }: {
+  /** No topo da folha da Palco: sem o rabicho (o Baiu está no palco, acima) e com relevo. */
+  inSheet?: boolean;
   alerts: Alert[];
   greeted: boolean;
   firstName?: string;
@@ -34,9 +38,9 @@ export function BaiuSays({
   if (!top && greeted) return null;
 
   return (
-    <View style={styles.wrap}>
-      <View style={styles.tail} />
-      <View style={styles.bubble}>
+    <View style={[styles.wrap, inSheet && { marginTop: 0 }]}>
+      {inSheet ? null : <View style={styles.tail} />}
+      <View style={[styles.bubble, inSheet && [{ borderWidth: 0 }, depth.plate()]]}>
         {top ? (
           <>
             <T variant="captionStrong" tone="action">

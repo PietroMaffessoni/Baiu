@@ -1,11 +1,11 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 
 import { IconButton } from '@/components/button';
 import { DayBars } from '@/components/day-bars';
-import { Chips, EmptyPlate } from '@/components/form';
-import { DemoNote, Plate, Rule, Screen } from '@/components/layout';
+import { Chips, EmptyPlate, Segmented } from '@/components/form';
+import { DemoNote, Plate, Rule, StageScreen } from '@/components/layout';
 import { Money } from '@/components/money';
 import { TxRow } from '@/components/tx-row';
 import type { Tx } from '@/data/types';
@@ -14,7 +14,7 @@ import { signedAmount } from '@/lib/ledger';
 import { dailySpending, flowsIn, periodsFor, sortedTxs } from '@/lib/summary';
 import { useAccountsById, useStore } from '@/store/store';
 import { T } from '@/theme/text';
-import { color, gutter, radius, themed } from '@/theme/tokens';
+import { gutter, themed } from '@/theme/tokens';
 
 type Filter = 'tudo' | 'entradas' | 'saidas';
 
@@ -68,69 +68,63 @@ export default function Extrato() {
   const barLabels: [string, string] | null =
     period.key === '30d' ? ['30 dias atrás', 'hoje'] : [`1 ${MESES_CURTOS[period.start.getMonth()]}`, 'fim do mês'];
 
-  return (
-    <Screen
-      title="Extrato"
-      subtitle={`${period.label}, todas as contas`}
-      right={
+  const stage = (
+    <View style={styles.stage}>
+      <View style={styles.titleRow}>
+        <View style={{ flex: 1 }}>
+          <T variant="stageTitle" tone="onDeep" accessibilityRole="header">
+            Extrato
+          </T>
+          <T variant="callout" tone="onDeep2" style={{ marginTop: 2 }}>
+            {`${period.label}, todas as contas`}
+          </T>
+        </View>
         <IconButton
           icon="plus"
+          variant="glass"
           label="Registrar movimento"
-          tint={color.action}
           onPress={() => router.push(state.accounts.length ? '/movimento/novo' : '/nova-conta')}
         />
-      }>
-      <View style={{ paddingLeft: gutter, marginBottom: 20 }}>
+      </View>
+      <View style={{ paddingLeft: gutter, marginTop: 18 }}>
         <Chips
           scroll
+          onDeep
           options={periods.map((p, i) => ({ value: p.key, label: chipLabel(i) }))}
           value={periodKey}
           onChange={setPeriodKey}
         />
       </View>
+      <View style={[styles.pad, styles.totals]}>
+        <View style={{ flex: 1 }}>
+          <T variant="caption" tone="onDeep2">
+            Entrou
+          </T>
+          <Money value={flows.entradas} variant="title3" tone="positiveOnDeep" />
+        </View>
+        <View style={{ flex: 1 }}>
+          <T variant="caption" tone="onDeep2">
+            Saiu
+          </T>
+          <Money value={-flows.gastos} variant="title3" tone="onDeep" />
+        </View>
+        <View style={{ flex: 1 }}>
+          <T variant="caption" tone="onDeep2">
+            Guardou
+          </T>
+          <Money value={flows.aportes + flows.guardado} variant="title3" tone="puffer" />
+        </View>
+      </View>
+      <View style={[styles.pad, { marginTop: 18 }]}>
+        <DayBars bars={bars} height={64} labels={barLabels} onDeep />
+      </View>
+    </View>
+  );
 
+  return (
+    <StageScreen stage={stage} compactTitle="Extrato">
       <View style={styles.pad}>
-        <View style={styles.totals}>
-          <View style={{ flex: 1 }}>
-            <T variant="caption" tone="ink2">
-              Entrou
-            </T>
-            <Money value={flows.entradas} variant="title3" tone="positive" />
-          </View>
-          <View style={{ flex: 1 }}>
-            <T variant="caption" tone="ink2">
-              Saiu
-            </T>
-            <Money value={-flows.gastos} variant="title3" />
-          </View>
-          <View style={{ flex: 1 }}>
-            <T variant="caption" tone="ink2">
-              Guardou
-            </T>
-            <Money value={flows.aportes + flows.guardado} variant="title3" tone="action" />
-          </View>
-        </View>
-        <View style={{ marginTop: 18 }}>
-          <DayBars bars={bars} height={72} labels={barLabels} />
-        </View>
-
-        <View style={styles.segment} accessibilityRole="tablist">
-          {FILTERS.map((f) => {
-            const on = f.key === filter;
-            return (
-              <Pressable
-                key={f.key}
-                onPress={() => setFilter(f.key)}
-                accessibilityRole="tab"
-                accessibilityState={{ selected: on }}
-                style={[styles.segBtn, on && styles.segOn]}>
-                <T variant="calloutStrong" style={{ color: on ? color.onAction : color.ink2 }}>
-                  {f.label}
-                </T>
-              </Pressable>
-            );
-          })}
-        </View>
+        <Segmented options={FILTERS.map((f) => ({ value: f.key, label: f.label }))} value={filter} onChange={setFilter} />
       </View>
 
       {days.map((d) => (
@@ -167,24 +161,15 @@ export default function Extrato() {
         </View>
       )}
       {state.demo && <DemoNote />}
-    </Screen>
+    </StageScreen>
   );
 }
 
 const styles = themed(() => ({
   pad: { paddingHorizontal: gutter },
-  totals: { flexDirection: 'row', gap: 12 },
-  segment: {
-    flexDirection: 'row',
-    marginTop: 26,
-    padding: 4,
-    borderRadius: radius.pill,
-    backgroundColor: color.surface,
-    borderWidth: 1,
-    borderColor: color.line,
-  },
-  segBtn: { flex: 1, minHeight: 38, alignItems: 'center', justifyContent: 'center', borderRadius: radius.pill },
-  segOn: { backgroundColor: color.action },
-  day: { marginTop: 24, paddingHorizontal: gutter },
+  stage: { paddingBottom: 26 },
+  titleRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 12, paddingLeft: gutter, paddingRight: gutter - 4 },
+  totals: { flexDirection: 'row', gap: 12, marginTop: 22 },
+  day: { marginTop: 22, paddingHorizontal: gutter },
   dayHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 8 },
 }));

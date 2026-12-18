@@ -10,8 +10,9 @@ import { Button, IconButton } from '@/components/button';
 import { DayBars } from '@/components/day-bars';
 import { EmptyPlate } from '@/components/form';
 import { Icon } from '@/components/icon';
-import { DemoNote, Plate, Rule, Section } from '@/components/layout';
+import { DemoNote, Plate, Rule, Section, StageScreen } from '@/components/layout';
 import { Mark } from '@/components/mark';
+import { PressableScale } from '@/components/pressable-scale';
 import { BigMoney, Money } from '@/components/money';
 import { Seal } from '@/components/seal';
 import { TxRow } from '@/components/tx-row';
@@ -29,6 +30,7 @@ import { useSubscriptionState } from '@/lib/subscription/use-subscription';
 import { dailySpending, last30, sortedTxs } from '@/lib/summary';
 import { useAuth } from '@/store/auth';
 import { useAccountsById, useFolego, useStore } from '@/store/store';
+import { depth } from '@/theme/motion';
 import { T } from '@/theme/text';
 import { color, font, gutter, radius, themed } from '@/theme/tokens';
 
@@ -58,7 +60,7 @@ export default function Home() {
   const trialLeft = sub.ent ? trialDaysLeft(sub.ent) : null;
   const broken = state.bank.items.filter((i) => i.status === 'reconectar');
 
-  const fishW = Math.min(236, Math.round(width * 0.6));
+  const fishW = Math.min(210, Math.round(width * 0.54));
   const hide = state.settings.hideValues;
   const hasAccounts = state.accounts.length > 0;
 
@@ -70,82 +72,93 @@ export default function Home() {
     .filter(Boolean)
     .join(' · ');
 
-  return (
-    <ScrollView
-      style={styles.screen}
-      contentContainerStyle={{ paddingBottom: insets.bottom + 110 }}
-      showsVerticalScrollIndicator={false}
-      contentInsetAdjustmentBehavior="never"
-      refreshControl={
-        linked ? (
-          <RefreshControl
-            refreshing={bankStatus.running}
-            onRefresh={() => void syncNow()}
-            tintColor={color.action}
-            progressViewOffset={insets.top}
-          />
-        ) : undefined
-      }>
+  const topActions = (
+    <>
+      <IconButton
+        icon="plus"
+        variant="glass"
+        label="Registrar movimento"
+        onPress={() => router.push(hasAccounts ? '/movimento/novo' : '/nova-conta')}
+      />
+      <IconButton
+        icon={hide ? 'eyeOff' : 'eye'}
+        variant="glass"
+        label={hide ? 'Mostrar valores' : 'Ocultar valores'}
+        onPress={() => dispatch({ type: 'setSetting', key: 'hideValues', value: !hide })}
+      />
+      <IconButton icon="settings" variant="glass" label="Ajustes" onPress={() => router.push('/ajustes')} />
+    </>
+  );
+
+  const stage = (
+    <>
       {/* topo: saudação e ações */}
-      <View style={[styles.topbar, { paddingTop: insets.top + 6 }]}>
+      <View style={styles.topbar}>
         <View style={{ flexShrink: 1 }}>
-          <T variant="title3">{greeting()}</T>
-          <T variant="caption" tone="ink2">
+          <T variant="title3" tone="onDeep">
+            {greeting()}
+          </T>
+          <T variant="caption" tone="onDeep2">
             {longToday()}
           </T>
         </View>
-        <View style={styles.topActions}>
-          <IconButton
-            icon="plus"
-            label="Registrar movimento"
-            onPress={() => router.push(hasAccounts ? '/movimento/novo' : '/nova-conta')}
-          />
-          <IconButton
-            icon={hide ? 'eyeOff' : 'eye'}
-            label={hide ? 'Mostrar valores' : 'Ocultar valores'}
-            onPress={() => dispatch({ type: 'setSetting', key: 'hideValues', value: !hide })}
-          />
-          <IconButton icon="settings" label="Ajustes" onPress={() => router.push('/ajustes')} />
-        </View>
+        <View style={styles.topActions}>{topActions}</View>
       </View>
 
-      {/* saldo, como no guia: rótulo, número grande e o resto numa linha */}
+      {/* saldo: rótulo, número grande e o resto numa linha */}
       <View style={styles.balance}>
-        <T variant="body" tone="ink2" style={{ fontFamily: font.textMedium }}>
+        <T variant="callout" tone="onDeep2" style={{ fontFamily: font.textMedium }}>
           Saldo nas contas
         </T>
-        <BigMoney value={s.saldo} size={Math.min(48, width * 0.12)} />
+        <BigMoney value={s.saldo} size={Math.min(46, width * 0.12)} onDeep />
         {subline ? (
-          <T variant="callout" tone="ink2" tabular style={{ marginTop: 4 }}>
+          <T variant="caption" tone="onDeep2" tabular align="center" style={{ marginTop: 2 }}>
             {subline}
           </T>
         ) : null}
       </View>
 
       {/* o Baiu, com o fôlego na barriga */}
-      <View style={styles.stage}>
-        <Baiu score={folego.score} width={fishW} interactive showScore />
-        <T variant="title2" align="center" style={{ marginTop: 6 }}>
-          {folego.mood.line}
-        </T>
-        <Link href="/folego" asChild>
-          <Pressable
-            style={styles.folegoChip}
-            accessibilityRole="button"
-            accessibilityLabel={`Fôlego ${folego.score} de 100. Ver por quê.`}>
-            <T variant="calloutStrong" tabular>
-              Fôlego {folego.score}
-            </T>
-            <T variant="callout" tone="ink2">
-              de 100
-            </T>
-            <Icon name="chevron" size={12} tint={color.ink2} weight="semibold" />
-          </Pressable>
-        </Link>
+      <View style={styles.stageFish}>
+        <Baiu score={folego.score} width={fishW} interactive showScore onDeep />
+        <View style={styles.moodRow}>
+          <T variant="title2" tone="onDeep" align="center">
+            {folego.mood.line}
+          </T>
+          <Link href="/folego" asChild>
+            <PressableScale
+              kind="button"
+              style={styles.folegoChip}
+              accessibilityRole="button"
+              accessibilityLabel={`Fôlego ${folego.score} de 100. Ver por quê.`}>
+              <T variant="calloutStrong" tone="onDeep" tabular>
+                Fôlego {folego.score}
+              </T>
+              <Icon name="chevron" size={12} tint={color.onDeep} weight="semibold" />
+            </PressableScale>
+          </Link>
+        </View>
       </View>
+    </>
+  );
 
+  return (
+    <StageScreen
+      stage={stage}
+      compactTitle={hide ? HIDDEN : brl(s.saldo)}
+      refreshControl={
+        linked ? (
+          <RefreshControl
+            refreshing={bankStatus.running}
+            onRefresh={() => void syncNow()}
+            tintColor={color.onDeep}
+            progressViewOffset={insets.top}
+          />
+        ) : undefined
+      }>
       {/* o Baiu fala: o que notou nos gastos ou a apresentação */}
       <BaiuSays
+        inSheet
         alerts={unseen}
         greeted={state.assistant.greeted}
         firstName={profile?.fullName.split(' ')[0]}
@@ -208,12 +221,13 @@ export default function Home() {
       ) : null}
 
       {/* próximo hábito */}
-      <Pressable
+      <PressableScale
+        kind="plate"
         onPress={() => router.push(hasAccounts ? '/folego' : '/nova-conta')}
-        style={({ pressed }) => [styles.habit, pressed && { backgroundColor: color.surfaceHi }]}
+        style={styles.habit}
         accessibilityRole="button">
-        <View style={styles.habitGlyph}>
-          <Icon name="bolt" size={16} tint={color.onAction} weight="semibold" />
+        <View style={[styles.habitGlyph, { backgroundColor: color.puffer }]}>
+          <Icon name="bolt" size={16} tint={color.onPuffer} weight="semibold" />
         </View>
         <View style={{ flex: 1 }}>
           <T variant="captionStrong" tone="action">
@@ -222,7 +236,7 @@ export default function Home() {
           <T variant="callout">{hide ? folego.habit.text.replace(/R\$\s?[\d.,]+/g, 'um valor') : folego.habit.text}</T>
         </View>
         <Icon name="chevron" size={13} tint={color.ink3} weight="semibold" />
-      </Pressable>
+      </PressableScale>
 
       {/* contas */}
       <Section title="Contas" link={hasAccounts ? '/contas' : undefined} linkLabel="Ver todas" bleed>
@@ -342,7 +356,7 @@ export default function Home() {
       </Section>
 
       {state.demo && <DemoNote />}
-    </ScrollView>
+    </StageScreen>
   );
 }
 
@@ -360,11 +374,12 @@ function Notice({
   onPress: () => void;
 }) {
   return (
-    <Pressable
+    <PressableScale
+      kind="plate"
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={title}
-      style={({ pressed }) => [styles.habit, { marginTop: 14 }, pressed && { backgroundColor: color.surfaceHi }]}>
+      style={[styles.habit, { marginTop: 14 }]}>
       <View style={[styles.habitGlyph, { backgroundColor: tone === 'action' ? color.actionWash : color.alertWash }]}>
         <Icon name={icon} size={16} tint={color[tone]} weight="semibold" />
       </View>
@@ -375,7 +390,7 @@ function Notice({
         </T>
       </View>
       <Icon name="chevron" size={13} tint={color.ink3} weight="semibold" />
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -383,9 +398,10 @@ function AccountPlate({ account, total }: { account: Account; total: number }) {
   const bank = bankById(account.bankId);
   const card = account.kind === 'cartao';
   return (
-    <Pressable
+    <PressableScale
+      kind="plate"
       onPress={() => router.push({ pathname: '/conta/[id]', params: { id: account.id } })}
-      style={({ pressed }) => [styles.accPlate, pressed && { backgroundColor: color.surfaceHi }]}
+      style={styles.accPlate}
       accessibilityRole="button"
       accessibilityLabel={`${account.nickname ?? bank.name}, ${KIND_LABEL[account.kind]}`}>
       <BankMark bankId={account.bankId} size={34} />
@@ -400,7 +416,7 @@ function AccountPlate({ account, total }: { account: Account; total: number }) {
       <View style={{ marginTop: 8 }}>
         <Money value={card ? -account.balance : total} variant="bodyStrong" />
       </View>
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -419,27 +435,34 @@ function Flow({ label, value, tone }: { label: string; value: number; tone: 'pos
 }
 
 const styles = themed(() => ({
-  screen: { flex: 1, backgroundColor: color.bg },
   topbar: {
-    paddingHorizontal: gutter - 2,
     paddingLeft: gutter,
+    paddingRight: gutter - 4,
     flexDirection: 'row',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    alignItems: 'center',
   },
-  topActions: { flexDirection: 'row', gap: 2 },
-  balance: { paddingHorizontal: gutter, marginTop: 18 },
-  stage: { alignItems: 'center', paddingHorizontal: gutter, marginTop: 18 },
-  center: { alignItems: 'center', paddingHorizontal: gutter },
+  topActions: { flexDirection: 'row', gap: 8 },
+  balance: { alignItems: 'center', paddingHorizontal: gutter, marginTop: 22 },
+  stageFish: { alignItems: 'center', paddingHorizontal: gutter, marginTop: 14, paddingBottom: 26 },
+  moodRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'center',
+    columnGap: 10,
+    rowGap: 8,
+    marginTop: 8,
+  },
   folegoChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    marginTop: 8,
-    paddingHorizontal: 14,
-    minHeight: 40,
+    gap: 4,
+    paddingLeft: 12,
+    paddingRight: 9,
+    minHeight: 32,
     borderRadius: radius.pill,
-    backgroundColor: color.surface,
+    backgroundColor: color.onStageGlass,
   },
   habit: {
     flexDirection: 'row',
@@ -451,6 +474,7 @@ const styles = themed(() => ({
     borderRadius: radius.plate,
     borderCurve: 'continuous',
     backgroundColor: color.surface,
+    ...depth.plate(),
   },
   habitGlyph: {
     width: 30,
@@ -460,13 +484,14 @@ const styles = themed(() => ({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  strip: { paddingHorizontal: gutter, gap: 10 },
+  strip: { paddingHorizontal: gutter, gap: 12, paddingBottom: 14, paddingTop: 2 },
   accPlate: {
     width: 150,
     padding: 14,
     borderRadius: radius.plate,
     borderCurve: 'continuous',
     backgroundColor: color.surface,
+    ...depth.plate(),
   },
   addPlate: {
     width: 150,

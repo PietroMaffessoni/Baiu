@@ -69,9 +69,10 @@ export function TxRow({ tx, accounts, perspective, showAccount = true, onPress }
 
   if (!onPress) return body;
   return (
+    // linha de lista: destaca em vez de encolher, como as listas do iOS
     <Pressable
       onPress={onPress}
-      style={({ pressed }) => pressed && { opacity: 0.6 }}
+      style={({ pressed }) => [styles.press, pressed && { backgroundColor: color.surfaceHi }]}
       accessibilityRole="button"
       accessibilityHint="Abre os detalhes do movimento">
       {body}
@@ -80,6 +81,8 @@ export function TxRow({ tx, accounts, perspective, showAccount = true, onPress }
 }
 
 const styles = themed(() => ({
+  /** Destaque arredondado que passa um pouco das bordas do texto. */
+  press: { marginHorizontal: -8, paddingHorizontal: 8, borderRadius: 12, borderCurve: 'continuous' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 10, minHeight: 60 },
   glyph: {
     width: 38,

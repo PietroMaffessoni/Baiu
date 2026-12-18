@@ -1,15 +1,19 @@
 import { NativeTabs } from 'expo-router/unstable-native-tabs';
+import { Platform } from 'react-native';
 
 import { INVEST_TAB_ENABLED } from '@/lib/features';
 import { color, font } from '@/theme/tokens';
 
-/** Barra de abas nativa: UITabBar no iPhone, barra de navegação Material no Android (com a pílula amarela do guia). */
+/**
+ * Barra de abas nativa: UITabBar no iPhone, barra de navegação Material no Android (com a pílula amarela do guia).
+ * No iPhone o fundo fica com o sistema: flutuante e translúcido (Liquid Glass) no iOS 26, material translúcido antes.
+ */
 export default function AppTabs() {
   return (
     <NativeTabs
-      backgroundColor={color.surface}
+      backgroundColor={Platform.OS === 'ios' ? undefined : color.surface}
       tintColor={color.ink}
-      iconColor={{ default: color.ink2, selected: color.onPuffer }}
+      iconColor={{ default: color.ink2, selected: Platform.OS === 'ios' ? color.ink : color.onPuffer }}
       labelStyle={{
         default: { color: color.ink2, fontFamily: font.textMedium, fontSize: 13 },
         selected: { color: color.ink, fontFamily: font.textSemi, fontSize: 13 },

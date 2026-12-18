@@ -20,6 +20,9 @@ const DIA = new Date('2026-11-10T12:00:00-03:00');
 const OUT = path.join(ROOT, 'store', 'imagens');
 const url = (p) => 'file:///' + p.replace(/\\/g, '/');
 
+/** Capturas cujo topo é o palco da identidade Palco. */
+const STAGE_SHOTS = ['inicio', 'extrato', 'contas'];
+
 /** Ordem, arquivo, título e subtítulo de cada captura. O Google Play aceita até 8. */
 const SHOTS = [
   ['inicio', 'Seu dinheiro com fôlego', 'O Baiu enche a cada bom hábito.'],
@@ -155,6 +158,10 @@ const WORDMARK = (w, tint = '#FFFFFF') => `
 /** A captura dentro de um celular, com título e subtítulo em cima. */
 function framed({ W, H, phoneW, top, title, sub, titleSize, subSize, padTop, img }) {
   const s = phoneW / 393;
+  // telas com o palco petróleo no topo: a barra de status acompanha, com letras claras
+  const stage = STAGE_SHOTS.includes(img);
+  const barBg = stage ? '#0F3238' : '#E8EEED';
+  const barInk = stage ? '#FFFFFF' : '#0F3238';
   return `<html><head><style>${FONTS}
   .cap { position:absolute; left:0; right:0; top:${padTop}px; text-align:center; padding:0 22px; }
   .t { font-family: ZB; color:#FFFFFF; font-size:${titleSize}px; line-height:1.15; letter-spacing:-0.5px; }
@@ -163,9 +170,9 @@ function framed({ W, H, phoneW, top, title, sub, titleSize, subSize, padTop, img
            border-radius:${58 * s}px; padding:${6 * s}px; background:#2F5358; box-shadow: 0 ${20 * s}px ${60 * s}px rgba(0,0,0,0.35); }
   .screen { border-radius:${52 * s}px; overflow:hidden; background:#E8EEED; }
   .bar { height:${50 * s}px; display:flex; align-items:center; justify-content:space-between; padding:0 ${30 * s}px 0 ${38 * s}px;
-         font-family: ZM; color:#0F3238; font-size:${16 * s}px; }
-  .bat { width:${25 * s}px; height:${12 * s}px; border:${1.5 * s}px solid #0F3238; border-radius:${3.5 * s}px; padding:${1.5 * s}px; opacity:0.9 }
-  .bat i { display:block; height:100%; width:80%; background:#0F3238; border-radius:${1.5 * s}px; }
+         font-family: ZM; color:${barInk}; background:${barBg}; font-size:${16 * s}px; }
+  .bat { width:${25 * s}px; height:${12 * s}px; border:${1.5 * s}px solid ${barInk}; border-radius:${3.5 * s}px; padding:${1.5 * s}px; opacity:0.9 }
+  .bat i { display:block; height:100%; width:80%; background:${barInk}; border-radius:${1.5 * s}px; }
   .screen img { display:block; width:${phoneW}px; }
   </style></head><body style="width:${W}px;height:${H}px;position:relative">
   <div class="cap"><div class="t">${title}</div><div class="s">${sub}</div></div>
