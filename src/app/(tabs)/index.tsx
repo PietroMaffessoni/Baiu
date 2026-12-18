@@ -287,7 +287,7 @@ export default function Home() {
                       <T variant="calloutStrong" numberOfLines={1}>
                         {d.title}
                       </T>
-                      <T variant="caption" tone={d.overdue ? 'alert' : 'ink3'}>
+                      <T variant="caption" tone={d.overdue ? 'alert' : 'ink3'} numberOfLines={1}>
                         {dueLabel(d.due)}
                       </T>
                     </View>

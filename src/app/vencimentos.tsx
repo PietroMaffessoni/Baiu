@@ -10,7 +10,7 @@ import { Plate, Rule } from '@/components/layout';
 import { Mark, type MarkState } from '@/components/mark';
 import { Money } from '@/components/money';
 import { dueItems, dueLabel, paidLabel, type DueItem } from '@/lib/bills';
-import { addDays } from '@/lib/dates';
+import { addDays, newerFirst } from '@/lib/dates';
 import { useStore } from '@/store/store';
 import { T } from '@/theme/text';
 import { color, gutter, themed } from '@/theme/tokens';
@@ -25,7 +25,7 @@ export default function Vencimentos() {
     const since = addDays(new Date(), -45);
     return state.bills
       .filter((b) => b.paid && b.paidAt && new Date(b.paidAt) >= since)
-      .sort((a, b) => (b.paidAt ?? '').localeCompare(a.paidAt ?? ''));
+      .sort((a, b) => newerFirst(a.paidAt ?? '', b.paidAt ?? ''));
   }, [state.bills]);
 
   const open_ = (i: DueItem) =>
@@ -85,11 +85,11 @@ export default function Vencimentos() {
                   accessibilityRole="button"
                   onPress={() => router.push({ pathname: '/vencimento/[id]', params: { id: b.id } })}>
                   <Mark state="cheia" />
-                  <View style={{ flex: 1 }}>
+                  <View style={styles.text}>
                     <T variant="calloutStrong" numberOfLines={1}>
                       {b.title}
                     </T>
-                    <T variant="caption" tone="ink3">
+                    <T variant="caption" tone="ink3" numberOfLines={1}>
                       {paidLabel(b.paidAt!)}
                     </T>
                   </View>
@@ -134,13 +134,13 @@ function Group({
               accessibilityRole="button"
               onPress={() => onPress(d)}>
               <Mark state={state} />
-              <View style={{ flex: 1 }}>
+              <View style={styles.text}>
                 <T variant="calloutStrong" numberOfLines={1}>
                   {d.title}
                 </T>
-                <T variant="caption" tone={d.overdue ? 'alert' : 'ink3'}>
+                <T variant="caption" tone={d.overdue ? 'alert' : 'ink3'} numberOfLines={1}>
                   {dueLabel(d.due)}
-                  {d.kind === 'card' ? ' · fatura do cartão' : ''}
+                  {d.kind === 'card' ? ' · cartão' : ''}
                 </T>
               </View>
               <Money value={-d.amount} variant="calloutStrong" />
@@ -158,4 +158,6 @@ const styles = themed(() => ({
   group: { marginTop: 28, paddingHorizontal: gutter },
   groupTitle: { marginBottom: 10 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 60, paddingVertical: 10 },
+  /** Nome e data cedem espaço ao valor, que nunca encolhe nem fica por baixo. */
+  text: { flex: 1, flexShrink: 1, minWidth: 0 },
 }));
