@@ -74,7 +74,7 @@ Em 15/10/2026 o Pietro deixou isto pronto. Ninguém conferiu ainda se funcionou:
 - RLS automático ligado;
 - integração com o GitHub conectada.
 
-O passo 2 confere se as sete migrações rodaram. Os passos 4 a 6 (modelos de e-mail, SMTP e ligação com o app) ficaram para depois e ainda estão pendentes.
+O passo 2 confere se as nove migrações rodaram. Os passos 4 a 6 (modelos de e-mail, SMTP e ligação com o app) ficaram para depois e ainda estão pendentes.
 
 ---
 
@@ -97,15 +97,15 @@ A integração com o GitHub aplica sozinha, a cada envio para a `main`, os arqui
   | Production branch | `main` |
   | Deploy to production | Ligado |
 
-- [ ] As sete migrações rodaram. Confira no **SQL Editor**:
+- [ ] As nove migrações rodaram. Confira no **SQL Editor**:
 
   ```sql
   select version, name from supabase_migrations.schema_migrations order by version;
   ```
 
-  O resultado deve ter `20261014120000`, `20261015120000`, `20261015130000`, `20261023120000`, `20261027120000`, `20261105120000` e `20261106120000`.
+  O resultado deve ter `20261014120000`, `20261015120000`, `20261015130000`, `20261023120000`, `20261027120000`, `20261105120000`, `20261106120000`, `20261218120000` e `20261219120000`.
 
-  Se faltar alguma, ou se a tabela `supabase_migrations.schema_migrations` não existir, veja os erros em **Integrations, GitHub**. Também dá para colar cada arquivo no SQL Editor, um de cada vez e na ordem da data, e rodar. Os sete arquivos podem rodar de novo sem estragar nada, desde que sempre na ordem da data.
+  Se faltar alguma, ou se a tabela `supabase_migrations.schema_migrations` não existir, veja os erros em **Integrations, GitHub**. Também dá para colar cada arquivo no SQL Editor, um de cada vez e na ordem da data, e rodar. Os arquivos podem rodar de novo sem estragar nada, desde que sempre na ordem da data.
 
 - [ ] Tabelas, RLS, permissões, funções e gatilhos estão certos: rode `conferencia.sql` no **SQL Editor** e confira que os itens de 10 a 30 estão com ✅. Ninguém grava nas tabelas pela API; as gravações passam só pelas funções do banco.
 - [ ] A validação funciona. Em **Authentication, Users**, tente criar um usuário pelo botão **Add user**. **Tem que dar erro**, porque faltam nome, celular e aceites. Daqui em diante, contas só nascem pelo app.
@@ -331,12 +331,17 @@ Os bancos dá para testar no Expo Go, no ambiente de teste da Polp (`POLP_SANDBO
 
 ## 10. Segurança antes de publicar
 
-- [ ] **Advisors, Security Advisor** sem erros (os avisos amarelos podem ser lidos e avaliados).
+- [ ] **Advisors, Security Advisor** sem erros. Depois da revisão de segurança de 19/12 (migração `20261219120000_seguranca.sql`), só sobram avisos esperados:
+  - `bank_link`, `bank_unlink` e `delete_account` chamáveis por quem entrou: é de propósito. Cada uma confere por dentro quem chama (`auth.uid()`) e só mexe nas linhas da própria pessoa.
+  - `assistant_usage` e `baiu_config` com RLS e sem regra: é de propósito. Ninguém lê nem grava pela API.
+  - **Leaked password protection**: só existe no plano Pro. Ao passar para o Pro (passo 1), ligue em **Authentication, Sign In / Providers, Email, Prevent use of leaked passwords**. A senha de quem se cadastra passa a ser conferida contra senhas vazadas na internet.
 - [ ] **Advisors, Performance Advisor** sem erros.
 - [ ] A chave `secret`/`service_role` não aparece em lugar nenhum fora do painel. Para conferir, procure no repositório e no `.env.local`.
 - [ ] `POLP_SANDBOX` e `BAIU_SUBSCRIPTION_OFF` apagados (passo 7).
 - [ ] Nenhuma tabela nova foi criada pelo painel sem migração (veja as regras abaixo).
 - [ ] Backups diários ativos (**Database, Backups**, no plano Pro).
+- [ ] Ninguém além de vocês dois tem acesso ao painel do Supabase, da Polp, do RevenueCat, da Apple, do Google e da Expo, e todos esses logins têm verificação em duas etapas ligada. É a porta de entrada mais comum para um ataque: alguém entra no painel com a senha de um de vocês.
+- [ ] Se um segredo (chave da Polp, do RevenueCat ou do Supabase) for colado em conversa, e-mail ou print, gere um novo no painel do serviço e troque em **Edge Functions, Secrets**.
 
 ## 11. Conta para a revisão das lojas
 

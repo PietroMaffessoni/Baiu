@@ -9,7 +9,7 @@
 <script>
   // link da bio e do QR code: manda cada aparelho direto para a sua loja
   var IOS = 'https://apps.apple.com/br/app/idSEU_ID';
-  var ANDROID = 'https://play.google.com/store/apps/details?id=com.pitroibas.baiu';
+  var ANDROID = 'https://play.google.com/store/apps/details?id=br.com.usebaiu';
   var ua = navigator.userAgent || '';
   if (/android/i.test(ua)) location.replace(ANDROID);
   else if (/iphone|ipad|ipod/i.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document)) location.replace(IOS);

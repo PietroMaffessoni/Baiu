@@ -1,7 +1,7 @@
 // Testa a função bank (supabase/functions/bank/index.ts) em Node, com o
 // banco de dados e a Polp simulados. Nada vai para a internet.
 // Rodar: npm run test:sql
-import { _resetAlerts, _resetCache, handle, validCpf } from '../supabase/functions/bank/index.ts';
+import { _resetAlerts, _resetCache, _resetRate, handle, validCpf } from '../supabase/functions/bank/index.ts';
 
 const results = [];
 const ok = (name, cond, extra = '') => results.push(`${cond ? 'OK   ' : 'FALHA'} ${name}${cond ? '' : ' ' + extra}`);
@@ -158,6 +158,7 @@ const req = (body, headers = {}) =>
   });
 const call = async (body, w = world(), e = env(), headers = {}) => {
   _resetCache();
+  _resetRate();
   const r = await handle(req(body, headers), e, w.http);
   let json = null;
   try {
@@ -430,12 +431,55 @@ ok('preflight do navegador', (await handle(new Request('https://x/', { method: '
 const tick = () => new Promise((r) => setTimeout(r, 20));
 {
   _resetCache();
+  _resetRate();
   const w = world();
-  const rs = await Promise.all(Array.from({ length: 50 }, () => handle(req({ action: 'institutions' }), env(), w.http)));
+  // 50 pessoas diferentes: cada uma com o próprio login
+  let n = 0;
+  const people = (url, init) => (String(url).endsWith('/auth/v1/user') ? Promise.resolve(new Response(JSON.stringify({ id: `pessoa-${n++}` }))) : w.http(url, init));
+  const rs = await Promise.all(Array.from({ length: 50 }, () => handle(req({ action: 'institutions' }), env(), people)));
   ok('institutions: 50 pessoas juntas, uma busca só na Polp', rs.every((r) => r.status === 200) && w.calls.filter((c) => c.url.endsWith('/institutions')).length === 1);
 }
 {
+  // a mesma pessoa chamando em laço: o excesso volta 429 sem chegar à Polp
   _resetCache();
+  _resetRate();
+  const w = world();
+  const rs = [];
+  for (let i = 0; i < 35; i++) rs.push((await handle(req({ action: 'history' }), env(), w.http)).status);
+  ok('mesma pessoa em laço: depois de 30 no minuto, 429', rs.slice(0, 30).every((s) => s === 200) && rs.slice(30).every((s) => s === 429), rs.join());
+  _resetRate();
+  const starts = [];
+  for (let i = 0; i < 7; i++) starts.push((await handle(req(START), env(), world({ rows: [] }).http)).status);
+  ok('conectar em laço: depois de 5 no minuto, 429', starts.slice(0, 5).every((s) => s === 200) && starts.slice(5).every((s) => s === 429), starts.join());
+  _resetRate();
+}
+{
+  // revisão de segurança (19/12)
+  const w = world({ rows: [] });
+  const fresh = Array.from({ length: 10 }, (_, i) => ({ item_id: `x-${i}`, institution: 'Banco ' + i, created_at: new Date().toISOString(), revoked_at: '2026-12-19T00:00:00Z', products: [] }));
+  const today = (url, init) => (String(url).includes('/rest/v1/bank_connections') ? Promise.resolve(new Response(JSON.stringify(String(url).includes('revoked_at=is.null') ? [] : fresh))) : w.http(url, init));
+  _resetRate();
+  const r = await handle(req(START), env(), today);
+  ok('10 autorizações novas hoje: a 11ª volta 429 sem chegar à Polp', r.status === 429 && !w.calls.some((c) => c.url.includes('polp.com.br/api/v2/consents')));
+  const fake = (url, init) => (String(url).endsWith('/auth/v1/user') ? Promise.resolve(new Response('{}', { status: 403 })) : w.http(url, init));
+  _resetRate();
+  ok('token falso (403 do login): 401, não erro desconhecido', (await handle(req({ action: 'sync', since: {} }), env(), fake)).status === 401);
+  const w2 = world({ rows: [] });
+  const evil = async (url, init) => {
+    const res = await w2.http(url, init);
+    if (!String(url).endsWith('/consents') || init?.method !== 'POST') return res;
+    const j = await res.json();
+    j.data.url_to_authenticate = 'javascript:alert(1)';
+    return new Response(JSON.stringify(j), { status: 201 });
+  };
+  _resetRate();
+  const e = await handle(req(START), env(), evil);
+  ok('endereço do banco que não é https não chega ao app', e.status === 200 && (await e.json()).url === null);
+  _resetRate();
+}
+{
+  _resetCache();
+  _resetRate();
   await handle(req({ action: 'institutions' }), env(), world().http);
   const w = world();
   const down = async (url, init) => (url.endsWith('/institutions') ? new Response('{}', { status: 503 }) : w.http(url, init));
@@ -464,6 +508,7 @@ const tick = () => new Promise((r) => setTimeout(r, 20));
     }
   };
   _resetCache();
+  _resetRate();
   const r = await handle(req({ action: 'sync', since: {} }), env(), http);
   const body = await r.json();
   ok('sync: bancos e listas em paralelo, no máximo 8 chamadas à Polp ao mesmo tempo', r.status === 200 && peak > 1 && peak <= 8, `pico ${peak}`);
@@ -480,6 +525,7 @@ const tick = () => new Promise((r) => setTimeout(r, 20));
     return w.http(url, init);
   };
   _resetCache();
+  _resetRate();
   const r = await handle(req({ action: 'sync' }), env(), http);
   ok('Polp que não responde a tempo: ocupado, sem esperar para sempre', r.status === 503 && (await r.json()).error === 'busy' && signals.every(Boolean));
 }
@@ -494,6 +540,7 @@ const tick = () => new Promise((r) => setTimeout(r, 20));
     return w.http(url, init);
   };
   _resetCache();
+  _resetRate();
   const r = await handle(req({ action: 'sync' }), env(), http);
   ok('Polp pede para esperar uma vez: tenta de novo e segue', r.status === 200 && (await r.json()).items.length === 1);
 }

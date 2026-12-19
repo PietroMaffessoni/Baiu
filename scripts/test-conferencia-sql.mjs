@@ -21,7 +21,7 @@ await db.exec(`
 `);
 
 let rows = await check();
-ok('banco vazio: tabelas, funções e gatilhos aparecem como faltando', bad(rows, 10, 30).length === 38, bad(rows, 10, 30).length);
+ok('banco vazio: tabelas, funções e gatilhos aparecem como faltando', bad(rows, 10, 30).length === 36, bad(rows, 10, 30).length);
 ok('itens com ❌ dizem o que fazer', rows.every((r) => r.ok !== '❌' || r.o_que_fazer.length > 10));
 
 for (const f of [
@@ -33,10 +33,11 @@ for (const f of [
   '20261105120000_config.sql',
   '20261106120000_aceites_e_registros.sql',
   '20261218120000_conexao_openai.sql',
+  '20261219120000_seguranca.sql',
 ])
   await db.exec(read(`migrations/${f}`));
 rows = await check();
-ok('com as sete migrações, tudo do banco está certo', bad(rows, 10, 30).length === 0, bad(rows, 10, 30).join('; '));
+ok('com as nove migrações, tudo do banco está certo', bad(rows, 10, 30).length === 0, bad(rows, 10, 30).join('; '));
 ok('sem funções estranhas depois das migrações', bad(rows, 23, 23).length === 0, bad(rows, 23, 23).join('; '));
 await db.exec(`create function public.assistant_take(n integer) returns int language sql as 'select 1';`);
 rows = await check();
@@ -48,6 +49,10 @@ await db.exec(`
 `);
 rows = await check();
 ok('a função do RLS automático do Supabase não é acusada', bad(rows, 23, 23).length === 0, bad(rows, 23, 23).join('; '));
+ok('acha o RLS automático aberto à API', bad(rows, 24, 24).length === 1);
+await db.exec(read('migrations/20261219120000_seguranca.sql'));
+rows = await check();
+ok('a migração de segurança fecha o RLS automático e roda duas vezes', bad(rows, 10, 30).length === 0, bad(rows, 10, 30).join('; '));
 ok('sem pg_cron e Vault, a tarefa diária aparece como faltando', bad(rows, 40, 43).length === 6, bad(rows, 40, 43).length);
 ok('sem pg_cron, a limpeza dos registros de acesso aparece como faltando', bad(rows, 44, 44).length === 1);
 ok('sem a tabela de registros do Supabase, a permissão não é acusada', bad(rows, 45, 45).length === 0);
@@ -58,6 +63,7 @@ await db.exec(`
   alter table public.assistant_usage disable row level security;
   create function public.bank_link(a text, b text, c text) returns void language sql as '';
   create function public.assistant_take(v text, l integer) returns json language sql as 'select null::json';
+  create function public.assistant_take() returns json language sql as 'select null::json';
 `);
 rows = await check();
 const wrong = bad(rows, 10, 30);
@@ -66,7 +72,8 @@ ok('acha função do servidor aberta ao app', wrong.some((i) => i.includes('bank
 ok('acha RLS desligado', wrong.some((i) => i.includes('assistant_usage com RLS')));
 ok('acha a versão antiga de bank_link', wrong.some((i) => i.includes('versão antiga de bank_link')));
 ok('acha a versão antiga de assistant_take', wrong.some((i) => i.includes('versão antiga de assistant_take')));
-ok('não acusa o que está certo', wrong.length === 5, wrong.join('; '));
+ok('acha a função da conversa com a IA de volta', wrong.some((i) => i.includes('conversa com a IA')));
+ok('não acusa o que está certo', wrong.length === 6, wrong.join('; '));
 
 await db.exec(`
   create schema vault; create table vault.secrets (name text, value text);

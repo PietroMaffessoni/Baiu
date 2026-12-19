@@ -63,3 +63,12 @@ carga/resultados/
 
 # Supabase CLI (dados locais do link)
 supabase/.temp/
+
+# chaves e contas de serviço das lojas (eas.json aponta para google-service-account.json): nunca no Git
+google-service-account.json
+*service-account*.json
+*.keystore
+credentials.json
+.env
+.env.*
+!.env.example

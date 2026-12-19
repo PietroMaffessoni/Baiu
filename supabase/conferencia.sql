@@ -8,8 +8,6 @@ with
 fn(sig, quem) as (
   values
     ('public.delete_account()', 'app'),
-    ('public.assistant_consent(boolean, text)', 'app'),
-    ('public.assistant_take()', 'app'),
     ('public.bank_link(text, text, text, text[])', 'app'),
     ('public.bank_unlink(text)', 'app'),
     ('public.bank_active_connections()', 'servidor'),
@@ -84,6 +82,22 @@ itens(ordem, item, ok, o_que_fazer) as (
   select 22, 'A versão antiga de assistant_take (versão e limite vindos de quem chama) foi apagada',
          to_regprocedure('public.assistant_take(text, integer)') is null,
          'Rode a migração 20261105120000_config.sql.'
+  union all
+  select 22, 'As funções da conversa com a IA, que saiu do app, foram apagadas',
+         to_regprocedure('public.assistant_consent(boolean, text)') is null and to_regprocedure('public.assistant_take()') is null,
+         'Rode a migração 20261219120000_seguranca.sql.'
+  union all
+  select 24, 'Função public.rls_auto_enable() (RLS automático): ninguém chama pela API',
+         to_regprocedure('public.rls_auto_enable()') is null
+           or not (has_function_privilege('anon', to_regprocedure('public.rls_auto_enable()'), 'execute')
+                   or has_function_privilege('authenticated', to_regprocedure('public.rls_auto_enable()'), 'execute')),
+         'Rode a migração 20261219120000_seguranca.sql.'
+  union all
+  select 25, 'Função ' || f || ' com as travas da revisão de segurança',
+         coalesce((select prosrc like '%' || trava || '%' from pg_proc where oid = to_regprocedure(f)), false),
+         'Rode a migração 20261219120000_seguranca.sql.'
+  from (values ('public.bank_link(text, text, text, text[])', 'conexões demais hoje'),
+               ('public.baiu_check_user()', 'grandes demais')) t(f, trava)
 
   union all
   -- funções criadas à mão no painel: ninguém revisou quem pode chamar
@@ -98,9 +112,9 @@ itens(ordem, item, ok, o_que_fazer) as (
       select to_regprocedure(sig) from fn where to_regprocedure(sig) is not null
       union all
       select to_regprocedure(x) from unnest(array[
-        'public.baiu_valid_name(text)', 'public.baiu_valid_phone(text)', 'public.baiu_check_user()',
+        'public.baiu_valid_name(text)', 'public.baiu_valid_phone(text)', 'public.baiu_valid_version(text)', 'public.baiu_check_user()',
         'public.baiu_record_consents()', 'public.baiu_record_new_consents()', 'public.bank_link(text, text, text)',
-        'public.assistant_take(text, integer)']) x
+        'public.assistant_take(text, integer)', 'public.assistant_consent(boolean, text)', 'public.assistant_take()']) x
       where to_regprocedure(x) is not null)
 
   -- 3. gatilhos do cadastro
@@ -165,9 +179,9 @@ union all
 select 50, 'Histórico de migrações (' || coalesce(
          case when to_regclass('supabase_migrations.schema_migrations') is not null then
            (xpath('/row/n/text()', query_to_xml($q$select count(*) as n from supabase_migrations.schema_migrations
-             where version in ('20261014120000', '20261015120000', '20261015130000', '20261023120000', '20261027120000', '20261105120000', '20261106120000', '20261218120000')$q$,
+             where version in ('20261014120000', '20261015120000', '20261015130000', '20261023120000', '20261027120000', '20261105120000', '20261106120000', '20261218120000', '20261219120000')$q$,
              false, true, '')))[1]::text
-         end, '0') || ' de 8 registradas)',
+         end, '0') || ' de 9 registradas)',
        '⚠️',
        'Só informativo: migrações coladas à mão no SQL Editor não entram nesse histórico. Valem os itens acima.'
 union all

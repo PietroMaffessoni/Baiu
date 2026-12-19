@@ -41,6 +41,8 @@ type Step = 'intro' | 'banco' | 'confirmar' | 'aguardando' | 'buscando' | 'pront
 const GO = 'Ir para o banco';
 
 const message = (e: unknown) => BANK_MESSAGES[e instanceof BankFailure ? e.code : 'unknown'];
+/** O endereço do banco vem do servidor: o app só abre https, nunca outro tipo de link. */
+const safeUrl = (u: string | null | undefined) => (u && /^https:\/\/\S+$/.test(u) ? u : null);
 
 /**
  * Conectar um banco pelo Open Finance, na jornada que o Banco Central exige:
@@ -98,7 +100,9 @@ export default function Conectar() {
     setPending(false);
     setStep('aguardando');
     try {
-      await Linking.openURL(c.url);
+      const url = safeUrl(c.url);
+      if (!url) throw new Error('endereço inválido');
+      await Linking.openURL(url);
     } catch {
       setError('Não deu para abrir o banco. Toque em "Abrir o banco de novo".');
     }
@@ -495,7 +499,10 @@ export default function Conectar() {
             <Button
               label="Abrir o banco de novo"
               kind="secondary"
-              onPress={() => consent.url && Linking.openURL(consent.url).catch(() => {})}
+              onPress={() => {
+                const url = safeUrl(consent.url);
+                if (url) Linking.openURL(url).catch(() => {});
+              }}
               style={{ alignSelf: 'stretch' }}
             />
           </View>

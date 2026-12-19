@@ -51,6 +51,36 @@ const POLP_PARALLEL = 8;
 /** Quanto esperar a Polp e o banco de dados antes de desistir e pedir para tentar de novo. */
 const POLP_TIMEOUT = 15_000;
 const DB_TIMEOUT = 10_000;
+/** Conexões novas por pessoa num dia, antes de pedir à Polp (o banco de dados barra em 20). */
+const NEW_PER_DAY = 10;
+
+/**
+ * Pedidos por pessoa num minuto, em cada cópia da função. O app faz poucos
+ * (abrir a tela, voltar do banco, atualizar); isto só segura quem chama em
+ * laço, para não gastar a cota da Polp de todo mundo.
+ */
+const PER_MINUTE = 30;
+const CONNECT_PER_MINUTE = 5;
+const recent = new Map<string, number[]>();
+export function _resetRate() {
+  recent.clear();
+}
+function tooMany(uid: string, action: string) {
+  const now = Date.now();
+  if (recent.size > 20_000) recent.clear();
+  const list = (recent.get(uid) ?? []).filter((t) => now - t < 60_000);
+  list.push(now);
+  recent.set(uid, list);
+  const connects = action === 'start' || action === 'reconnect';
+  const key = `${uid}:conectar`;
+  if (connects) {
+    const c = (recent.get(key) ?? []).filter((t) => now - t < 60_000);
+    c.push(now);
+    recent.set(key, c);
+    if (c.length > CONNECT_PER_MINUTE) return true;
+  }
+  return list.length > PER_MINUTE;
+}
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -520,7 +550,8 @@ async function route(req: Request, env: Env, http: typeof fetch, meta: { action:
       console.error('bank: o banco de dados não respondeu a tempo');
       throw new Stop(503, 'busy');
     }
-    if (r.status === 401) throw new Stop(401, 'session');
+    // 403 do login: token falso ou de outro projeto
+    if (r.status === 401 || (r.status === 403 && path.startsWith('/auth/'))) throw new Stop(401, 'session');
     if (r.status === 404) {
       console.error('bank: tabela ou função ausente; aplique as migrações dos bancos');
       throw new Stop(503, 'not_configured');
@@ -575,6 +606,7 @@ async function route(req: Request, env: Env, http: typeof fetch, meta: { action:
     const who = await supa('/auth/v1/user', { method: 'GET' });
     const uid = ((await who.json()) as { id?: string }).id;
     if (!uid) throw new Stop(401, 'session');
+    if (tooMany(uid, String(body.action))) throw new Stop(429, 'busy');
 
     // conectar e atualizar fazem parte da assinatura; ver e cancelar autorizações fica sempre liberado
     if (['start', 'reconnect', 'status', 'sync'].includes(String(body.action))) {
@@ -612,7 +644,8 @@ async function route(req: Request, env: Env, http: typeof fetch, meta: { action:
       id: str(c.id),
       name,
       status: str(c.status),
-      url: c.status === 'AWAITING_AUTHORIZATION' ? str(c.url_to_authenticate) || null : null,
+      // só endereço https: o app abre isto no navegador
+      url: c.status === 'AWAITING_AUTHORIZATION' && /^https:\/\/\S+$/.test(str(c.url_to_authenticate)) ? str(c.url_to_authenticate) : null,
       sandbox,
     });
     const expiresSoon = (at: unknown) => {
@@ -643,6 +676,9 @@ async function route(req: Request, env: Env, http: typeof fetch, meta: { action:
 
         // no máximo BANK_LIMIT bancos por pessoa; o mesmo banco de novo não conta
         const active = await rows(true);
+        // quem cria e abandona autorizações em laço para aqui, antes de chegar à Polp
+        const today = (await rows(false)).filter((r) => Date.now() - Date.parse(r.created_at) < DAY);
+        if (today.length >= NEW_PER_DAY && !today.some((r) => r.institution === inst.name)) throw new Stop(429, 'busy');
         if (active.length >= BANK_LIMIT && !active.some((r) => r.institution === inst.name)) {
           let count = 0;
           for (const r of active) {

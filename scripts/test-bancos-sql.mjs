@@ -35,11 +35,13 @@ for (const f of [
   '20261027120000_bancos_sem_assinatura.sql',
   '20261105120000_config.sql',
   '20261218120000_conexao_openai.sql',
+  '20261219120000_seguranca.sql',
 ])
   await db.exec(read(f));
 await db.exec(read('20261027120000_bancos_sem_assinatura.sql'));
 await db.exec(read('20261105120000_config.sql'));
 await db.exec(read('20261218120000_conexao_openai.sql'));
+await db.exec(read('20261219120000_seguranca.sql'));
 ok('migrações dos bancos rodam duas vezes sem erro', true);
 
 const meta = JSON.stringify({ full_name: 'Maria Silva', phone: '+5511996421873', terms_version: '2026-10-15', privacy_version: '2026-10-15', adult: true });
