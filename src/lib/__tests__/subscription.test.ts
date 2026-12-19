@@ -165,8 +165,11 @@ describe('aviso antes da primeira cobrança', () => {
     willRenew: true,
     until: at(days),
   });
-  test('dois dias antes do fim da semana grátis', () => {
-    expect(trialReminderAt(trial(7), NOW)?.toISOString()).toBe(at(5));
+  test('três dias antes do fim da semana grátis', () => {
+    expect(trialReminderAt(trial(7), NOW)?.toISOString()).toBe(at(4));
+  });
+  test('sem tempo para três, dois dias antes', () => {
+    expect(trialReminderAt(trial(2.5), NOW)?.toISOString()).toBe(at(0.5));
   });
   test('perto do fim, um dia antes', () => {
     expect(trialReminderAt(trial(1.5), NOW)?.toISOString()).toBe(at(0.5));

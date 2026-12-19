@@ -68,13 +68,13 @@ Ao excluir sua conta, apagamos seu cadastro no RevenueCat. As lojas mantêm o re
 
 ## Para que usamos e com qual base legal
 
-Criar e manter sua conta, permitir o login, confirmar seu e-mail, recuperar a senha e responder seus pedidos de suporte: execução do contrato de uso do app (art. 7º, V, da LGPD).
+Criar e manter sua conta, permitir o login, confirmar seu e-mail, recuperar a senha e responder seus pedidos de suporte: execução do contrato de uso do app (art. 7º, V, da LGPD). O acesso que a equipe do Supabase, nos Estados Unidos, pode ter ao servidor é necessário para executar esse contrato (art. 33, IX).
 
 Guardar o registro dos aceites e responder a autoridades quando a lei exigir: cumprimento de obrigação legal e exercício regular de direitos (art. 7º, II e VI).
 
 Registrar acessos e bloquear tentativas suspeitas, como muitas senhas erradas seguidas: legítimo interesse em manter sua conta segura (art. 7º, IX) e a guarda de registros de acesso prevista no Marco Civil da Internet (art. 7º, II).
 
-Saber como você conheceu o Baiu, se você responder: legítimo interesse em entender quais canais trazem gente (art. 7º, IX).
+Saber como você conheceu o Baiu, se você responder: legítimo interesse em entender quais canais trazem gente (art. 7º, IX). A resposta é opcional, não afeta nada no app e não é usada para propaganda.
 
 Conectar seus bancos, buscar e organizar seus dados financeiros: seu consentimento (art. 7º, I), dado no Baiu e confirmado no seu banco pelo Open Finance. Você pode revogar quando quiser.
 
@@ -88,7 +88,7 @@ Se um dia quisermos mandar novidades, vamos pedir uma autorização à parte, de
 
 ## Com quem os dados são compartilhados
 
-Supabase: provedor que hospeda o servidor de contas, faz a autenticação e roda a função que encaminha os dados dos bancos conectados, como operador dos dados. Os dados ficam em servidores na região de São Paulo, no Brasil. Como o Supabase é uma empresa dos Estados Unidos, pode haver transferência internacional nos termos do art. 33 da LGPD, com as garantias contratuais do provedor.
+Supabase: provedor que hospeda o servidor de contas, faz a autenticação e roda a função que encaminha os dados dos bancos conectados, como operador dos dados. Os dados ficam em servidores na região de São Paulo, no Brasil. Como o Supabase é uma empresa dos Estados Unidos, a equipe dele pode acessar o servidor de fora do Brasil para manutenção e suporte. Essa transferência internacional é necessária para executar o contrato de uso do app (art. 33, IX, da LGPD).
 
 Polp: faz a ponte com o Open Finance, como operadora, só se você conectar algum banco. Recebe e guarda os dados que você autorizou no banco, em servidores no Brasil, com criptografia e controle de acesso, para entregá-los ao Baiu. Se o contrato entre o Baiu e a Polp terminar, ela apaga ou anonimiza os dados em até 60 dias, e as cópias de segurança em até 90 dias, salvo obrigação legal.
 
@@ -100,11 +100,11 @@ Provedor de envio de e-mails: recebe apenas o seu e-mail para entregar os códig
 
 Apple e Google: as lojas processam a compra e a cobrança da assinatura, conforme as políticas delas. O Baiu recebe delas apenas o recibo da compra, sem dados de pagamento.
 
-RevenueCat: confere os recibos das lojas e informa se a assinatura está ativa, como operador. Fica nos Estados Unidos, o que configura transferência internacional, necessária para executar o contrato de assinatura (art. 33, IX), com as garantias contratuais do provedor.
+RevenueCat: confere os recibos das lojas e informa se a assinatura está ativa, como operador. Fica nos Estados Unidos, o que configura transferência internacional, necessária para executar o contrato de assinatura (art. 33, IX).
 
 GitHub: hospeda as páginas de ajuda e a página de volta do Open Finance. Como qualquer site, recebe o endereço IP de quem as abre, conforme a política dele.
 
-Com cada operador há contrato com regras de proteção de dados: eles só usam os dados para o serviço que prestam ao Baiu.
+Cada operador só pode usar os dados para o serviço que presta ao Baiu, conforme o contrato ou os termos de serviço firmados com ele, que trazem regras de proteção de dados.
 
 Não compartilhamos dados com anunciantes, bancos ou parceiros comerciais. Autoridades só recebem dados mediante ordem judicial ou exigência legal.
 
@@ -134,7 +134,9 @@ Os registros financeiros do aparelho são apagados quando você exclui a conta, 
 
 ## Seus direitos
 
-Pela LGPD (art. 18), você pode confirmar se tratamos seus dados, acessá-los, corrigi-los, pedir anonimização, bloqueio ou eliminação, pedir a portabilidade, saber com quem foram compartilhados, revogar consentimentos e reclamar à Autoridade Nacional de Proteção de Dados (ANPD).
+Pela LGPD (art. 18), você pode confirmar se tratamos seus dados, acessá-los, corrigi-los, pedir anonimização, bloqueio ou eliminação, pedir a portabilidade, saber com quem foram compartilhados, revogar consentimentos, se opor a um tratamento feito por legítimo interesse e reclamar à Autoridade Nacional de Proteção de Dados (ANPD), em gov.br/anpd.
+
+Você pode não dar os consentimentos que o Baiu pede. A consequência é só não usar a função que depende deles: sem autorizar o Open Finance e o envio à OpenAI, você não conecta bancos, mas continua usando o app com contas e movimentos digitados à mão. Revogar um consentimento vale dali em diante e não desfaz o que já foi feito com base nele.
 
 No próprio app: veja e corrija seus dados em Ajustes, Minha conta; exporte seus registros em CSV em Ajustes; desconecte bancos em Ajustes, Bancos conectados; veja, cancele ou peça reembolso da assinatura em Ajustes, Assinatura; e exclua a conta em Minha conta, Excluir conta.
 
@@ -158,7 +160,7 @@ As páginas de ajuda e desta política ficam no GitHub, que segue a política de
 
 Face ID, Touch ID ou biometria: usados apenas para desbloquear o app, se você ligar essa opção. A verificação é feita pelo sistema do aparelho; o Baiu só recebe a resposta de sucesso ou falha.
 
-Notificações: usadas para lembrar vencimentos, para avisar quando o Baiu nota um gasto fora do normal e para avisar 2 dias antes de a semana grátis da assinatura acabar. Tudo é agendado no próprio aparelho e o texto não mostra valores. Os avisos de gastos e da assinatura podem ser desligados em Ajustes.
+Notificações: usadas para lembrar vencimentos, para avisar quando o Baiu nota um gasto fora do normal e para avisar 3 dias antes de a semana grátis da assinatura acabar. Tudo é agendado no próprio aparelho e o texto não mostra valores: o aviso da semana grátis diz só a data em que a cobrança começa. Os avisos de gastos e da assinatura podem ser desligados em Ajustes.
 
 ## Backups e troca de aparelho
 
@@ -170,7 +172,7 @@ Para levar seus registros com você, use Exportar em Ajustes.
 
 ## Menores de idade
 
-O Baiu é destinado a maiores de 18 anos, e o cadastro pede essa confirmação. Não coletamos de propósito dados de crianças e adolescentes, nem com autorização dos pais.
+O Baiu é destinado a maiores de 18 anos, e o cadastro pede essa confirmação. O app não é direcionado a crianças e adolescentes: não tem anúncios, não cria perfis de comportamento para publicidade, não tem conversa nem contato entre pessoas e não tem caixas de recompensa. Não coletamos de propósito dados de crianças e adolescentes, nem com autorização dos pais.
 
 Se soubermos que uma conta pertence a um menor, ela será excluída, com os dados dela. Pais ou responsáveis que souberem de uma conta assim podem escrever para suporte.baiu@gmail.com.
 

@@ -25,7 +25,7 @@ import { greeting, longToday } from '@/lib/dates';
 import { accountTotal } from '@/lib/ledger';
 import { brl, HIDDEN } from '@/lib/money';
 import { sealsFor } from '@/lib/seals';
-import { trialDaysLeft } from '@/lib/subscription/status';
+import { dateLabel, trialDaysLeft } from '@/lib/subscription/status';
 import { useSubscriptionState } from '@/lib/subscription/use-subscription';
 import { dailySpending, last30, latestTxs } from '@/lib/summary';
 import { useAuth } from '@/store/auth';
@@ -196,7 +196,7 @@ export default function Home() {
           icon="warning"
           tone="action"
           title={trialLeft <= 1 ? 'Sua semana grátis acaba amanhã' : `Sua semana grátis acaba em ${trialLeft} dias`}
-          text="Depois, a assinatura começa a ser cobrada. Toque para ver os detalhes ou cancelar."
+          text={`${sub.ent?.until ? `Em ${dateLabel(sub.ent.until)}, a` : 'Depois, a'} assinatura começa a ser cobrada. Toque para ver o valor ou cancelar.`}
           onPress={() => router.push('/assinatura')}
         />
       ) : null}

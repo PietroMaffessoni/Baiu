@@ -146,11 +146,15 @@ export function describe(
   }
 }
 
-/** Quando lembrar que a semana grátis vai acabar: dois dias antes (ou um, se não der mais). */
+/**
+ * Quando lembrar que a semana grátis vai acabar: três dias antes (ou dois, ou um, se não der mais).
+ * Três dias é o prazo do PL 4.734/2024, aprovado na Câmara em 08/12/2026, para avisar antes de o
+ * período grátis virar cobrança.
+ */
 export function trialReminderAt(ent: Entitlement, now = new Date()): Date | null {
   if (ent.status !== 'teste' || !ent.until) return null;
   const end = Date.parse(ent.until);
-  for (const days of [2, 1]) {
+  for (const days of [3, 2, 1]) {
     const at = end - days * 86_400_000;
     if (at > now.getTime() + 60_000) return new Date(at);
   }

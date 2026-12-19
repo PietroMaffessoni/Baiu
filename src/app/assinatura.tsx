@@ -97,7 +97,7 @@ function usePlans() {
 function conditions(plan: Plan, store: string) {
   const charge = `${priceLabel(plan)}, cobrados na sua conta da ${store}, com renovação automática até você cancelar`;
   if (plan.trial) {
-    return `Grátis por ${periodLabel(plan.trial)}. Depois, ${charge}. Para não ser cobrado, cancele até 24 horas antes do fim do período grátis, em Ajustes, Assinatura. Avisamos 2 dias antes.`;
+    return `Grátis por ${periodLabel(plan.trial)}. Depois, ${charge}. Para não ser cobrado, cancele até 24 horas antes do fim do período grátis, em Ajustes, Assinatura. Avisamos 3 dias antes.`;
   }
   return `${charge[0].toUpperCase()}${charge.slice(1)}. Cancele quando quiser, em Ajustes, Assinatura, até 24 horas antes da renovação; o cancelamento vale no fim do período já pago.`;
 }
@@ -379,7 +379,7 @@ function Manage({ ent }: { ent: Entitlement }) {
           <ListRow
             icon="bell"
             label="Avisar antes da cobrança"
-            hint="Uma notificação 2 dias antes do fim da semana grátis.">
+            hint="Uma notificação 3 dias antes do fim da semana grátis.">
             <Switch
               value={state.settings.trialReminder}
               onValueChange={async (on) => {

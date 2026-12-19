@@ -4,7 +4,7 @@ import { AppState } from 'react-native';
 import { syncTrialReminder } from '@/lib/reminders';
 import type { SubscriptionBackend } from './backend';
 import { subscriptionBackend } from './client';
-import { trialReminderAt } from './status';
+import { dateLabel, trialReminderAt } from './status';
 import { NO_SUBSCRIPTION, type Entitlement, type Plan } from './types';
 
 /** Sem resposta da loja nesse tempo, o app abre assim mesmo (o servidor confere o que custa dinheiro). */
@@ -95,7 +95,7 @@ export function useSubscriptionUpkeep(
     if (!userId || !backend.enabled) return;
     const at = remindMs ? new Date(remindMs) : null;
     const days = at && until ? Math.round((Date.parse(until) - at.getTime()) / 86_400_000) : 0;
-    syncTrialReminder(at, days).catch(() => {});
+    syncTrialReminder(at, days, until ? dateLabel(until) : '').catch(() => {});
   }, [userId, backend, remindMs, until]);
 
   // até o efeito ligar a conta nova, o estado ainda é o da anterior

@@ -19,7 +19,7 @@ module.exports = async ({ page, step, go, btn, tap, field, signup, PASSWORD }) =
     'Sua primeira semana é por nossa conta', 'Use tudo por 1 semana sem pagar nada. Depois, R$ 24,90 por mês', 'Bancos conectados',
     'Privado de verdade', 'Mensal', 'Anual', 'R$ 229,90 por ano · R$ 19,16 por mês', '1ª semana grátis', 'Começar minha semana grátis',
     'Grátis por 1 semana. Depois, R$ 24,90 por mês, cobrados na sua conta da loja de teste, com renovação automática até você cancelar',
-    'cancele até 24 horas antes do fim do período grátis', 'Avisamos 2 dias antes', 'Restaurar compras', 'Termos de uso', 'Privacidade',
+    'cancele até 24 horas antes do fim do período grátis', 'Avisamos 3 dias antes', 'Restaurar compras', 'Termos de uso', 'Privacidade',
     'Seus dados continuam seus', 'Minha conta',
   ], ['Saldo nas contas', 'Exportar movimentos']);
   await step('04 sem assinatura, o início leva de volta para assinar', () => go('/'), ['Começar minha semana grátis'], ['Saldo nas contas']);
@@ -56,7 +56,7 @@ module.exports = async ({ page, step, go, btn, tap, field, signup, PASSWORD }) =
   await step('18 aviso no início quando a semana grátis está acabando', async () => {
     await setSub({ until: inDays(1.5) });
     await go('/');
-  }, ['Sua semana grátis acaba em 2 dias', 'Toque para ver os detalhes ou cancelar']);
+  }, ['Sua semana grátis acaba em 2 dias', 'assinatura começa a ser cobrada. Toque para ver o valor ou cancelar']);
   await step('19 problema no pagamento aparece no início', async () => {
     await setSub({ until: inDays(20), trial: false, billingIssue: true });
     await go('/');

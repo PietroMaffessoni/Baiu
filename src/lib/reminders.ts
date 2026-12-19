@@ -102,10 +102,10 @@ export async function syncReminders(bills: Bill[], enabled: boolean) {
 }
 
 /**
- * Avisa antes de a semana grátis virar cobrança (`days` antes do fim).
+ * Avisa antes de a semana grátis virar cobrança (`days` antes do fim, no dia `endLabel`).
  * `at` null cancela: a pessoa cancelou, já pagou ou desligou o aviso.
  */
-export async function syncTrialReminder(at: Date | null, days: number) {
+export async function syncTrialReminder(at: Date | null, days: number, endLabel = '') {
   await configureReminders();
   await Notifications.cancelScheduledNotificationAsync(TRIAL_ID).catch(() => {});
   if (!at || at.getTime() <= Date.now() || !(await remindersAllowed(false))) return;
@@ -113,7 +113,7 @@ export async function syncTrialReminder(at: Date | null, days: number) {
     identifier: TRIAL_ID,
     content: {
       title: 'Sua semana grátis está acabando',
-      body: `A assinatura do Baiu começa a ser cobrada ${days <= 1 ? 'amanhã' : `em ${days} dias`}. Se não quiser continuar, cancele em Ajustes, Assinatura.`,
+      body: `A assinatura do Baiu começa a ser cobrada ${days <= 1 ? 'amanhã' : `em ${days} dias`}${endLabel ? `, em ${endLabel}` : ''}. Se não quiser continuar, cancele até 24 horas antes, em Ajustes, Assinatura.`,
       data: { url: '/assinatura' },
     },
     trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: at, channelId: TRIAL_CHANNEL },

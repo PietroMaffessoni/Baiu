@@ -58,7 +58,7 @@ PRIVADO DE VERDADE
 Sem anúncios e sem rastreamento. Seus registros financeiros ficam no seu celular, criptografados com uma chave guardada no próprio aparelho; nem os dados dos bancos conectados ficam no nosso servidor. Os avisos do Baiu são calculados no próprio aparelho. Dá para bloquear o app com a biometria e esconder os valores com um toque.
 
 ASSINATURA
-A primeira semana é grátis. Depois, a assinatura do Baiu é cobrada todo mês pela Google Play e renova sozinha até você cancelar. Cancele quando quiser em Ajustes, Assinatura, até 24 horas antes da renovação. O Baiu avisa 2 dias antes de a semana grátis acabar.
+A primeira semana é grátis. Depois, a assinatura do Baiu é cobrada todo mês pela Google Play e renova sozinha até você cancelar. Cancele quando quiser em Ajustes, Assinatura, até 24 horas antes da renovação. O Baiu avisa 3 dias antes de a semana grátis acabar, com a data da primeira cobrança.
 Termos de uso: https://github.com/PietroMaffessoni/Baiu/blob/main/docs/termos.md
 Política de privacidade: https://github.com/PietroMaffessoni/Baiu/blob/main/docs/privacidade.md
 
