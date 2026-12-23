@@ -19,6 +19,7 @@ import Animated, {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { scheduleOnRN } from 'react-native-worklets';
 
+import { STAGE_BOTTOM_SPACE } from '@/lib/tab-bar';
 import { compactBarTouches, depth, stageProgress } from '@/theme/motion';
 import { T } from '@/theme/text';
 import { color, gutter, radius, themed } from '@/theme/tokens';
@@ -103,7 +104,7 @@ export function StageScreen({ stage, compactTitle, compactRight, refreshControl,
           onLayout={(e) => stageH.set(e.nativeEvent.layout.height)}>
           {stage}
         </Animated.View>
-        <View style={[styles.sheet, depth.sheet, { minHeight: height, paddingBottom: insets.bottom + 110 }]}>
+        <View style={[styles.sheet, depth.sheet, { minHeight: height, paddingBottom: insets.bottom + STAGE_BOTTOM_SPACE }]}>
           {children}
           {/* rolar além do fim mostra névoa, não o petróleo do fundo */}
           <View style={styles.sheetTail} />
