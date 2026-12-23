@@ -151,5 +151,25 @@ module.exports = async ({ page, step, go, btn, tap, radio, keys, field, text, W,
   await step('37 modo exemplo', () => btn('Explorar com dados de exemplo', { wait: 4500 }), ['Fôlego']);
   await step('38 exemplo: contas', () => tap('Contas', { nth: -1, wait: 900 }), ['Patrimônio líquido']);
   await step('39 exemplo: extrato', () => tap('Extrato', { nth: -1, wait: 900 }), ['Hoje']);
+  await step('39b tocar de novo na aba ativa volta ao topo', async () => {
+    // rola a lista visível da aba e toca na aba de novo, como no iPhone e na barra nativa do Android
+    const rolagens = () =>
+      page.evaluate(() =>
+        [...document.querySelectorAll('div')]
+          .filter((d) => d.offsetParent !== null && d.scrollHeight > d.clientHeight + 200 && getComputedStyle(d).overflowY !== 'visible')
+          .map((d) => d.scrollTop),
+      );
+    await page.evaluate(() => {
+      for (const d of document.querySelectorAll('div')) {
+        if (d.offsetParent !== null && d.scrollHeight > d.clientHeight + 200 && getComputedStyle(d).overflowY !== 'visible') d.scrollTop = 800;
+      }
+    });
+    await page.waitForTimeout(300);
+    const antes = await rolagens();
+    if (!antes.some((t) => t > 0)) throw new Error('a lista do Extrato não rolou: o passo não testa nada');
+    await tap('Extrato', { nth: -1, wait: 1200 });
+    const depois = await rolagens();
+    if (depois.some((t) => t > 0)) throw new Error(`continuou rolado depois de tocar na aba: ${depois.join(', ')}`);
+  });
   await step('40 exemplo: sem a aba Investir', () => noInvestTab(page));
 };

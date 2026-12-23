@@ -1,6 +1,6 @@
-import { Link, useIsFocused, type Href } from 'expo-router';
+import { Link, useIsFocused, useScrollToTop, type Href } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import {
   Pressable,
   useWindowDimensions,
@@ -53,6 +53,9 @@ export function StageScreen({ stage, compactTitle, compactRight, refreshControl,
   const y = useSharedValue(0);
   const stageH = useSharedValue(360);
   const [compact, setCompact] = useState(false);
+  // tocar de novo na aba ativa volta ao topo, como na barra do sistema
+  const scrollRef = useRef<Animated.ScrollView>(null);
+  useScrollToTop(scrollRef);
 
   const barH = insets.top + 48;
   /** Altura do conteúdo no último aviso de fim: só avisa de novo depois que ele crescer. */
@@ -93,6 +96,7 @@ export function StageScreen({ stage, compactTitle, compactRight, refreshControl,
     <View style={styles.stageRoot}>
       {focused ? <StatusBar style="light" /> : null}
       <Animated.ScrollView
+        ref={scrollRef}
         onScroll={onScroll}
         scrollEventThrottle={16}
         style={styles.stageScroll}

@@ -1,7 +1,7 @@
 import { usePathname } from 'expo-router';
 import { TabList, TabSlot, Tabs, TabTrigger, type TabTriggerSlotProps } from 'expo-router/ui';
 import { useEffect, useState, type Ref } from 'react';
-import { View, type ViewInstance } from 'react-native';
+import { StyleSheet, View, type ViewInstance } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -112,6 +112,9 @@ const styles = themed(() => ({
     padding: INSET,
     // a cor da placa, quase opaca: sem desfoque, mais transparência deixa o texto de baixo brigar com os rótulos
     backgroundColor: `${color.surface}F7`,
+    // no escuro a sombra some e a cápsula tem a cor das placas: o fio de borda separa as duas
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: color.line,
     borderRadius: radius.pill,
     borderCurve: 'continuous',
   },
