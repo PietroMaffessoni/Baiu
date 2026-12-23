@@ -217,7 +217,8 @@ const styles = themed(() => ({
     borderCurve: 'continuous',
     paddingTop: 22,
   },
-  sheetTail: { position: 'absolute', left: 0, right: 0, top: '100%', height: 1000, backgroundColor: color.bg },
+  // ancorada pelo bottom: no app, top '100%' conta só a altura sem os paddings e cobria os últimos 22 pt da folha
+  sheetTail: { position: 'absolute', left: 0, right: 0, bottom: -1000, height: 1000, backgroundColor: color.bg },
   compactBar: {
     position: 'absolute',
     top: 0,
